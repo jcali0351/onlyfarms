@@ -1,0 +1,34 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-serv-0002",
+  "slug": "custom-tillage-planting-champaign-county-il",
+  "category": "services",
+  "type": "Custom field work",
+  "title": "Custom tillage and planting",
+  "county": "Champaign County",
+  "state": "IL",
+  "fips": "17019",
+  "location_public": {
+    "lat": 40.14,
+    "lng": -88.2
+  },
+  "summary": "Spring and fall tillage and planting for absentee owners and small operators in east-central Illinois.",
+  "description": "An example of a field-work service record.",
+  "attributes": {
+    "service_area": "Champaign and neighboring counties",
+    "season": "Spring and fall",
+    "equipment_used": "Field cultivator, 16-row planter",
+    "experience": "Example entry: family operation",
+    "rates": "Per acre; ask"
+  },
+  "photos": [
+    "farmer-and-tractor-tilling-soil"
+  ]
+}

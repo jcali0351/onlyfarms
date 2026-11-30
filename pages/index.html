@@ -1,0 +1,84 @@
+<!--{"title":"","description":"Only Farms is the open database for American agriculture: land, equipment, livestock and farm services in one public place you can browse, map, submit to and download.","nav":"home","bodyClass":"home"}-->
+<section class="hero">
+  {{photo:tractor-ploughing-at-autumn-sunset:bg}}
+  <div class="wrap">
+    <h1>Only Farms</h1>
+    <p class="tagline">The Open Database for American Agriculture</p>
+    <p class="lead">Land, equipment, livestock, and farm services, in one public place you can browse and build on.</p>
+    <form class="hero-search" action="browse.html" role="search">
+      <label class="hp" for="hq">Search</label>
+      <input id="hq" name="q" type="search" placeholder="Search by county, tractor model, or livestock type" autocomplete="off">
+      <label class="hp" for="hs">State</label>
+      <select id="hs" name="state" aria-label="State"><option value="">Any state</option>{{states}}</select>
+      <button class="btn gold" type="submit">{{icon:search}} Search</button>
+    </form>
+    <div class="cat-shortcuts">
+      <a href="browse.html?c=land">{{icon:barn}} Land</a>
+      <a href="browse.html?c=equipment">{{icon:tractor}} Equipment</a>
+      <a href="browse.html?c=livestock">{{icon:cow}} Livestock</a>
+      <a href="browse.html?c=services">{{icon:wrench}} Services</a>
+    </div>
+    <p class="hero-links"><a href="browse.html">Browse the map</a> · <a href="submit.html">Submit a record</a> · <a href="data.html">Download the data</a></p>
+  </div>
+  <p class="credit">{{credit:tractor-ploughing-at-autumn-sunset}}</p>
+</section>
+
+<div class="wrap">
+  <section class="sect">
+    <div class="sect-head"><h2>Four kinds of record</h2><p>Every record is public to browse. No account needed to look.</p></div>
+    <div class="cats">
+      <a class="cat" href="land/"><div class="cat-pic">{{photo:tractor-and-farm-in-farlev-sweden}}</div><div class="cat-body"><h3>{{icon:barn}} Land</h3><p>Farmland, ranch land, hunting and timber tracts, agricultural development land, and vacant acreage — with acreage, soils, water, and county context.</p><span class="more">Land records {{icon:arrow}}</span></div></a>
+      <a class="cat" href="equipment/"><div class="cat-pic">{{photo:fendt-716-vario}}</div><div class="cat-body"><h3>{{icon:tractor}} Equipment</h3><p>Tractors, combines, balers, sprayers, excavators, seeders, implements, utility vehicles, and attachments, described by make, model, year, hours, and condition.</p><span class="more">Equipment records {{icon:arrow}}</span></div></a>
+      <a class="cat" href="livestock/"><div class="cat-pic illus">{{icon:cow}}</div><div class="cat-body"><h3>{{icon:cow}} Livestock</h3><p>Cattle, horses, sheep, goats, and poultry. Precise barn or pasture points stay off the public map unless a contributor has a clear reason and gives consent.</p><span class="more">Livestock records {{icon:arrow}}</span></div></a>
+      <a class="cat" href="services/"><div class="cat-pic">{{photo:baling-hay-with-accumulator}}</div><div class="cat-body"><h3>{{icon:wrench}} Services</h3><p>Farm labor, equipment transport, land management, irrigation, and agricultural consulting, listed so neighbors can find each other.</p><span class="more">Service records {{icon:arrow}}</span></div></a>
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap sect">
+    <h2>How the database works</h2>
+    <ol class="steps">
+      <li><h3>{{icon:eye}} Browse</h3><p>Search by place and category. Open any published record. No account is required to look.</p></li>
+      <li><h3>{{icon:upload}} Submit</h3><p>Farmers, landowners, dealers, and groups can add a record. New records are reviewed before they go public.</p></li>
+      <li><h3>{{icon:download}} Download</h3><p>Published records are available as open data, with a written license and a documented schema. Official USDA and Census layers are attributed, not relabeled as ours.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sect">
+    <div class="sect-head"><h2>Records in the database</h2><a class="btn ghost" href="browse.html">{{icon:map}} Browse all on the map</a></div>
+    <div class="notice" role="note">{{icon:flag}}<div><b>The database is just opening.</b> The records here today are examples, marked Example, that show what each kind of record looks like. Real records go up as people submit them and they pass review.</div></div>
+    {{records:all:8}}
+  </section>
+</div>
+
+<section class="band-dark">
+  <div class="wrap sect trust">
+    {{icon:shield}}
+    <p>Only Farms is a free public project from Tenshi Systems. It is a database and a directory, not a broker, not an auction house, and not a party to any sale.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sect two">
+    <div>
+      <p class="kicker">{{icon:map}} Official context</p>
+      <h2>Built on public sources, and honest about them</h2>
+      <p>Reference maps and county context draw on public sources, including USDA soil and crop-cover data and U.S. Census TIGER/Line county boundaries. See the <a href="sources.html">Data sources</a> page for links and licenses.</p>
+      <div class="stats">
+        <div class="stat"><b>1.865M</b><span>U.S. farms in 2025 (USDA NASS)</span></div>
+        <div class="stat"><b>874M</b><span>acres in farms, 2025 (USDA NASS)</span></div>
+        <div class="stat"><b>$4,500</b><span>average farm real estate per acre, 2026 (USDA NASS)</span></div>
+      </div>
+      <p class="small" style="margin-top:12px">These figures describe American agriculture. They are not a count of records on Only Farms.</p>
+    </div>
+    <figure>{{photo:farmer-and-tractor-planting}}<figcaption>{{credit:farmer-and-tractor-planting}}</figcaption></figure>
+  </section>
+
+  <section class="sect callout" style="margin-bottom:56px">
+    <div><h2>Know something that belongs in the record?</h2><p>Know a tract, a machine, a herd, or a service that should be in the record? Submit it. We will review it and, if it meets the guidelines, publish it.</p></div>
+    <a class="btn gold" href="submit.html">{{icon:upload}} Submit a record</a>
+  </section>
+</div>

@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-land-0003",
+  "slug": "640-acre-native-pasture-cherry-county-ne",
+  "category": "land",
+  "type": "Ranch land",
+  "title": "640-acre section of native Sandhills pasture",
+  "county": "Cherry County",
+  "state": "NE",
+  "fips": "31031",
+  "location_public": {
+    "lat": 42.55,
+    "lng": -101.12
+  },
+  "summary": "One full section of native grass in the Nebraska Sandhills, fenced in two pastures, with a windmill and stock tank in each.",
+  "description": "An example ranch-land record. Fencing and water are the details ranchers ask about first, so they sit near the top of the record.",
+  "attributes": {
+    "acres": 640,
+    "tillable_acres": 0,
+    "soils": "Contributor note: sandy soils under native grass. Not suited to cropping.",
+    "water": "Two windmills with stock tanks.",
+    "buildings": "Working corral and loading chute.",
+    "tax_note": "Grassland valuation. See the county assessor.",
+    "zoning": "Agricultural",
+    "access": "Ranch road from the state highway, about four miles"
+  },
+  "photos": [
+    "green-tractor-on-a-country-road"
+  ],
+  "price_text": "Not stated"
+}

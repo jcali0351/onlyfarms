@@ -1,0 +1,65 @@
+{
+  "land": {
+    "title": "Land",
+    "singular": "Land record",
+    "icon": "barn",
+    "blurb": "Farmland, ranch land, hunting and timber tracts, agricultural development land, and vacant acreage — with acreage, soils, water, and county context.",
+    "types": ["Farmland", "Ranch land", "Hunting land", "Timber land", "Agricultural development land", "Vacant acreage"],
+    "attributes": [
+      {"key": "acres", "label": "Acres", "type": "number", "unit": "ac", "required": true, "filter": true},
+      {"key": "tillable_acres", "label": "Tillable acres", "type": "number", "unit": "ac"},
+      {"key": "soils", "label": "Soils", "type": "text"},
+      {"key": "water", "label": "Water sources", "type": "text"},
+      {"key": "buildings", "label": "Buildings and improvements", "type": "text"},
+      {"key": "tax_note", "label": "Property tax note", "type": "text"},
+      {"key": "zoning", "label": "Zoning", "type": "text"},
+      {"key": "access", "label": "Road access", "type": "text"}
+    ]
+  },
+  "equipment": {
+    "title": "Equipment",
+    "singular": "Equipment record",
+    "icon": "tractor",
+    "blurb": "Tractors, combines, balers, sprayers, excavators, seeders, implements, utility vehicles, and attachments, described by make, model, year, hours, and condition.",
+    "types": ["Tractor", "Combine", "Baler", "Sprayer", "Excavator", "Seeder or planter", "Tillage implement", "Hay and forage", "Utility vehicle", "Attachment"],
+    "attributes": [
+      {"key": "make", "label": "Make", "type": "text", "required": true, "filter": true},
+      {"key": "model", "label": "Model", "type": "text", "required": true},
+      {"key": "year", "label": "Year", "type": "number", "filter": true},
+      {"key": "hours", "label": "Hours on the meter", "type": "number", "unit": "hrs"},
+      {"key": "condition", "label": "Condition", "type": "enum", "options": ["Excellent", "Good", "Fair", "Needs work", "For parts"], "filter": true},
+      {"key": "horsepower", "label": "Horsepower", "type": "number", "unit": "hp"},
+      {"key": "service_history", "label": "Service history", "type": "text"},
+      {"key": "attachments", "label": "Attachments included", "type": "text"}
+    ]
+  },
+  "livestock": {
+    "title": "Livestock",
+    "singular": "Livestock record",
+    "icon": "cow",
+    "blurb": "Cattle, horses, sheep, goats, and poultry. Precise barn or pasture points stay off the public map unless a contributor has a clear reason and gives consent.",
+    "types": ["Cattle", "Horses", "Sheep", "Goats", "Poultry", "Hogs", "Other"],
+    "attributes": [
+      {"key": "breed", "label": "Breed", "type": "text", "required": true, "filter": true},
+      {"key": "head", "label": "Head", "type": "number", "required": true},
+      {"key": "class", "label": "Class", "type": "text"},
+      {"key": "age", "label": "Age", "type": "text"},
+      {"key": "registration", "label": "Registration", "type": "text"},
+      {"key": "health_note", "label": "Health note (contributor's statement)", "type": "text"}
+    ]
+  },
+  "services": {
+    "title": "Services",
+    "singular": "Service record",
+    "icon": "wrench",
+    "blurb": "Farm labor, equipment transport, land management, irrigation, and agricultural consulting, listed so neighbors can find each other.",
+    "types": ["Farm labor", "Equipment transport", "Custom field work", "Land management", "Irrigation services", "Agricultural consulting"],
+    "attributes": [
+      {"key": "service_area", "label": "Service area", "type": "text", "required": true},
+      {"key": "season", "label": "Season", "type": "text"},
+      {"key": "equipment_used", "label": "Equipment used", "type": "text"},
+      {"key": "experience", "label": "Experience", "type": "text"},
+      {"key": "rates", "label": "Rates", "type": "text"}
+    ]
+  }
+}

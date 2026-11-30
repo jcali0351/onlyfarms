@@ -1,0 +1,51 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-equip-0002",
+  "slug": "small-square-baler-accumulator-lancaster-county-pa",
+  "category": "equipment",
+  "type": "Baler",
+  "title": "Small square baler with bale accumulator",
+  "county": "Lancaster County",
+  "state": "PA",
+  "fips": "42071",
+  "location_public": {
+    "lat": 40.04,
+    "lng": -76.25
+  },
+  "summary": "A small square baler pulled with a ten-bale accumulator, set up for one-person haying.",
+  "description": "An example of an implement record: the make and model of each piece, and what is included with it.",
+  "attributes": {
+    "make": "Example make",
+    "model": "Square baler with accumulator",
+    "year": 2015,
+    "condition": "Good",
+    "service_history": "Example entry: knotters timed and chains replaced before last season.",
+    "attachments": "Bale accumulator"
+  },
+  "photos": [
+    {
+      "id": "baling-small-square-bales",
+      "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales.webp",
+      "credit": "Glendon Kuhns",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales.jpg"
+    },
+    {
+      "id": "baling-small-square-bales-with-accumulator",
+      "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales-with-accumulator.webp",
+      "credit": "Glendon Kuhns",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales_with_Accumulator.jpg"
+    }
+  ],
+  "org": "of-org-0001",
+  "price_text": "Not stated",
+  "url": "https://jcali0351.github.io/onlyfarms/equipment/small-square-baler-accumulator-lancaster-county-pa.html"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-serv-0001",
+  "slug": "custom-hay-baling-marathon-county-wi",
+  "category": "services",
+  "type": "Custom field work",
+  "title": "Custom hay baling, small squares and rounds",
+  "county": "Marathon County",
+  "state": "WI",
+  "fips": "55073",
+  "location_public": {
+    "lat": 44.9,
+    "lng": -89.76
+  },
+  "summary": "Mowing, raking and baling for small farms and hobby acreages within about 40 miles.",
+  "description": "An example service record. Service records say where the work is done and when, so neighbors can find each other.",
+  "attributes": {
+    "service_area": "About 40 miles around Wausau",
+    "season": "May to September",
+    "equipment_used": "Disc mower, rotary rake, small square baler with accumulator, round baler",
+    "experience": "Example entry: 12 seasons of custom work",
+    "rates": "Per bale or per acre; ask"
+  },
+  "photos": [
+    "baling-hay-with-accumulator"
+  ]
+}

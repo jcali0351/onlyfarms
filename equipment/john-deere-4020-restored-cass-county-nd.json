@@ -1,0 +1,43 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-equip-0003",
+  "slug": "john-deere-4020-restored-cass-county-nd",
+  "category": "equipment",
+  "type": "Tractor",
+  "title": "John Deere 4020, restored",
+  "county": "Cass County",
+  "state": "ND",
+  "fips": "38017",
+  "location_public": {
+    "lat": 46.93,
+    "lng": -97.25
+  },
+  "summary": "A restored 1960s row-crop tractor, shown at tractor shows and still used for light chores.",
+  "description": "An example of a collector's equipment record. Older machines often have more history than hours, so the service history field does the work here.",
+  "attributes": {
+    "make": "John Deere",
+    "model": "4020",
+    "year": 1967,
+    "condition": "Excellent",
+    "horsepower": 95,
+    "service_history": "Example entry: engine rebuilt and repainted during restoration."
+  },
+  "photos": [
+    {
+      "id": "1967-john-deere-model-4020-pic1",
+      "url": "https://jcali0351.github.io/onlyfarms/img/photos/1967-john-deere-model-4020-pic1.webp",
+      "credit": "Alf van Beem",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1967_John_Deere_model_4020_pic1.JPG"
+    }
+  ],
+  "price_text": "Not stated",
+  "url": "https://jcali0351.github.io/onlyfarms/equipment/john-deere-4020-restored-cass-county-nd.html"
+}

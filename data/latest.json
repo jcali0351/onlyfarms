@@ -1,0 +1,499 @@
+{
+  "name": "Only Farms",
+  "description": "The Open Database for American Agriculture",
+  "license": "ODbL-1.0 (database); CC BY 4.0 (original text and photos unless a record says otherwise); photos keep their own licenses",
+  "schema": "https://jcali0351.github.io/onlyfarms/data/schema.json",
+  "generated": "2026-11-30",
+  "record_count": 12,
+  "records": [
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-equip-0001",
+      "slug": "case-ih-maxxum-5150-stearns-county-mn",
+      "category": "equipment",
+      "type": "Tractor",
+      "title": "Case IH Maxxum 5150 with front weight bracket",
+      "county": "Stearns County",
+      "state": "MN",
+      "fips": "27145",
+      "location_public": {
+        "lat": 45.55,
+        "lng": -94.61
+      },
+      "summary": "A mid-size row-crop tractor with cab, front weight bracket and three-point hitch, used for hay and loader work.",
+      "description": "An example equipment record. Make, model, year, hours and condition are the five facts every buyer and researcher looks for, so every equipment record carries them.",
+      "attributes": {
+        "make": "Case IH",
+        "model": "Maxxum 5150",
+        "year": 1993,
+        "hours": 8200,
+        "condition": "Good",
+        "horsepower": 125,
+        "service_history": "Example entry: engine oil and filters every 250 hours; new front tires two seasons ago.",
+        "attachments": "Front weight bracket"
+      },
+      "photos": [
+        {
+          "id": "case-ih-maxxum-5150",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/case-ih-maxxum-5150.webp",
+          "credit": "PtiBzh",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Case_IH_Maxxum_5150.jpg"
+        }
+      ],
+      "org": "of-org-0001",
+      "price_text": "Not stated",
+      "url": "https://jcali0351.github.io/onlyfarms/equipment/case-ih-maxxum-5150-stearns-county-mn.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-equip-0002",
+      "slug": "small-square-baler-accumulator-lancaster-county-pa",
+      "category": "equipment",
+      "type": "Baler",
+      "title": "Small square baler with bale accumulator",
+      "county": "Lancaster County",
+      "state": "PA",
+      "fips": "42071",
+      "location_public": {
+        "lat": 40.04,
+        "lng": -76.25
+      },
+      "summary": "A small square baler pulled with a ten-bale accumulator, set up for one-person haying.",
+      "description": "An example of an implement record: the make and model of each piece, and what is included with it.",
+      "attributes": {
+        "make": "Example make",
+        "model": "Square baler with accumulator",
+        "year": 2015,
+        "condition": "Good",
+        "service_history": "Example entry: knotters timed and chains replaced before last season.",
+        "attachments": "Bale accumulator"
+      },
+      "photos": [
+        {
+          "id": "baling-small-square-bales",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales.webp",
+          "credit": "Glendon Kuhns",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales.jpg"
+        },
+        {
+          "id": "baling-small-square-bales-with-accumulator",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales-with-accumulator.webp",
+          "credit": "Glendon Kuhns",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales_with_Accumulator.jpg"
+        }
+      ],
+      "org": "of-org-0001",
+      "price_text": "Not stated",
+      "url": "https://jcali0351.github.io/onlyfarms/equipment/small-square-baler-accumulator-lancaster-county-pa.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-equip-0003",
+      "slug": "john-deere-4020-restored-cass-county-nd",
+      "category": "equipment",
+      "type": "Tractor",
+      "title": "John Deere 4020, restored",
+      "county": "Cass County",
+      "state": "ND",
+      "fips": "38017",
+      "location_public": {
+        "lat": 46.93,
+        "lng": -97.25
+      },
+      "summary": "A restored 1960s row-crop tractor, shown at tractor shows and still used for light chores.",
+      "description": "An example of a collector's equipment record. Older machines often have more history than hours, so the service history field does the work here.",
+      "attributes": {
+        "make": "John Deere",
+        "model": "4020",
+        "year": 1967,
+        "condition": "Excellent",
+        "horsepower": 95,
+        "service_history": "Example entry: engine rebuilt and repainted during restoration."
+      },
+      "photos": [
+        {
+          "id": "1967-john-deere-model-4020-pic1",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/1967-john-deere-model-4020-pic1.webp",
+          "credit": "Alf van Beem",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:1967_John_Deere_model_4020_pic1.JPG"
+        }
+      ],
+      "price_text": "Not stated",
+      "url": "https://jcali0351.github.io/onlyfarms/equipment/john-deere-4020-restored-cass-county-nd.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-land-0001",
+      "slug": "160-acre-cropland-story-county-ia",
+      "category": "land",
+      "type": "Farmland",
+      "title": "160-acre cropland quarter near Ames",
+      "county": "Story County",
+      "state": "IA",
+      "fips": "19169",
+      "location_public": {
+        "lat": 42.04,
+        "lng": -93.46
+      },
+      "summary": "A square quarter section of row-crop ground in central Iowa, mostly tillable, with tile drainage and gravel road frontage on two sides.",
+      "description": "This example shows how a land record reads: the acreage, how much of it is tillable, what the contributor knows about the soils and drainage, and where to check official soil maps.\n\nA real record would add the contributor's own photos, the farm's FSA tract information if they wish to share it, and any lease that runs with the land.",
+      "attributes": {
+        "acres": 160,
+        "tillable_acres": 148,
+        "soils": "Contributor note: mostly loams on gentle slopes. Check the map units on the USDA Web Soil Survey.",
+        "water": "Pattern tile, outlets to a county drainage ditch. No irrigation.",
+        "buildings": "None. Bare ground.",
+        "tax_note": "Taxed as agricultural land. See the county assessor for the current figure.",
+        "zoning": "A-1 Agricultural",
+        "access": "Gravel road on the north and east sides"
+      },
+      "photos": [
+        {
+          "id": "farmer-and-tractor-planting",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/farmer-and-tractor-planting.webp",
+          "credit": "Scott Bauer, U.S. Department of Agriculture",
+          "license": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Farmer_and_tractor_planting.jpg"
+        }
+      ],
+      "price_text": "Not stated",
+      "url": "https://jcali0351.github.io/onlyfarms/land/160-acre-cropland-story-county-ia.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-land-0002",
+      "slug": "240-acre-timber-hunting-vernon-county-wi",
+      "category": "land",
+      "type": "Hunting land",
+      "title": "240 acres of ridge timber and hunting ground in the Driftless",
+      "county": "Vernon County",
+      "state": "WI",
+      "fips": "55123",
+      "location_public": {
+        "lat": 43.6,
+        "lng": -90.83
+      },
+      "summary": "Steep hardwood ridges and a hay-field bottom in southwest Wisconsin's Driftless Area, with a spring creek along the east line.",
+      "description": "An example of a recreational land record. The map point is the middle of the county: the contributor has chosen not to publish the tract's exact location, which is the default on Only Farms.",
+      "attributes": {
+        "acres": 240,
+        "tillable_acres": 22,
+        "soils": "Contributor note: silt loam on the bottom field, thin soils on the ridges.",
+        "water": "Spring-fed creek on the east line; one pond.",
+        "buildings": "Pole shed, 30 x 40.",
+        "zoning": "Agricultural / forestry",
+        "access": "Town road to the bottom field; a field lane up the ridge"
+      },
+      "photos": [
+        {
+          "id": "ford-tractor-sweden",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/ford-tractor-sweden.webp",
+          "credit": "Guttorm Flatabø ( user:dittaeva ).",
+          "license": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ford_tractor,_Sweden.jpg"
+        }
+      ],
+      "price_text": "Not stated",
+      "url": "https://jcali0351.github.io/onlyfarms/land/240-acre-timber-hunting-vernon-county-wi.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-land-0003",
+      "slug": "640-acre-native-pasture-cherry-county-ne",
+      "category": "land",
+      "type": "Ranch land",
+      "title": "640-acre section of native Sandhills pasture",
+      "county": "Cherry County",
+      "state": "NE",
+      "fips": "31031",
+      "location_public": {
+        "lat": 42.55,
+        "lng": -101.12
+      },
+      "summary": "One full section of native grass in the Nebraska Sandhills, fenced in two pastures, with a windmill and stock tank in each.",
+      "description": "An example ranch-land record. Fencing and water are the details ranchers ask about first, so they sit near the top of the record.",
+      "attributes": {
+        "acres": 640,
+        "tillable_acres": 0,
+        "soils": "Contributor note: sandy soils under native grass. Not suited to cropping.",
+        "water": "Two windmills with stock tanks.",
+        "buildings": "Working corral and loading chute.",
+        "tax_note": "Grassland valuation. See the county assessor.",
+        "zoning": "Agricultural",
+        "access": "Ranch road from the state highway, about four miles"
+      },
+      "photos": [
+        {
+          "id": "green-tractor-on-a-country-road",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/green-tractor-on-a-country-road.webp",
+          "credit": "NE2",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Share_the_road_with_tractors.jpg"
+        }
+      ],
+      "price_text": "Not stated",
+      "url": "https://jcali0351.github.io/onlyfarms/land/640-acre-native-pasture-cherry-county-ne.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-live-0001",
+      "slug": "angus-cross-bred-heifers-lawrence-county-mo",
+      "category": "livestock",
+      "type": "Cattle",
+      "title": "25 Angus-cross bred heifers",
+      "county": "Lawrence County",
+      "state": "MO",
+      "fips": "29109",
+      "location_public": {
+        "lat": 37.11,
+        "lng": -93.83
+      },
+      "summary": "A uniform group of black Angus-cross heifers, bred for spring calving.",
+      "description": "An example livestock record. Livestock records publish the county only: no farm, barn or pasture point ever appears on the map, for biosecurity and theft reasons.",
+      "attributes": {
+        "breed": "Angus cross",
+        "head": 25,
+        "class": "Bred heifers",
+        "age": "About 2 years",
+        "health_note": "Contributor's statement: vaccinated on a herd program; ask for records."
+      },
+      "url": "https://jcali0351.github.io/onlyfarms/livestock/angus-cross-bred-heifers-lawrence-county-mo.html",
+      "photos": []
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-live-0002",
+      "slug": "quarter-horse-geldings-weld-county-co",
+      "category": "livestock",
+      "type": "Horses",
+      "title": "Two registered Quarter Horse geldings",
+      "county": "Weld County",
+      "state": "CO",
+      "fips": "08123",
+      "location_public": {
+        "lat": 40.55,
+        "lng": -104.39
+      },
+      "summary": "Two ranch-broke geldings, used for sorting cattle and trail riding.",
+      "description": "An example horse record. Registration and use are the facts most people want first.",
+      "attributes": {
+        "breed": "American Quarter Horse",
+        "head": 2,
+        "class": "Geldings",
+        "age": "8 and 11 years",
+        "registration": "Registered (papers held by the contributor)",
+        "health_note": "Contributor's statement: current on vaccinations and Coggins."
+      },
+      "url": "https://jcali0351.github.io/onlyfarms/livestock/quarter-horse-geldings-weld-county-co.html",
+      "photos": []
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-live-0003",
+      "slug": "katahdin-hair-sheep-ewes-bourbon-county-ky",
+      "category": "livestock",
+      "type": "Sheep",
+      "title": "Katahdin hair sheep ewes",
+      "county": "Bourbon County",
+      "state": "KY",
+      "fips": "21017",
+      "location_public": {
+        "lat": 38.21,
+        "lng": -84.22
+      },
+      "summary": "A small flock of Katahdin ewes from a grass-based farm. Hair sheep: no shearing needed.",
+      "description": "An example sheep record.",
+      "attributes": {
+        "breed": "Katahdin",
+        "head": 18,
+        "class": "Ewes",
+        "age": "1 to 4 years",
+        "health_note": "Contributor's statement: grass-raised, FAMACHA-scored."
+      },
+      "url": "https://jcali0351.github.io/onlyfarms/livestock/katahdin-hair-sheep-ewes-bourbon-county-ky.html",
+      "photos": []
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-serv-0001",
+      "slug": "custom-hay-baling-marathon-county-wi",
+      "category": "services",
+      "type": "Custom field work",
+      "title": "Custom hay baling, small squares and rounds",
+      "county": "Marathon County",
+      "state": "WI",
+      "fips": "55073",
+      "location_public": {
+        "lat": 44.9,
+        "lng": -89.76
+      },
+      "summary": "Mowing, raking and baling for small farms and hobby acreages within about 40 miles.",
+      "description": "An example service record. Service records say where the work is done and when, so neighbors can find each other.",
+      "attributes": {
+        "service_area": "About 40 miles around Wausau",
+        "season": "May to September",
+        "equipment_used": "Disc mower, rotary rake, small square baler with accumulator, round baler",
+        "experience": "Example entry: 12 seasons of custom work",
+        "rates": "Per bale or per acre; ask"
+      },
+      "photos": [
+        {
+          "id": "baling-hay-with-accumulator",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-hay-with-accumulator.webp",
+          "credit": "Glendon Kuhns",
+          "license": "CC0 1.0 Universal (Public Domain Dedication)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Hay_with_Accumulator.jpg"
+        }
+      ],
+      "url": "https://jcali0351.github.io/onlyfarms/services/custom-hay-baling-marathon-county-wi.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-serv-0002",
+      "slug": "custom-tillage-planting-champaign-county-il",
+      "category": "services",
+      "type": "Custom field work",
+      "title": "Custom tillage and planting",
+      "county": "Champaign County",
+      "state": "IL",
+      "fips": "17019",
+      "location_public": {
+        "lat": 40.14,
+        "lng": -88.2
+      },
+      "summary": "Spring and fall tillage and planting for absentee owners and small operators in east-central Illinois.",
+      "description": "An example of a field-work service record.",
+      "attributes": {
+        "service_area": "Champaign and neighboring counties",
+        "season": "Spring and fall",
+        "equipment_used": "Field cultivator, 16-row planter",
+        "experience": "Example entry: family operation",
+        "rates": "Per acre; ask"
+      },
+      "photos": [
+        {
+          "id": "farmer-and-tractor-tilling-soil",
+          "url": "https://jcali0351.github.io/onlyfarms/img/photos/farmer-and-tractor-tilling-soil.webp",
+          "credit": "Keith Weller, U.S. Department of Agriculture",
+          "license": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Farmer_and_tractor_tilling_soil.jpg"
+        }
+      ],
+      "url": "https://jcali0351.github.io/onlyfarms/services/custom-tillage-planting-champaign-county-il.html"
+    },
+    {
+      "status": "published",
+      "source": "user",
+      "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+      "contributor": "Only Farms (example)",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "example": true,
+      "location_precision": "county",
+      "id": "of-serv-0003",
+      "slug": "center-pivot-repair-buffalo-county-ne",
+      "category": "services",
+      "type": "Irrigation services",
+      "title": "Center pivot service and repair",
+      "county": "Buffalo County",
+      "state": "NE",
+      "fips": "31019",
+      "location_public": {
+        "lat": 40.86,
+        "lng": -99.07
+      },
+      "summary": "Pivot start-up, winterizing, tire and gearbox work, and panel troubleshooting in central Nebraska.",
+      "description": "An example irrigation service record.",
+      "attributes": {
+        "service_area": "Central Nebraska, Platte Valley",
+        "season": "March to November",
+        "equipment_used": "Service truck with boom",
+        "experience": "Example entry: works on most pivot brands",
+        "rates": "Hourly plus parts; ask"
+      },
+      "url": "https://jcali0351.github.io/onlyfarms/services/center-pivot-repair-buffalo-county-ne.html",
+      "photos": []
+    }
+  ]
+}

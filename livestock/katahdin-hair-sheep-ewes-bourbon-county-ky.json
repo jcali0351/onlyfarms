@@ -1,0 +1,33 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-live-0003",
+  "slug": "katahdin-hair-sheep-ewes-bourbon-county-ky",
+  "category": "livestock",
+  "type": "Sheep",
+  "title": "Katahdin hair sheep ewes",
+  "county": "Bourbon County",
+  "state": "KY",
+  "fips": "21017",
+  "location_public": {
+    "lat": 38.21,
+    "lng": -84.22
+  },
+  "summary": "A small flock of Katahdin ewes from a grass-based farm. Hair sheep: no shearing needed.",
+  "description": "An example sheep record.",
+  "attributes": {
+    "breed": "Katahdin",
+    "head": 18,
+    "class": "Ewes",
+    "age": "1 to 4 years",
+    "health_note": "Contributor's statement: grass-raised, FAMACHA-scored."
+  },
+  "url": "https://jcali0351.github.io/onlyfarms/livestock/katahdin-hair-sheep-ewes-bourbon-county-ky.html",
+  "photos": []
+}

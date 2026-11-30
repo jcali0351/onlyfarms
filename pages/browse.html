@@ -1,0 +1,38 @@
+<!--{"title":"Browse + map","description":"Search and map every published record on Only Farms by place, category, type, make, acreage and year. Every filter is in the link, so you can share a search.","nav":"browse","bodyClass":"browse-page","head":"<link rel=\"stylesheet\" href=\"{{pre}}vendor/maplibre/maplibre-gl.css\">\n","scripts":["vendor/maplibre/maplibre-gl.js","js/browse.js"]}-->
+<section class="browse-head">
+  <div class="wrap">
+    <h1>Browse + map</h1>
+    <form class="browse-bar" id="bf-top" role="search" onsubmit="return false">
+      <label class="hp" for="f-q">Search</label>
+      <input id="f-q" name="q" type="search" placeholder="Search by county, tractor model, or livestock type" autocomplete="off">
+      <label class="hp" for="f-c">Category</label>
+      <select id="f-c" name="c"><option value="">All categories</option><option value="land">Land</option><option value="equipment">Equipment</option><option value="livestock">Livestock</option><option value="services">Services</option></select>
+      <label class="hp" for="f-state">State</label>
+      <select id="f-state" name="state"><option value="">Any state</option>{{states}}</select>
+      <button class="btn gold" type="button" id="f-reset">Clear</button>
+    </form>
+  </div>
+</section>
+<div class="view-tabs" role="group" aria-label="View">
+  <button type="button" data-view="list" aria-pressed="true">{{icon:list}} List</button>
+  <button type="button" data-view="map" aria-pressed="false">{{icon:map}} Map</button>
+</div>
+<div class="browse" data-view="list">
+  <aside class="filters">
+    <details open>
+      <summary>Filters <span aria-hidden="true">▾</span></summary>
+      <div id="f-extra"></div>
+      <label class="fld opt-ex"><input type="checkbox" id="f-ex" checked> Show example records</label>
+      <p class="small">The map shows public, coarsened points: the middle of a county unless a contributor chose otherwise. Livestock is always county level.</p>
+    </details>
+  </aside>
+  <section class="results" aria-live="polite">
+    <div class="results-head"><p id="r-count">Loading records…</p></div>
+    <div class="rgrid" id="r-list"></div>
+  </section>
+  <div class="mapbox">
+    <div id="map" role="region" aria-label="Map of records. The list is the keyboard alternative."></div>
+    <div class="map-fallback" id="map-fallback" hidden><div><p><b>The map could not load.</b></p><p>The list has every record.</p></div></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#2F5D3A"></i>Land</span><span><i style="background:#C8962E"></i>Equipment</span><span><i style="background:#5C3A21"></i>Livestock</span><span><i style="background:#9B2D1F"></i>Services</span></div>
+  </div>
+</div>

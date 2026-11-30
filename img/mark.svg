@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Only Farms">
+  <rect width="48" height="48" rx="7" fill="#2F5D3A"/>
+  <path d="M0 37.5h48" stroke="#C8962E" stroke-width="2"/>
+  <path d="M9 37.5V21L24 10.5 39 21v16.5z" fill="#F4EBD4"/>
+  <path d="M18.5 37.5V27h11v10.5z" fill="#2F5D3A"/>
+  <path d="M18.5 27l11 10.5M29.5 27l-11 10.5" stroke="#F4EBD4" stroke-width="1.8"/>
+  <rect x="21.5" y="18" width="5" height="4.5" fill="#2F5D3A"/>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-live-0001",
+  "slug": "angus-cross-bred-heifers-lawrence-county-mo",
+  "category": "livestock",
+  "type": "Cattle",
+  "title": "25 Angus-cross bred heifers",
+  "county": "Lawrence County",
+  "state": "MO",
+  "fips": "29109",
+  "location_public": {
+    "lat": 37.11,
+    "lng": -93.83
+  },
+  "summary": "A uniform group of black Angus-cross heifers, bred for spring calving.",
+  "description": "An example livestock record. Livestock records publish the county only: no farm, barn or pasture point ever appears on the map, for biosecurity and theft reasons.",
+  "attributes": {
+    "breed": "Angus cross",
+    "head": 25,
+    "class": "Bred heifers",
+    "age": "About 2 years",
+    "health_note": "Contributor's statement: vaccinated on a herd program; ask for records."
+  },
+  "url": "https://jcali0351.github.io/onlyfarms/livestock/angus-cross-bred-heifers-lawrence-county-mo.html",
+  "photos": []
+}

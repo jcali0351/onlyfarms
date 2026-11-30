@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-land-0001",
+  "slug": "160-acre-cropland-story-county-ia",
+  "category": "land",
+  "type": "Farmland",
+  "title": "160-acre cropland quarter near Ames",
+  "county": "Story County",
+  "state": "IA",
+  "fips": "19169",
+  "location_public": {
+    "lat": 42.04,
+    "lng": -93.46
+  },
+  "summary": "A square quarter section of row-crop ground in central Iowa, mostly tillable, with tile drainage and gravel road frontage on two sides.",
+  "description": "This example shows how a land record reads: the acreage, how much of it is tillable, what the contributor knows about the soils and drainage, and where to check official soil maps.\n\nA real record would add the contributor's own photos, the farm's FSA tract information if they wish to share it, and any lease that runs with the land.",
+  "attributes": {
+    "acres": 160,
+    "tillable_acres": 148,
+    "soils": "Contributor note: mostly loams on gentle slopes. Check the map units on the USDA Web Soil Survey.",
+    "water": "Pattern tile, outlets to a county drainage ditch. No irrigation.",
+    "buildings": "None. Bare ground.",
+    "tax_note": "Taxed as agricultural land. See the county assessor for the current figure.",
+    "zoning": "A-1 Agricultural",
+    "access": "Gravel road on the north and east sides"
+  },
+  "photos": [
+    "farmer-and-tractor-planting"
+  ],
+  "price_text": "Not stated"
+}

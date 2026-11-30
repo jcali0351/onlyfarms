@@ -1,0 +1,10 @@
+{
+  "id": "of-org-0001",
+  "slug": "example-implement-co",
+  "name": "Example Implement Co.",
+  "kind": "Equipment dealer",
+  "county": "Stearns County",
+  "state": "MN",
+  "bio": "An example dealer profile. A real dealer would publish its public inventory here as equipment records, with one shared inbox for questions, so no salesperson's personal phone number goes on the open internet.",
+  "example": true
+}

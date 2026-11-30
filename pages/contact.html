@@ -1,0 +1,37 @@
+<!--{"title":"Contact","description":"Write to the Only Farms project: questions about the data, press, organizations that want to publish records, and reports of scams, stolen equipment or privacy problems.","nav":"contact","scripts":["js/contact.js"]}-->
+<section class="band-hero plain"><div class="wrap">
+  <p class="kicker">{{icon:mail}} Contact</p>
+  <h1>Write to the project</h1>
+  <p class="lead">Data questions, press, organizations that want to publish records, corrections, and reports of scams, stolen equipment or privacy problems.</p>
+</div></section>
+<div class="wrap narrow prose">
+  <div class="notice warn" role="note">{{icon:flag}}<div><b>Reporting a record?</b> Reports of stolen equipment, scams, or a record that shows someone's exact location jump the queue. Include the record id (it is on every record page) and what is wrong.</div></div>
+  <form class="of-form" data-form="contact" id="contact-form" novalidate>
+    <label>What is this about? <span class="req">*</span>
+      <select name="topic" data-label="Topic" id="c-topic" required>
+        <option value="">Choose one</option>
+        <option value="flag">Report a record (scam, stolen equipment, privacy, wrong details)</option>
+        <option value="takedown">Change or withdraw my record</option>
+        <option value="organization">Publish records as an organization</option>
+        <option value="data">Data, license or schema question</option>
+        <option value="press">Press</option>
+        <option value="other">Something else</option>
+      </select></label>
+    <label>Record id, if this is about a record<input name="record" data-label="Record id" id="c-record" maxlength="40" placeholder="For example: of-equip-0001"></label>
+    <div class="grid2">
+      <label>Your name <span class="req">*</span><input name="name" data-label="Name" required autocomplete="name"></label>
+      <label>Your email <span class="req">*</span><input name="email" type="email" data-label="Email" required autocomplete="email"></label>
+    </div>
+    <label>Message <span class="req">*</span><textarea name="message" data-label="Message" rows="7" required maxlength="4000"></textarea></label>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="form-actions"><button class="btn gold" type="submit">{{icon:mail}} Send message</button><span class="small">Goes privately to the project inbox. We reply by email.</span></div>
+    <p class="form-status" role="status"></p>
+  </form>
+  <h2>Spot a scam</h2>
+  <ul>
+    <li>Someone insists on talking only off-platform, and in a hurry.</li>
+    <li>Someone asks you to prepay, sight unseen, by wire, gift card or crypto.</li>
+    <li>A "dealer" whose name, website or phone number doesn't match the real business.</li>
+  </ul>
+  <p>Only Farms never takes payments, never holds deposits, and never arranges delivery. If someone says they are acting for Only Farms in a sale, they are not.</p>
+</div>

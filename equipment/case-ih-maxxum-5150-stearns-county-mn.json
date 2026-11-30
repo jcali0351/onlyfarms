@@ -1,0 +1,46 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-equip-0001",
+  "slug": "case-ih-maxxum-5150-stearns-county-mn",
+  "category": "equipment",
+  "type": "Tractor",
+  "title": "Case IH Maxxum 5150 with front weight bracket",
+  "county": "Stearns County",
+  "state": "MN",
+  "fips": "27145",
+  "location_public": {
+    "lat": 45.55,
+    "lng": -94.61
+  },
+  "summary": "A mid-size row-crop tractor with cab, front weight bracket and three-point hitch, used for hay and loader work.",
+  "description": "An example equipment record. Make, model, year, hours and condition are the five facts every buyer and researcher looks for, so every equipment record carries them.",
+  "attributes": {
+    "make": "Case IH",
+    "model": "Maxxum 5150",
+    "year": 1993,
+    "hours": 8200,
+    "condition": "Good",
+    "horsepower": 125,
+    "service_history": "Example entry: engine oil and filters every 250 hours; new front tires two seasons ago.",
+    "attachments": "Front weight bracket"
+  },
+  "photos": [
+    {
+      "id": "case-ih-maxxum-5150",
+      "url": "https://jcali0351.github.io/onlyfarms/img/photos/case-ih-maxxum-5150.webp",
+      "credit": "PtiBzh",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Case_IH_Maxxum_5150.jpg"
+    }
+  ],
+  "org": "of-org-0001",
+  "price_text": "Not stated",
+  "url": "https://jcali0351.github.io/onlyfarms/equipment/case-ih-maxxum-5150-stearns-county-mn.html"
+}

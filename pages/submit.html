@@ -1,0 +1,70 @@
+<!--{"title":"Submit a record","description":"Add land, equipment, livestock or a farm service to the Only Farms public database. Every record is reviewed before it goes public, and your contact details are never published.","nav":"submit","scripts":["js/submit.js"]}-->
+<section class="band-hero plain"><div class="wrap">
+  <p class="kicker">{{icon:upload}} Take part</p>
+  <h1>Submit a record</h1>
+  <p class="lead">Know a tract, a machine, a herd, or a service that should be in the record? Tell us about it. We review every record before it goes public.</p>
+</div></section>
+<div class="wrap narrow prose">
+  <div class="notice" role="note">{{icon:shield}}<div><b>Before you start.</b> Your name and email go to the moderators only and are never published. Don't put an exact house, barn or pasture location in the description: we publish the county, or a rounded point if you ask. Photos come later, by email, once we have reviewed the record. Read the <a href="guidelines.html">contributor guidelines</a>.</div></div>
+
+  <form class="of-form" data-form="submit" id="submit-form" novalidate>
+    <fieldset>
+      <legend>1. What kind of record?</legend>
+      <div class="chiprow" role="radiogroup" aria-label="Category">
+        <label><input type="radio" name="category" data-label="Category" value="land" required><span>{{icon:barn}} Land</span></label>
+        <label><input type="radio" name="category" data-label="Category" value="equipment"><span>{{icon:tractor}} Equipment</span></label>
+        <label><input type="radio" name="category" data-label="Category" value="livestock"><span>{{icon:cow}} Livestock</span></label>
+        <label><input type="radio" name="category" data-label="Category" value="services"><span>{{icon:wrench}} Service</span></label>
+      </div>
+      <p></p>
+      <label>Type <span class="req">*</span><select name="type" data-label="Type" id="s-type" required><option value="">Choose a category first</option></select></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Describe it</legend>
+      <label>Title <span class="req">*</span><input name="title" data-label="Title" required maxlength="120" placeholder="For example: 80 acres of tillable ground, or John Deere 4440 with loader"></label>
+      <label>Short summary <span class="req">*</span><textarea name="summary" data-label="Summary" required maxlength="400" rows="3" placeholder="One or two plain sentences."></textarea></label>
+      <div id="s-attrs" class="grid2"></div>
+      <label>Anything else people should know<textarea name="description" data-label="Description" rows="5" maxlength="3000"></textarea></label>
+      <label>Price, if you want to state one<input name="price_text" data-label="Price (as stated)" maxlength="80" placeholder="Leave blank, or for example: $45,000 or best offer"><span class="hint">Only Farms is not a party to any sale. A price is just a public fact on the record.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Where</legend>
+      <div class="grid2">
+        <label>State <span class="req">*</span><select name="state" data-label="State" required><option value="">Choose a state</option>{{states}}</select></label>
+        <label>County <span class="req">*</span><input name="county" data-label="County" required maxlength="60" placeholder="For example: Story County"></label>
+      </div>
+      <label>How precise should the public map point be?<select name="precision" data-label="Location precision">
+        <option value="county">County level (the default)</option>
+        <option value="approximate">Approximate: rounded to about a kilometre</option>
+      </select><span class="hint">Livestock is always county level. If you choose approximate, tell us the nearest crossroads in your email reply, not here.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. About you (private)</legend>
+      <div class="grid2">
+        <label>Your name <span class="req">*</span><input name="name" data-label="Contributor name" required autocomplete="name"></label>
+        <label>Your email <span class="req">*</span><input name="email" type="email" data-label="Contributor email" required autocomplete="email"></label>
+      </div>
+      <label>Name to show on the record<input name="display_name" data-label="Display name" maxlength="80" placeholder="Your first name, farm name or organization. Leave blank to show 'Contributor'."></label>
+      <label class="check"><input type="checkbox" name="agree_guidelines" data-label="Agreed to guidelines" value="yes" required> <span>I have read the <a href="guidelines.html">contributor guidelines</a>, the details are true to the best of my knowledge, and I have the right to share them. <span class="req">*</span></span></label>
+      <label class="check"><input type="checkbox" name="agree_license" data-label="Agreed to license" value="yes" required> <span>Once published, the record's public fields are shared under the <a href="data.html#license">Open Database License</a>, and my text under CC BY 4.0. <span class="req">*</span></span></label>
+    </fieldset>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="form-actions">
+      <button class="btn gold" type="submit">{{icon:upload}} Send for review</button>
+      <span class="small">Your record goes to the moderators by email. Nothing is published until they approve it.</span>
+    </div>
+    <p class="form-status" role="status"></p>
+  </form>
+
+  <h2>What happens next</h2>
+  <ol>
+    <li>A moderator checks the record is in scope, not spam or a scam, not a duplicate, and not a privacy problem.</li>
+    <li>If anything needs changing, or to collect photos, we write back by email.</li>
+    <li>Once approved, the record gets a stable id and appears in browse, search, the map, and the next open-data export.</li>
+    <li>You can ask us to change or withdraw your record at any time through the <a href="contact.html">contact page</a>.</li>
+  </ol>
+  <p class="small">Comfortable with GitHub? You can also propose a record as a pull request: add a file to <code>data/listings/</code> in the <a href="https://github.com/jcali0351/onlyfarms">project repository</a>, following <a href="data/schema.json">the schema</a>. Never put an email address or phone number in a public file.</p>
+</div>

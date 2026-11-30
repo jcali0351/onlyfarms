@@ -1,0 +1,37 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-land-0002",
+  "slug": "240-acre-timber-hunting-vernon-county-wi",
+  "category": "land",
+  "type": "Hunting land",
+  "title": "240 acres of ridge timber and hunting ground in the Driftless",
+  "county": "Vernon County",
+  "state": "WI",
+  "fips": "55123",
+  "location_public": {
+    "lat": 43.6,
+    "lng": -90.83
+  },
+  "summary": "Steep hardwood ridges and a hay-field bottom in southwest Wisconsin's Driftless Area, with a spring creek along the east line.",
+  "description": "An example of a recreational land record. The map point is the middle of the county: the contributor has chosen not to publish the tract's exact location, which is the default on Only Farms.",
+  "attributes": {
+    "acres": 240,
+    "tillable_acres": 22,
+    "soils": "Contributor note: silt loam on the bottom field, thin soils on the ridges.",
+    "water": "Spring-fed creek on the east line; one pond.",
+    "buildings": "Pole shed, 30 x 40.",
+    "zoning": "Agricultural / forestry",
+    "access": "Town road to the bottom field; a field lane up the ridge"
+  },
+  "photos": [
+    "ford-tractor-sweden"
+  ],
+  "price_text": "Not stated"
+}

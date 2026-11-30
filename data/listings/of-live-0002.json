@@ -1,0 +1,32 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-live-0002",
+  "slug": "quarter-horse-geldings-weld-county-co",
+  "category": "livestock",
+  "type": "Horses",
+  "title": "Two registered Quarter Horse geldings",
+  "county": "Weld County",
+  "state": "CO",
+  "fips": "08123",
+  "location_public": {
+    "lat": 40.55,
+    "lng": -104.39
+  },
+  "summary": "Two ranch-broke geldings, used for sorting cattle and trail riding.",
+  "description": "An example horse record. Registration and use are the facts most people want first.",
+  "attributes": {
+    "breed": "American Quarter Horse",
+    "head": 2,
+    "class": "Geldings",
+    "age": "8 and 11 years",
+    "registration": "Registered (papers held by the contributor)",
+    "health_note": "Contributor's statement: current on vaccinations and Coggins."
+  }
+}

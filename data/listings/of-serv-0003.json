@@ -1,0 +1,31 @@
+{
+  "status": "published",
+  "source": "user",
+  "license": "ODbL 1.0 (record text: CC BY 4.0; photos keep their own licenses)",
+  "contributor": "Only Farms (example)",
+  "published_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "example": true,
+  "location_precision": "county",
+  "id": "of-serv-0003",
+  "slug": "center-pivot-repair-buffalo-county-ne",
+  "category": "services",
+  "type": "Irrigation services",
+  "title": "Center pivot service and repair",
+  "county": "Buffalo County",
+  "state": "NE",
+  "fips": "31019",
+  "location_public": {
+    "lat": 40.86,
+    "lng": -99.07
+  },
+  "summary": "Pivot start-up, winterizing, tire and gearbox work, and panel troubleshooting in central Nebraska.",
+  "description": "An example irrigation service record.",
+  "attributes": {
+    "service_area": "Central Nebraska, Platte Valley",
+    "season": "March to November",
+    "equipment_used": "Service truck with boom",
+    "experience": "Example entry: works on most pivot brands",
+    "rates": "Hourly plus parts; ask"
+  }
+}

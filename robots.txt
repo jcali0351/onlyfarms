@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /pages/
+
+Sitemap: https://jcali0351.github.io/onlyfarms/sitemap.xml
