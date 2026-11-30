@@ -213,7 +213,3 @@ ul.of-states li { padding: 3px 0; break-inside: avoid; }
 .of-wx-drought { margin: 8px 0 0; max-width: 760px; }
 .of-wx-drought img { width: 100%; height: auto; border: 1px solid var(--of-line); border-radius: 4px; background: #fff; }
 .of-wx-drought figcaption, .of-wx-src { font-size: .82rem; color: var(--of-al); }
-
-/* the colour logo (tools/make_logo_color.py): tall enough for the roundel's detail */
-body .tc-header .tc-brand img, body .top .brand img { height: 64px; width: auto; }
-@media (max-width: 700px) { body .tc-header .tc-brand img, body .top .brand img { height: 48px; } }
