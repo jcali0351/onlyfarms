@@ -189,3 +189,27 @@ body .text-block + .html-block { background: var(--of-paper) !important; }
 .of-lf-more-wrap { text-align: center; margin-top: 18px; }
 ul.of-states { list-style: none; padding: 0; columns: 5 160px; margin: 12px 0 0; }
 ul.of-states li { padding: 3px 0; break-inside: avoid; }
+
+/* farm weather and drought (farm.js) */
+.of-wx-find { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 16px; background: #fff; border: 1px solid var(--of-line); border-radius: 6px; }
+.of-wx-find label { display: grid; gap: 4px; flex: 1; min-width: 220px; font-weight: 700; font-size: .85rem; color: var(--of-navy); }
+.of-wx-find input { font: inherit; font-weight: 400; padding: 9px 10px; border: 2px solid var(--of-line); border-radius: 4px; }
+.of-wx-status { color: var(--of-al); }
+.of-wx-place { margin: 18px 0 10px; }
+.of-wx-alerts { display: grid; gap: 8px; margin-bottom: 12px; }
+.of-wx-alert { background: #FFF4E5; border-left: 4px solid #C45C26; border-radius: 3px; padding: 10px 14px; }
+.of-wx-alert.frost { background: #E8F1FB; border-left-color: #2C6FB2; }
+.of-wx-alert summary { cursor: pointer; }
+.of-wx-ok { color: var(--of-sky); font-weight: 700; }
+.of-wx-frost { padding: 10px 14px; background: #E8F1FB; border-radius: 4px; font-weight: 700; }
+.of-wx-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.of-wx-day { background: #fff; border: 1px solid var(--of-line); border-radius: 6px; padding: 10px 12px; font-size: .9rem; }
+.of-wx-day.night { background: #F2EEE3; }
+.of-wx-day p { margin: 2px 0; }
+.of-wx-day img { display: block; border-radius: 4px; margin: 4px 0; }
+.of-wx-name { font-weight: 700; color: var(--of-navy); }
+.of-wx-t { font-size: 1.3rem; font-weight: 800; }
+.of-wx-wind { color: var(--of-al); font-size: .82rem; }
+.of-wx-drought { margin: 8px 0 0; max-width: 760px; }
+.of-wx-drought img { width: 100%; height: auto; border: 1px solid var(--of-line); border-radius: 4px; background: #fff; }
+.of-wx-drought figcaption, .of-wx-src { font-size: .82rem; color: var(--of-al); }

@@ -195,4 +195,66 @@
       if (st.state && d.counts[st.state]) { sel.value = st.state; load(st.state); } else { st.state = ""; draw(true); }
     }).catch(function () { count.textContent = "The directory didn’t load. Please refresh the page."; });
   })();
+
+  // ---------------------------------------------------------------- 4. farm weather and drought (.of-wx)
+  (function () {
+    var box = document.querySelector(".of-wx"); if (!box) return;
+    var ST = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia",
+      HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts",
+      MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico",
+      NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
+      SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+    box.innerHTML = '<form class="of-wx-find" role="search"><label><span>Town, county or ZIP</span><input type="search" placeholder="e.g. Ames, Iowa or 54401" autocomplete="off"></label>' +
+      '<button class="btn" type="submit">Show the weather</button>' + (navigator.geolocation ? '<button class="btn of-wx-here" type="button">Use my location</button>' : "") + "</form>" +
+      '<p class="of-wx-status" aria-live="polite"></p><div class="of-wx-out"></div>';
+    var input = box.querySelector("input"), status = box.querySelector(".of-wx-status"), out = box.querySelector(".of-wx-out");
+    function j(u) { return fetch(u, { headers: { Accept: "application/geo+json" } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+    function show(lat, lon, label) {
+      lat = (+lat).toFixed(4); lon = (+lon).toFixed(4);
+      try { localStorage.setItem("of-wx", JSON.stringify({ lat: lat, lon: lon, label: label })); } catch (e) { /* storage off */ }
+      status.textContent = "Asking the National Weather Service…"; out.innerHTML = "";
+      j("https://api.weather.gov/points/" + lat + "," + lon).then(function (p) {
+        var pr = p.properties, rl = pr.relativeLocation && pr.relativeLocation.properties, state = rl ? rl.state : "";
+        var place = label || (rl ? rl.city + ", " + rl.state : lat + ", " + lon);
+        return Promise.all([j(pr.forecast), j("https://api.weather.gov/alerts/active?point=" + lat + "," + lon).catch(function () { return { features: [] }; })]).then(function (r) {
+          var periods = r[0].properties.periods || [], alerts = (r[1].features || []).map(function (f) { return f.properties; });
+          var frost = alerts.filter(function (a) { return /frost|freeze/i.test(a.event); });
+          status.textContent = "";
+          out.innerHTML = '<h3 class="of-wx-place">' + esc(place) + "</h3>" +
+            (alerts.length ? '<div class="of-wx-alerts">' + alerts.map(function (a) {
+              return '<details class="of-wx-alert' + (/frost|freeze/i.test(a.event) ? " frost" : "") + '"><summary><b>' + esc(a.event) + "</b> " + esc(a.headline || "") + "</summary><p>" +
+                esc((a.description || "").slice(0, 1200)) + "</p>" + (a.instruction ? "<p><b>What to do:</b> " + esc(a.instruction.slice(0, 600)) + "</p>" : "") + "</details>"; }).join("") + "</div>"
+              : '<p class="of-wx-ok">No active weather alerts here.</p>') +
+            (frost.length ? '<p class="of-wx-frost">Frost or freeze alert: protect tender crops, water lines and young stock.</p>' : "") +
+            '<div class="of-wx-days">' + periods.slice(0, 14).map(function (d) {
+              return '<div class="of-wx-day' + (d.isDaytime ? "" : " night") + '"><p class="of-wx-name">' + esc(d.name) + "</p>" +
+                (d.icon ? '<img src="' + esc(d.icon.replace(/\?size=\w+/, "?size=medium")) + '" alt="" width="64" height="64" loading="lazy">' : "") +
+                '<p class="of-wx-t">' + esc(d.temperature) + "°" + esc(d.temperatureUnit) + "</p><p>" + esc(d.shortForecast) + "</p><p class=\"of-wx-wind\">" + esc(d.windSpeed + " " + d.windDirection) +
+                (d.probabilityOfPrecipitation && d.probabilityOfPrecipitation.value != null ? " · " + d.probabilityOfPrecipitation.value + "% rain" : "") + "</p></div>"; }).join("") + "</div>" +
+            (ST[state] ? '<h3>Drought in ' + esc(ST[state]) + '</h3><figure class="of-wx-drought"><img src="https://droughtmonitor.unl.edu/data/png/current/current_' + state.toLowerCase() +
+              '_trd.png" alt="This week’s U.S. Drought Monitor map of ' + esc(ST[state]) + '" loading="lazy"><figcaption>U.S. Drought Monitor, this week. Map courtesy of the National Drought Mitigation Center, ' +
+              'University of Nebraska–Lincoln, with USDA and NOAA. <a href="https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?' + state.toLowerCase() + '" target="_blank" rel="noopener">County detail</a>.</figcaption></figure>' : "") +
+            '<p class="of-wx-src">Forecast and alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>, ' +
+            '<a href="https://forecast.weather.gov/MapClick.php?lat=' + lat + "&lon=" + lon + '" target="_blank" rel="noopener">full forecast for this point</a>. Always check official warnings before you act.</p>';
+        });
+      }).catch(function () { status.textContent = "The National Weather Service didn’t answer for that place. It covers the United States only; please try again in a moment."; });
+    }
+    box.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault(); var q = input.value.trim(); if (!q) return;
+      status.textContent = "Finding " + q + "…";
+      fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=us&limit=1&q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r[0]) { status.textContent = "That place wasn’t found. Try a town and state, or a ZIP code."; return; }
+        show(r[0].lat, r[0].lon, r[0].display_name.split(",").slice(0, 3).join(","));
+      }).catch(function () { status.textContent = "The place search didn’t answer. Please try again."; });
+    });
+    var here = box.querySelector(".of-wx-here");
+    if (here) here.addEventListener("click", function () {
+      status.textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(function (p) { show(p.coords.latitude, p.coords.longitude, ""); }, function () { status.textContent = "Your location isn’t available. Type a town instead."; });
+    });
+    var q0 = new URLSearchParams(location.search), saved = null;
+    try { saved = JSON.parse(localStorage.getItem("of-wx") || "null"); } catch (e) { /* storage off */ }
+    if (q0.get("lat") && q0.get("lon")) show(q0.get("lat"), q0.get("lon"), "");
+    else if (saved) show(saved.lat, saved.lon, saved.label);
+  })();
 })();
