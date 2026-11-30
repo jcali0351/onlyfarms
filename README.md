@@ -44,6 +44,16 @@ It updates entries by slug and copies the tractor photos from the CMS stock libr
 The original static build (`node tools/build.mjs`, the built root pages and the record folders) is kept for the
 exports and as a fallback; it is no longer what the address serves.
 
+
+### Local food directory
+
+The Local food page lists the USDA Local Food Directories (USDA AMS, usdalocalfoodportal.com): about 27,000 farmers
+markets, on-farm markets, CSAs, food hubs and agritourism farms, one state at a time (farm.js). To refresh it, open
+https://www.usdalocalfoodportal.com/fe/datasharing/ in a browser, paste `tools/usda_local_food.js` into the console
+(the bulk endpoint only answers a browser), move the saved `usda-local-food.json` to `data/sources/`, run
+`python tools/split_local_food.py` and then the CMS builder. Kept: public business fields only (no personal names,
+phones or emails); street addresses only for markets and food hubs; farm points rounded to about 1 km.
+
 ## Records
 
 Every record is reviewed by a person before it is added. The build refuses any record that has an email address, a
