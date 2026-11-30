@@ -187,3 +187,5 @@ body .text-block + .html-block { background: var(--of-paper) !important; }
 .of-lf-states { list-style: none; padding: 0; margin: 0; columns: 4 200px; }
 .of-lf-states li { padding: 3px 0; break-inside: avoid; } .of-lf-states small { color: var(--of-al); }
 .of-lf-more-wrap { text-align: center; margin-top: 18px; }
+ul.of-states { list-style: none; padding: 0; columns: 5 160px; margin: 12px 0 0; }
+ul.of-states li { padding: 3px 0; break-inside: avoid; }

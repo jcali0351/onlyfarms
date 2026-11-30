@@ -227,6 +227,10 @@ DATA = {"content": CONTENT, "lf_files": LF_FILES, "entries": ENTRIES, "tractors"
         "seasons": [{"name": a, "text": b, "f": t["f"]} for a, b, t in SEASONS], "catpic": CAT_PIC, "places": PLACES, "text": TEXT, "journal": jbody,
         "counts": counts, "cats": {k: {"title": v["title"], "blurb": v["blurb"]} for k, v in CATS.items()}}
 
+ZILLOW = ('<p>Only Farms doesn’t copy commercial listings, but these links open Zillow’s own search of land and lots for sale in each state, '
+          'where farmland, ranches and acreage are listed by agents and owners. Zillow and its listing agents own those listings; Only Farms has no part in them and gets nothing from them.</p>'
+          '<ul class="of-states">' + "".join(f'<li><a href="https://www.zillow.com/{k.lower()}/land/" target="_blank" rel="noopener">{v}</a></li>' for k, v in {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'DC': 'District of Columbia', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming'}.items()) + "</ul>")
+DATA["zillow"] = ZILLOW
 PAGES_JS = r"""
   const C = DATA.counts, T = DATA.text;
   const prosePage = (k) => [nb("text", { heading: T[k][0], body: T[k][1] ? "<p>" + T[k][1] + "</p>" : "" }), nb("html", { html: '<div class="of-prose">' + T[k][2] + "</div>" })];
@@ -252,6 +256,7 @@ PAGES_JS = r"""
     nb("text", { heading: "Browse the database", body: "<p>Every published record, by category. Open a record for its full details, its official context and its open-data file. Filter each list by type or search it.</p><p class=\"of-note\"><span class=\"of-example\">Example</span> The records today are examples that show the format. Real records replace them as they pass review.</p>" }),
     nb("map", { heading: "Records on the map", provider: "openstreetmap", places: DATA.places, zoom: 4, height: "large", directions_button: false, directions_link: false, show_list: true }),
     coll("land", { heading: "Land", intro: DATA.cats.land.blurb, filters: true, search: true }),
+    nb("text", { heading: "Land for sale on Zillow", body: DATA.zillow }),
     coll("equipment", { heading: "Equipment", intro: DATA.cats.equipment.blurb, filters: true, search: true }),
     coll("livestock", { heading: "Livestock", intro: DATA.cats.livestock.blurb + " Livestock records always publish the county only.", filters: true, search: true }),
     coll("services", { heading: "Services", intro: DATA.cats.services.blurb, filters: true, search: true }),
