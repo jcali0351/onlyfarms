@@ -205,7 +205,24 @@ PLACES = [{"name": r["title"][:80], "address": f'{r["county"]}, {r["state"]}', "
 counts = {"tractors": len(TRACTORS), "makes": len({t["m"] for t in TRACTORS if t["m"]}), "records": len(LISTINGS),
           "work": {name: sum(1 for e in ENTRIES["tractors"] if e["data"]["work"] == name) for name in WORK_NAMES}}
 
-DATA = {"content": CONTENT, "entries": ENTRIES, "tractors": [{"f": t["f"], "src": t["src"], "t": t["t"]} for t in TRACTORS], "hero": HERO,
+LF = R("data/localfood/index.json")
+LF_FILES = sorted(p.name for p in (ROOT / "data/localfood").glob("*.json"))
+lf_kind = {}
+for c in LF["counts"].values():
+    for k, n in c.items(): lf_kind[k] = lf_kind.get(k, 0) + n
+counts["lf"] = {"total": LF["total"], "states": len(LF["counts"]), "fetched": LF["fetched"], **lf_kind}
+
+swap("sources", "<tr><td><a href=\"https://www.data.gov/\">data.gov</a></td>",
+     '<tr><td><a href="https://www.usdalocalfoodportal.com/">USDA AMS Local Food Directories</a></td><td>The U.S. Department of Agriculture&rsquo;s directories of farmers markets, on-farm markets, CSAs, food hubs and agritourism operations, listed by the operations themselves and offered for public download.</td>'
+     '<td>The <a href="local-food.html">Local food</a> directory, credited to USDA AMS. Names, towns, products, seasons and payment only: no personal names, phones or emails; street addresses only for markets and food hubs.</td></tr>\n'
+     "<tr><td><a href=\"https://www.data.gov/\">data.gov</a></td>")
+swap("data", "<tr><td><a href=\"https://github.com/jcali0351/onlyfarms/blob/main/data/schema.json\">",
+     f'<tr><td><a href="{REPO}data/localfood">data/localfood/</a></td><td>The Local food directory: one file per state, from the USDA Local Food Directories (fetched {LF["fetched"]}), and index.json with the counts. Credit USDA AMS when you reuse it.</td></tr>\n'
+     "<tr><td><a href=\"https://github.com/jcali0351/onlyfarms/blob/main/data/schema.json\">")
+swap("privacy", "<h2>What we collect</h2>",
+     "<h2>The Local food directory</h2>\n<p>The <a href=\"local-food.html\">Local food</a> directory republishes listings that markets and farms placed in the USDA Local Food Directories for the public. We keep the business name, town, products, season and payment details. We leave out personal names, phone numbers and email addresses, show a street address only for farmers markets and food hubs, and round a farm's map point to about a kilometre. To change a listing, update it at the USDA directory; to have it removed here, <a href=\"contact.html\">write to us</a> with its listing number.</p>\n<h2>What we collect</h2>")
+
+DATA = {"content": CONTENT, "lf_files": LF_FILES, "entries": ENTRIES, "tractors": [{"f": t["f"], "src": t["src"], "t": t["t"]} for t in TRACTORS], "hero": HERO,
         "decades": [{"label": lab, "f": t["f"], "title": t["t"], "slug": t["slug"]} for lab, t in DECADES],
         "seasons": [{"name": a, "text": b, "f": t["f"]} for a, b, t in SEASONS], "catpic": CAT_PIC, "places": PLACES, "text": TEXT, "journal": jbody,
         "counts": counts, "cats": {k: {"title": v["title"], "blurb": v["blurb"]} for k, v in CATS.items()}}
@@ -220,6 +237,7 @@ PAGES_JS = r"""
       button_text: "Browse the database", button_link: "database", call_button: false, image: media[DATA.hero[0]] || "", layout: "background" }),
     nb("gallery", { heading: "", source: "tag", tag: "hero-slide", layout: "grid", columns: "4", captions: true, lightbox: true, limit: 8 }),
     nb("columns", { heading: "Four kinds of record", style: "cards", picture: "wide", areas: [cat("land", "database"), cat("equipment", "database"), cat("livestock", "database"), cat("services", "database")] }),
+    nb("text", { heading: "Find local food near you", body: "<p>" + C.lf.total.toLocaleString("en-US") + " farmers markets, on-farm markets, CSAs, food hubs and agritourism farms in " + C.lf.states + " states and territories, from the USDA Local Food Directories. Choose a state, narrow it to markets that take SNAP, or search for honey, apples or grass-fed beef.</p><p><a class=\"btn\" href=\"local-food.html\">Open the local food directory</a></p>" }),
     nb("columns", { heading: "How the database works", style: "lined", areas: [
       { heading: "Browse", text: "<p>Search by place and category. Open any published record. No account is required to look.</p>", button_text: "Browse the database", button_link: "database" },
       { heading: "Submit", text: "<p>Farmers, landowners, dealers and groups can add a record. A person reviews every new record before it goes public.</p>", button_text: "Submit a record", button_link: "submit" },
@@ -239,6 +257,10 @@ PAGES_JS = r"""
     coll("services", { heading: "Services", intro: DATA.cats.services.blurb, filters: true, search: true }),
     coll("orgs", { heading: "Organizations", intro: "Dealers, co-ops and sale barns that publish their records here, with one shared inbox instead of a salesperson's personal phone number.", layout: "list", filters: false, search: false }),
   ], { seo_description: "Browse Only Farms records of American farmland, equipment, livestock and farm services, on a map and by category." }));
+  order.push(await page("local-food", "Local food", [
+    nb("text", { heading: "Local food directory", body: "<p>" + C.lf.total.toLocaleString("en-US") + " places to buy straight from farmers: " + C.lf.farmersmarket.toLocaleString("en-US") + " farmers markets, " + C.lf.onfarmmarket.toLocaleString("en-US") + " on-farm markets, " + C.lf.csa.toLocaleString("en-US") + " CSAs, " + C.lf.foodhub.toLocaleString("en-US") + " food hubs and " + C.lf.agritourism.toLocaleString("en-US") + " agritourism farms. Choose a state, then narrow by kind, by SNAP or by a word such as a town, a product or a growing method.</p><p><small>From the <a href=\"https://www.usdalocalfoodportal.com/\">USDA Local Food Directories</a> (USDA Agricultural Marketing Service), where markets and farms list themselves; fetched " + C.lf.fetched + ". Listings change with the seasons: check dates and hours with the market or farm before you go. Run a market or farm? Update your listing at the USDA directory.</small></p>" }),
+    nb("html", { html: '<div class="of-lf" id="directory"><p>Loading the directory. It needs JavaScript; the same data is in the <a href="data.html">open data</a>.</p></div>' }),
+  ], { seo_description: "Farmers markets, on-farm markets, CSAs, food hubs and agritourism farms across the United States, by state, from the USDA Local Food Directories." }));
   order.push(await page("tractors", "Tractors", [
     nb("text", { heading: "Every tractor in the barn", body: "<p>" + C.tractors + " photographs of farm tractors and the work they do, from " + C.makes + " makes, Allis to Zetor: in the field (" + C.work["In the field"] + "), at hay and harvest (" + C.work["Hay and harvest"] + "), in winter (" + C.work["Winter work"] + "), at shows and rallies (" + C.work["Shows and rallies"] + ") and up close (" + C.work["Up close"] + "). Filter by the work or the era, or search by make. Open any photograph for its photographer and license.</p>" }),
     coll("tractors", { heading: "The gallery", columns: "4", filters: true, search: true }),
@@ -311,6 +333,8 @@ script = f"""/* Only Farms → Tenshi CMS builder. Generated by tools/cms_site.p
   await api("PUT", "/api/templates/" + TPL + "/file", {{ path: "style.css", text: atlasCss + "\\n" + await (await raw("cms/farm.css")).text() }});
   await api("PUT", "/api/templates/" + TPL + "/file", {{ path: "site.js", text: atlasJs + "\\n" + await (await raw("cms/farm.js")).text() }});
   await api("PUT", "/api/templates/" + TPL + "/file", {{ path: "favicon.svg", text: await (await raw("img/brand/favicon.svg")).text() }});
+  await pool(DATA.lf_files, 4, async (f) => {{ await api("PUT", "/api/templates/" + TPL + "/file", {{ path: "localfood/" + f, text: await (await raw("data/localfood/" + f)).text() }}); }});
+  say("local food files: " + DATA.lf_files.length);
   const lh = new DOMParser().parseFromString(await (await fetch("/templates/" + TPL + "?file=layout.html.j2")).text(), "text/html").querySelector("textarea");
   if (lh && lh.value) {{
     const ICON = '  <link rel="icon" href="{{{{ asset(' + "'favicon.svg'" + ') }}}}" type="image/svg+xml">';
@@ -416,7 +440,7 @@ script = f"""/* Only Farms → Tenshi CMS builder. Generated by tools/cms_site.p
     ch.header = Object.assign(ch.header || {{}}, {{ enabled: true, cta_text: "Submit a record", cta_link: "submit", show_phone: false, show_name: false, logo_media: media.logo || null, menu: "pages" }});
     ch.footer = Object.assign(ch.footer || {{}}, {{ enabled: true, show_contact: false,
       about: "The open database for American agriculture, and a gallery of tractors at work. A free public project from Tenshi Systems: a database and a directory, not a broker, not an auction house, and not a party to any sale.",
-      columns: [{{ heading: "Database", links: [{{ label: "Browse the database", link: "database" }}, {{ label: "Submit a record", link: "submit" }}, {{ label: "Open data", link: "data" }}, {{ label: "Data sources", link: "sources" }}, {{ label: "Contributor guidelines", link: "guidelines" }}] }},
+      columns: [{{ heading: "Database", links: [{{ label: "Browse the database", link: "database" }}, {{ label: "Local food directory", link: "local-food" }}, {{ label: "Submit a record", link: "submit" }}, {{ label: "Open data", link: "data" }}, {{ label: "Data sources", link: "sources" }}, {{ label: "Contributor guidelines", link: "guidelines" }}] }},
                 {{ heading: "Tractors", links: [{{ label: "The gallery", link: "tractors" }}, {{ label: "Through the decades", link: "decades" }}, {{ label: "Photo credits", link: "credits" }}, {{ label: "Journal", link: "journal" }}] }},
                 {{ heading: "About", links: [{{ label: "About Only Farms", link: "about" }}, {{ label: "Privacy", link: "privacy" }}, {{ label: "Terms", link: "terms" }}, {{ label: "Contact", link: "contact" }}] }}],
       copyright: "© {{year}} Tenshi Systems · Database under the ODbL 1.0 · Text CC BY 4.0 unless noted · Photographs under the license on each file" }});
