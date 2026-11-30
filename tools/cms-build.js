@@ -174,7 +174,7 @@
       fields: [{ label: "Category", type: "select", required: true, options: "Land, Equipment, Livestock, Services" },
                { label: "Type (for example Farmland, Tractor, Cattle, Custom field work)", type: "text", required: true },
                { label: "Title", type: "text", required: true }, { label: "Short summary", type: "textarea", required: true },
-               { label: "Details (acres, make and model, year, hours, breed and head, service area, as fits)", type: "textarea" },
+               { label: "Details: acres, make, model, year, hours, breed, head or service area", type: "textarea" },
                { label: "Price, if you want to state one", type: "text" },
                { label: "State", type: "text", required: true }, { label: "County", type: "text", required: true },
                { label: "How precise should the public map point be?", type: "select", options: "County level (the default), Approximate: rounded to about a kilometre" },
