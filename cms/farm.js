@@ -3,7 +3,6 @@
    2. Record pages get a class for their kind (land, equipment, livestock, services, organizations, tractor),
       so the facts box is labelled "Land record", "Photo record" and so on.
    Everything works without JavaScript. Reduced motion: no slideshow motion. */
-   Everything works without JavaScript too: the gallery, plain photos, link lists. Reduced motion: no slideshow motion. */
 (function () {
   "use strict";
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
