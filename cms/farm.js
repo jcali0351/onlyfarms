@@ -53,7 +53,7 @@
       load(s, function () {
         slides.forEach(function (x, k) { x.el.classList.toggle("on", k === i); x.el.classList.toggle("was", k === cur && k !== i); });
         bars.forEach(function (b, k) { b.classList.toggle("done", k < i); b.classList.toggle("now", k === i); b.setAttribute("aria-current", k === i ? "true" : "false"); });
-        cap.textContent = s.cap ? "Photo: " + s.cap.replace(/\s+—\s+https?:\/\/\S+$/, "") : "";
+        cap.textContent = s.cap ? "Photo: " + s.cap.replace(/^Photo:s*/i, "").replace(/\s+—\s+https?:\/\/\S+$/, "") : "";
         cur = i;
         load(slides[(i + 1) % slides.length], function () {});
         schedule(DELAY, true);
