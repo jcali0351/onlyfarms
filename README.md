@@ -3,31 +3,46 @@
 **The Open Database for American Agriculture.** A free, public database and directory of agricultural land,
 equipment, livestock and farm services. Browse it, map it, submit to it, download it.
 
-Live: https://onlyfarms.tenshisystems.com/
+Live: https://onlyfarms.tenshisystems.com/ (Tenshi CMS site 72)
 
 A free public project from Tenshi Systems. It is a database and a directory: not a broker, not an auction house,
 and not a party to any sale.
 
 ## How it works
 
-A static site on GitHub Pages (main branch, site root, custom domain onlyfarms.tenshisystems.com via the CNAME file). Node 20+ builds the pages; there are no packages.
+Since 2026-11-30 Only Farms is a native site in the Tenshi CMS (cms.tenshisystems.com, site 72, template "only-farms":
+a copy of Atlas plus `cms/farm.css` and `cms/farm.js`). It combines the two earlier Only Farms sites: this open
+database and the tractor gallery that lived at tenshisystems.com/only-farms/ (that address now redirects here).
+Pages: Home, Database (records on a map and by category), Tractors (all 378 gallery photos, filter by the work and
+the era), Through the decades, Journal, About, plus Data sources, Open data, Guidelines, Photo credits, Submit,
+Contact, Privacy and Terms. Edit text and records in the CMS, or change the files here and re-run the builder:
 
 ```
-node tools/build.mjs          # build pages, record pages, exports, search index, sitemap
-node tools/build.mjs --check  # validate records only (the GitHub Action runs this)
+python tools/cms_site.py      # writes tools/cms-build.js from data/ and pages/
 ```
+
+then, in a browser tab signed in to the CMS (after pushing):
+
+```js
+window.OF = { siteId: 72, raw: "https://raw.githubusercontent.com/jcali0351/onlyfarms/<commit>/", deploy: true };
+eval(await (await fetch(OF.raw + "tools/cms-build.js")).text())
+```
+
+It updates entries by slug and copies the tractor photos from the CMS stock library once, with their credits.
 
 | Path | What it is |
 | --- | --- |
-| `pages/**/*.html` | Hand-written page bodies with a JSON header comment. **Edit these, not the built root pages.** |
 | `data/categories.json` | The four categories, their record types and their fields. |
 | `data/listings/*.json` | Published records, one file each. Public, non-personal fields only. |
 | `data/organizations/*.json` | Dealer / co-op / sale-barn profiles. |
-| `data/photos.json` | Credits for every photo (built by `tools/photos.py` from the photo catalog). |
-| `data/schema.json` | JSON Schema for one record. |
-| `land/ equipment/ livestock/ services/ organizations/` | Built. Each record has an `.html` page and a `.json` file. |
-| `data/latest.json`, `data/export-*.json`, `data/index.json` | Built: the open export, dated snapshots, the slim map index. |
-| `sitemap.xml`, `robots.txt` | Built. |
+| `data/tractor-photos.json` | The tractor gallery's 378 photos: title, kinds of work, year, make, credit (from the CMS stock library). |
+| `data/photos.json` | Credits for the database's own photos (all of them are in the tractor set too). |
+| `data/schema.json`, `data/latest.json`, `data/export-*.json` | The record schema and the open exports, linked from the Open data page. |
+| `pages/*.html` | Page text the builder carries into the CMS (About, Sources, Data, Guidelines, Privacy, Terms, the Journal). |
+| `cms/`, `img/brand/`, `tools/cms_site.py`, `tools/make_logo.py` | The CMS template add-ons, logo and builder. |
+
+The original static build (`node tools/build.mjs`, the built root pages and the record folders) is kept for the
+exports and as a fallback; it is no longer what the address serves.
 
 ## Records
 
