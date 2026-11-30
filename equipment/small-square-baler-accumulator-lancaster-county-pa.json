@@ -32,14 +32,14 @@
   "photos": [
     {
       "id": "baling-small-square-bales",
-      "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales.webp",
+      "url": "https://onlyfarms.tenshisystems.com/img/photos/baling-small-square-bales.webp",
       "credit": "Glendon Kuhns",
       "license": "CC0 1.0 Universal (Public Domain Dedication)",
       "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales.jpg"
     },
     {
       "id": "baling-small-square-bales-with-accumulator",
-      "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales-with-accumulator.webp",
+      "url": "https://onlyfarms.tenshisystems.com/img/photos/baling-small-square-bales-with-accumulator.webp",
       "credit": "Glendon Kuhns",
       "license": "CC0 1.0 Universal (Public Domain Dedication)",
       "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales_with_Accumulator.jpg"
@@ -47,5 +47,5 @@
   ],
   "org": "of-org-0001",
   "price_text": "Not stated",
-  "url": "https://jcali0351.github.io/onlyfarms/equipment/small-square-baler-accumulator-lancaster-county-pa.html"
+  "url": "https://onlyfarms.tenshisystems.com/equipment/small-square-baler-accumulator-lancaster-county-pa.html"
 }

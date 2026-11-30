@@ -2,7 +2,7 @@
   "name": "Only Farms",
   "description": "The Open Database for American Agriculture",
   "license": "ODbL-1.0 (database); CC BY 4.0 (original text and photos unless a record says otherwise); photos keep their own licenses",
-  "schema": "https://jcali0351.github.io/onlyfarms/data/schema.json",
+  "schema": "https://onlyfarms.tenshisystems.com/data/schema.json",
   "generated": "2026-11-30",
   "record_count": 12,
   "records": [
@@ -42,7 +42,7 @@
       "photos": [
         {
           "id": "case-ih-maxxum-5150",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/case-ih-maxxum-5150.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/case-ih-maxxum-5150.webp",
           "credit": "PtiBzh",
           "license": "CC0 1.0 Universal (Public Domain Dedication)",
           "source_url": "https://commons.wikimedia.org/wiki/File:Case_IH_Maxxum_5150.jpg"
@@ -50,7 +50,7 @@
       ],
       "org": "of-org-0001",
       "price_text": "Not stated",
-      "url": "https://jcali0351.github.io/onlyfarms/equipment/case-ih-maxxum-5150-stearns-county-mn.html"
+      "url": "https://onlyfarms.tenshisystems.com/equipment/case-ih-maxxum-5150-stearns-county-mn.html"
     },
     {
       "status": "published",
@@ -86,14 +86,14 @@
       "photos": [
         {
           "id": "baling-small-square-bales",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/baling-small-square-bales.webp",
           "credit": "Glendon Kuhns",
           "license": "CC0 1.0 Universal (Public Domain Dedication)",
           "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales.jpg"
         },
         {
           "id": "baling-small-square-bales-with-accumulator",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-small-square-bales-with-accumulator.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/baling-small-square-bales-with-accumulator.webp",
           "credit": "Glendon Kuhns",
           "license": "CC0 1.0 Universal (Public Domain Dedication)",
           "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Small_Square_Bales_with_Accumulator.jpg"
@@ -101,7 +101,7 @@
       ],
       "org": "of-org-0001",
       "price_text": "Not stated",
-      "url": "https://jcali0351.github.io/onlyfarms/equipment/small-square-baler-accumulator-lancaster-county-pa.html"
+      "url": "https://onlyfarms.tenshisystems.com/equipment/small-square-baler-accumulator-lancaster-county-pa.html"
     },
     {
       "status": "published",
@@ -137,14 +137,14 @@
       "photos": [
         {
           "id": "1967-john-deere-model-4020-pic1",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/1967-john-deere-model-4020-pic1.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/1967-john-deere-model-4020-pic1.webp",
           "credit": "Alf van Beem",
           "license": "CC0 1.0 Universal (Public Domain Dedication)",
           "source_url": "https://commons.wikimedia.org/wiki/File:1967_John_Deere_model_4020_pic1.JPG"
         }
       ],
       "price_text": "Not stated",
-      "url": "https://jcali0351.github.io/onlyfarms/equipment/john-deere-4020-restored-cass-county-nd.html"
+      "url": "https://onlyfarms.tenshisystems.com/equipment/john-deere-4020-restored-cass-county-nd.html"
     },
     {
       "status": "published",
@@ -182,14 +182,14 @@
       "photos": [
         {
           "id": "farmer-and-tractor-planting",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/farmer-and-tractor-planting.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/farmer-and-tractor-planting.webp",
           "credit": "Scott Bauer, U.S. Department of Agriculture",
           "license": "Public domain",
           "source_url": "https://commons.wikimedia.org/wiki/File:Farmer_and_tractor_planting.jpg"
         }
       ],
       "price_text": "Not stated",
-      "url": "https://jcali0351.github.io/onlyfarms/land/160-acre-cropland-story-county-ia.html"
+      "url": "https://onlyfarms.tenshisystems.com/land/160-acre-cropland-story-county-ia.html"
     },
     {
       "status": "published",
@@ -226,14 +226,14 @@
       "photos": [
         {
           "id": "ford-tractor-sweden",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/ford-tractor-sweden.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/ford-tractor-sweden.webp",
           "credit": "Guttorm Flatabø ( user:dittaeva ).",
           "license": "Public domain",
           "source_url": "https://commons.wikimedia.org/wiki/File:Ford_tractor,_Sweden.jpg"
         }
       ],
       "price_text": "Not stated",
-      "url": "https://jcali0351.github.io/onlyfarms/land/240-acre-timber-hunting-vernon-county-wi.html"
+      "url": "https://onlyfarms.tenshisystems.com/land/240-acre-timber-hunting-vernon-county-wi.html"
     },
     {
       "status": "published",
@@ -271,14 +271,14 @@
       "photos": [
         {
           "id": "green-tractor-on-a-country-road",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/green-tractor-on-a-country-road.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/green-tractor-on-a-country-road.webp",
           "credit": "NE2",
           "license": "CC0 1.0 Universal (Public Domain Dedication)",
           "source_url": "https://commons.wikimedia.org/wiki/File:Share_the_road_with_tractors.jpg"
         }
       ],
       "price_text": "Not stated",
-      "url": "https://jcali0351.github.io/onlyfarms/land/640-acre-native-pasture-cherry-county-ne.html"
+      "url": "https://onlyfarms.tenshisystems.com/land/640-acre-native-pasture-cherry-county-ne.html"
     },
     {
       "status": "published",
@@ -310,7 +310,7 @@
         "age": "About 2 years",
         "health_note": "Contributor's statement: vaccinated on a herd program; ask for records."
       },
-      "url": "https://jcali0351.github.io/onlyfarms/livestock/angus-cross-bred-heifers-lawrence-county-mo.html",
+      "url": "https://onlyfarms.tenshisystems.com/livestock/angus-cross-bred-heifers-lawrence-county-mo.html",
       "photos": []
     },
     {
@@ -344,7 +344,7 @@
         "registration": "Registered (papers held by the contributor)",
         "health_note": "Contributor's statement: current on vaccinations and Coggins."
       },
-      "url": "https://jcali0351.github.io/onlyfarms/livestock/quarter-horse-geldings-weld-county-co.html",
+      "url": "https://onlyfarms.tenshisystems.com/livestock/quarter-horse-geldings-weld-county-co.html",
       "photos": []
     },
     {
@@ -377,7 +377,7 @@
         "age": "1 to 4 years",
         "health_note": "Contributor's statement: grass-raised, FAMACHA-scored."
       },
-      "url": "https://jcali0351.github.io/onlyfarms/livestock/katahdin-hair-sheep-ewes-bourbon-county-ky.html",
+      "url": "https://onlyfarms.tenshisystems.com/livestock/katahdin-hair-sheep-ewes-bourbon-county-ky.html",
       "photos": []
     },
     {
@@ -413,13 +413,13 @@
       "photos": [
         {
           "id": "baling-hay-with-accumulator",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/baling-hay-with-accumulator.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/baling-hay-with-accumulator.webp",
           "credit": "Glendon Kuhns",
           "license": "CC0 1.0 Universal (Public Domain Dedication)",
           "source_url": "https://commons.wikimedia.org/wiki/File:Baling_Hay_with_Accumulator.jpg"
         }
       ],
-      "url": "https://jcali0351.github.io/onlyfarms/services/custom-hay-baling-marathon-county-wi.html"
+      "url": "https://onlyfarms.tenshisystems.com/services/custom-hay-baling-marathon-county-wi.html"
     },
     {
       "status": "published",
@@ -454,13 +454,13 @@
       "photos": [
         {
           "id": "farmer-and-tractor-tilling-soil",
-          "url": "https://jcali0351.github.io/onlyfarms/img/photos/farmer-and-tractor-tilling-soil.webp",
+          "url": "https://onlyfarms.tenshisystems.com/img/photos/farmer-and-tractor-tilling-soil.webp",
           "credit": "Keith Weller, U.S. Department of Agriculture",
           "license": "Public domain",
           "source_url": "https://commons.wikimedia.org/wiki/File:Farmer_and_tractor_tilling_soil.jpg"
         }
       ],
-      "url": "https://jcali0351.github.io/onlyfarms/services/custom-tillage-planting-champaign-county-il.html"
+      "url": "https://onlyfarms.tenshisystems.com/services/custom-tillage-planting-champaign-county-il.html"
     },
     {
       "status": "published",
@@ -492,7 +492,7 @@
         "experience": "Example entry: works on most pivot brands",
         "rates": "Hourly plus parts; ask"
       },
-      "url": "https://jcali0351.github.io/onlyfarms/services/center-pivot-repair-buffalo-county-ne.html",
+      "url": "https://onlyfarms.tenshisystems.com/services/center-pivot-repair-buffalo-county-ne.html",
       "photos": []
     }
   ]

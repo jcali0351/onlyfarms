@@ -13,7 +13,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
-const SITE = "https://jcali0351.github.io/onlyfarms/";
+const SITE = "https://onlyfarms.tenshisystems.com/";
 const NAME = "Only Farms";
 const TAGLINE = "The Open Database for American Agriculture";
 const CHECK = process.argv.includes("--check");
@@ -255,7 +255,7 @@ for (const src of walkPages("pages")) {
   const m = raw.match(/^<!--\s*(\{[\s\S]*?\})\s*-->\s*/);
   const meta = m ? JSON.parse(m[1]) : {};
   const url = src.replace(/^pages\//, "");
-  const pre = meta.pre ?? "../".repeat(url.split("/").length - 1); // 404.html uses the absolute "/onlyfarms/"
+  const pre = meta.pre ?? "../".repeat(url.split("/").length - 1); // 404.html uses the absolute "/"
   const body = tokens(raw.slice(m ? m[0].length : 0), pre);
   wr(url, layout({ ...meta, body, pre, url, scripts: meta.scripts || [], head: (meta.head || "").replace(/\{\{pre\}\}/g, pre) }));
   if (!meta.noindex) built.push([url, url === "index.html" ? "1.0" : "0.7"]);

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://jcali0351.github.io/onlyfarms/data/schema.json",
+  "$id": "https://onlyfarms.tenshisystems.com/data/schema.json",
   "title": "Only Farms public record",
   "description": "One published record. Category-specific fields live in attributes; data/categories.json defines them. Public records never carry email addresses, phone numbers or exact private coordinates.",
   "type": "object",

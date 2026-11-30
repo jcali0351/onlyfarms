@@ -3,14 +3,14 @@
 **The Open Database for American Agriculture.** A free, public database and directory of agricultural land,
 equipment, livestock and farm services. Browse it, map it, submit to it, download it.
 
-Live: https://jcali0351.github.io/onlyfarms/
+Live: https://onlyfarms.tenshisystems.com/
 
 A free public project from Tenshi Systems. It is a database and a directory: not a broker, not an auction house,
 and not a party to any sale.
 
 ## How it works
 
-A static site on GitHub Pages (main branch, site root). Node 20+ builds the pages; there are no packages.
+A static site on GitHub Pages (main branch, site root, custom domain onlyfarms.tenshisystems.com via the CNAME file). Node 20+ builds the pages; there are no packages.
 
 ```
 node tools/build.mjs          # build pages, record pages, exports, search index, sitemap

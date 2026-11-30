@@ -3,4 +3,4 @@ Allow: /
 Disallow: /tools/
 Disallow: /pages/
 
-Sitemap: https://jcali0351.github.io/onlyfarms/sitemap.xml
+Sitemap: https://onlyfarms.tenshisystems.com/sitemap.xml
