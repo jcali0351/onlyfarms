@@ -1,0 +1,308 @@
+{
+ "US": {
+  "farms": 1900487.0,
+  "acres": 880100848.0,
+  "sales": 543087166000.0,
+  "counties": 0
+ },
+ "AK": {
+  "farms": 1173.0,
+  "acres": 869852.0,
+  "sales": 90850000.0,
+  "counties": 0
+ },
+ "AL": {
+  "farms": 37362.0,
+  "acres": 8629101.0,
+  "sales": 9035897000.0,
+  "counties": 67
+ },
+ "AR": {
+  "farms": 37756.0,
+  "acres": 13722525.0,
+  "sales": 13899149000.0,
+  "counties": 75
+ },
+ "AZ": {
+  "farms": 16710.0,
+  "acres": 25525087.0,
+  "sales": 5202714000.0,
+  "counties": 15
+ },
+ "CA": {
+  "farms": 63134.0,
+  "acres": 24190604.0,
+  "sales": 59005675000.0,
+  "counties": 58
+ },
+ "CO": {
+  "farms": 36056.0,
+  "acres": 30213899.0,
+  "sales": 9222516000.0,
+  "counties": 64
+ },
+ "CT": {
+  "farms": 5058.0,
+  "acres": 372014.0,
+  "sales": 704034000.0,
+  "counties": 8
+ },
+ "DE": {
+  "farms": 2158.0,
+  "acres": 522834.0,
+  "sales": 2095755000.0,
+  "counties": 3
+ },
+ "FL": {
+  "farms": 44703.0,
+  "acres": 9701400.0,
+  "sales": 10224600000.0,
+  "counties": 67
+ },
+ "GA": {
+  "farms": 39264.0,
+  "acres": 9939313.0,
+  "sales": 13239372000.0,
+  "counties": 159
+ },
+ "HI": {
+  "farms": 6569.0,
+  "acres": 1053302.0,
+  "sales": 673776000.0,
+  "counties": 4
+ },
+ "IA": {
+  "farms": 86911.0,
+  "acres": 29978165.0,
+  "sales": 43935488000.0,
+  "counties": 99
+ },
+ "ID": {
+  "farms": 22877.0,
+  "acres": 11547963.0,
+  "sales": 10892201000.0,
+  "counties": 44
+ },
+ "IL": {
+  "farms": 71123.0,
+  "acres": 26292041.0,
+  "sales": 26417147000.0,
+  "counties": 102
+ },
+ "IN": {
+  "farms": 53599.0,
+  "acres": 14602240.0,
+  "sales": 18029033000.0,
+  "counties": 92
+ },
+ "KS": {
+  "farms": 55734.0,
+  "acres": 44794702.0,
+  "sales": 23985145000.0,
+  "counties": 105
+ },
+ "KY": {
+  "farms": 69425.0,
+  "acres": 12431190.0,
+  "sales": 8005745000.0,
+  "counties": 120
+ },
+ "LA": {
+  "farms": 25006.0,
+  "acres": 7986381.0,
+  "sales": 4807123000.0,
+  "counties": 64
+ },
+ "MA": {
+  "farms": 7083.0,
+  "acres": 464451.0,
+  "sales": 607161000.0,
+  "counties": 14
+ },
+ "MD": {
+  "farms": 12550.0,
+  "acres": 1978036.0,
+  "sales": 3378072000.0,
+  "counties": 23
+ },
+ "ME": {
+  "farms": 7036.0,
+  "acres": 1225046.0,
+  "sales": 869526000.0,
+  "counties": 16
+ },
+ "MI": {
+  "farms": 45581.0,
+  "acres": 9472069.0,
+  "sales": 12212745000.0,
+  "counties": 83
+ },
+ "MN": {
+  "farms": 65531.0,
+  "acres": 25442625.0,
+  "sales": 28482097000.0,
+  "counties": 87
+ },
+ "MO": {
+  "farms": 87887.0,
+  "acres": 27026243.0,
+  "sales": 14697022000.0,
+  "counties": 114
+ },
+ "MS": {
+  "farms": 31290.0,
+  "acres": 10251497.0,
+  "sales": 8247775000.0,
+  "counties": 82
+ },
+ "MT": {
+  "farms": 24266.0,
+  "acres": 57601320.0,
+  "sales": 4544537000.0,
+  "counties": 56
+ },
+ "NC": {
+  "farms": 42817.0,
+  "acres": 8128136.0,
+  "sales": 18692574000.0,
+  "counties": 100
+ },
+ "ND": {
+  "farms": 25068.0,
+  "acres": 38537022.0,
+  "sales": 12138799000.0,
+  "counties": 53
+ },
+ "NE": {
+  "farms": 44479.0,
+  "acres": 43975693.0,
+  "sales": 29413398000.0,
+  "counties": 93
+ },
+ "NH": {
+  "farms": 3949.0,
+  "acres": 417187.0,
+  "sales": 249304000.0,
+  "counties": 10
+ },
+ "NJ": {
+  "farms": 9998.0,
+  "acres": 711502.0,
+  "sales": 1487751000.0,
+  "counties": 21
+ },
+ "NM": {
+  "farms": 20976.0,
+  "acres": 39128563.0,
+  "sales": 2949036000.0,
+  "counties": 33
+ },
+ "NV": {
+  "farms": 3122.0,
+  "acres": 5896654.0,
+  "sales": 959681000.0,
+  "counties": 17
+ },
+ "NY": {
+  "farms": 30650.0,
+  "acres": 6502286.0,
+  "sales": 8037292000.0,
+  "counties": 62
+ },
+ "OH": {
+  "farms": 76009.0,
+  "acres": 13652346.0,
+  "sales": 15412137000.0,
+  "counties": 88
+ },
+ "OK": {
+  "farms": 70378.0,
+  "acres": 32897563.0,
+  "sales": 8540529000.0,
+  "counties": 77
+ },
+ "OR": {
+  "farms": 35547.0,
+  "acres": 15295779.0,
+  "sales": 6771166000.0,
+  "counties": 36
+ },
+ "PA": {
+  "farms": 49053.0,
+  "acres": 7058325.0,
+  "sales": 10282392000.0,
+  "counties": 67
+ },
+ "RI": {
+  "farms": 1054.0,
+  "acres": 59076.0,
+  "sales": 92830000.0,
+  "counties": 5
+ },
+ "SC": {
+  "farms": 22633.0,
+  "acres": 4553922.0,
+  "sales": 4427204000.0,
+  "counties": 46
+ },
+ "SD": {
+  "farms": 28299.0,
+  "acres": 42304601.0,
+  "sales": 12935225000.0,
+  "counties": 66
+ },
+ "TN": {
+  "farms": 63105.0,
+  "acres": 10732951.0,
+  "sales": 5161034000.0,
+  "counties": 95
+ },
+ "TX": {
+  "farms": 230662.0,
+  "acres": 125471325.0,
+  "sales": 32166561000.0,
+  "counties": 254
+ },
+ "UT": {
+  "farms": 17386.0,
+  "acres": 10494923.0,
+  "sales": 2341598000.0,
+  "counties": 29
+ },
+ "VA": {
+  "farms": 38995.0,
+  "acres": 7309687.0,
+  "sales": 5491996000.0,
+  "counties": 98
+ },
+ "VT": {
+  "farms": 6537.0,
+  "acres": 1173890.0,
+  "sales": 1033194000.0,
+  "counties": 14
+ },
+ "WA": {
+  "farms": 32076.0,
+  "acres": 13855414.0,
+  "sales": 12751572000.0,
+  "counties": 39
+ },
+ "WI": {
+  "farms": 58521.0,
+  "acres": 13784678.0,
+  "sales": 16698780000.0,
+  "counties": 72
+ },
+ "WV": {
+  "farms": 22787.0,
+  "acres": 3549104.0,
+  "sales": 947765000.0,
+  "counties": 55
+ },
+ "WY": {
+  "farms": 10544.0,
+  "acres": 28776321.0,
+  "sales": 1600189000.0,
+  "counties": 23
+ }
+}
