@@ -23,7 +23,13 @@ for n in range(0, len(ids), 300):
 L = lambda xs, k=3: ", ".join(dict.fromkeys(lab[x] for x in xs if x in lab))[:200] if xs else ""
 
 COMPANY = re.compile(r"business|company|enterprise|manufacturer|corporation|organization|brand|conglomerate|subsidiary|cooperative|joint venture", re.I)
-DROP = re.compile(r"^(human|building|magazine|decision|strike|historic district|single|factory|tug|tractor unit|album|film|song|television|person|family name|museum|video game|event|lawsuit)", re.I)
+DROP = re.compile(r"human|building|magazine|decision|strike|lockout|labor dispute|historic district|single|factory|tug$|album|film|song|television|person|family name|museum|video game|event|lawsuit|"
+                  r"city|census-designated|unincorporated|festival|community area|neighborhood|house|visitor center|aspect of history|industry|motorsport|list article|combustible liquid|"
+                  r"procedure|transport infrastructure|combat vehicle|military vehicle|farmstead|architectural ensemble|hovercraft|human settlement|village|town", re.I)
+MACHINE = re.compile(r"tractor|machine|harvester|aircraft|airplane|helicopter|plough|plow|engine|tool|device|press|robot|implement|equipment|loader|skidder|trailer|coupling|component|vehicle model|mill|cotton gin", re.I)
+def dropped(r):
+    ls = [lab.get(x, "") for x in r["p31"]]
+    return any(DROP.search(l) for l in ls) and not any(MACHINE.search(l) for l in ls)
 
 def first_sentences(t, n=320):
     out = ""
@@ -56,7 +62,7 @@ machines, makers, breeds = [], [], []
 for r in TR.values():
     if r.get("missing") or not r.get("html"): continue
     kinds = " ".join(lab.get(x, "") for x in r["p31"])
-    if DROP.search(kinds) or re.search(r"\(band\)|\(film\)|people|^List", r["title"]): continue
+    if dropped(r) or re.search(r"\(band\)|\(film\)|people|^List", r["title"]): continue
     company = bool(COMPANY.search(kinds)) or (not kinds and re.search(r"manufacturers", r["group"], re.I))
     if company:
         makers.append({"title": r["title"], "slug": slugify(r["title"]), "photo": r.get("photo"), "data": {
