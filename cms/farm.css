@@ -21,7 +21,8 @@ body .tw-flight-map .fm-full { --fm-h: calc(100vh - 150px); }
 
 /* header: insignia navy, white logo, quiet menu with a gold underline */
 body .style-bold .top, body .top.tc-header { background: var(--of-navy); border-bottom: 0; box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 6px 18px -12px rgba(0,0,0,.5); }
-.top .brand img { height: 40px; width: auto; display: block; }
+.top .brand img { height: 60px; width: auto; max-width: none; display: block; }   /* the wide white Only Farms logo */
+@media (max-width: 700px) { .top .brand img { height: 46px; } }
 .top-in { min-height: 72px; }
 .menu a { color: #EEF2EA; font-weight: 600; letter-spacing: .02em; padding: 26px 11px; border-bottom: 3px solid transparent; font-size: .93rem; }
 .menu a:hover, .menu a[aria-current="page"] { color: #fff; background: none; border-bottom-color: var(--of-gold); }
@@ -213,3 +214,35 @@ ul.of-states li { padding: 3px 0; break-inside: avoid; }
 .of-wx-drought { margin: 8px 0 0; max-width: 760px; }
 .of-wx-drought img { width: 100%; height: auto; border: 1px solid var(--of-line); border-radius: 4px; background: #fff; }
 .of-wx-drought figcaption, .of-wx-src { font-size: .82rem; color: var(--of-al); }
+
+/* ---------- farm statistics (state pages, hub, county explorer .of-stats) and the growing zone (.of-zone) ---------- */
+.of-st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 26px; }
+.of-st-card { background: #fff; border: 1px solid var(--of-line); border-top: 4px solid var(--of-gold); border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.of-st-card b { font-family: var(--font-head, Oswald, sans-serif); font-size: 1.45rem; line-height: 1.15; color: var(--of-navy); }
+.of-st-card span { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--of-al); }
+.of-st-ch { display: block; font-family: var(--font-body, inherit); font-size: .78rem; font-weight: 600; letter-spacing: 0; }
+.of-st-ch.up { color: var(--of-green); } .of-st-ch.down { color: var(--of-orange); }
+.of-st h2 { margin-top: 34px; }
+.of-st-bars { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.of-st-bars li { display: grid; grid-template-columns: minmax(130px, 240px) 1fr auto; gap: 12px; align-items: center; }
+.of-st-b { height: 14px; background: var(--of-cream); border-radius: 2px; overflow: hidden; }
+.of-st-b i { display: block; height: 100%; background: linear-gradient(90deg, var(--of-green), var(--of-gold)); }
+.of-st-v { font-weight: 600; white-space: nowrap; }
+.of-st-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.of-st-t { width: 100%; border-collapse: collapse; margin: 10px 0; background: #fff; font-size: .95rem; }
+.of-st-t th, .of-st-t td { padding: 8px 12px; border-bottom: 1px solid var(--of-line); text-align: left; vertical-align: top; }
+.of-st-t thead th { background: var(--of-navy); color: #fff; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.of-st-t td:not(:first-child) { font-variant-numeric: tabular-nums; }
+.of-st-t tbody tr:nth-child(even) { background: var(--of-paper); }
+.of-st-wide td, .of-st-wide th { white-space: nowrap; }
+.of-sx-t thead button { all: unset; cursor: pointer; }
+.of-sx-t thead button[aria-sort="ascending"]::after { content: " ▲"; } .of-sx-t thead button[aria-sort="descending"]::after { content: " ▼"; }
+.of-st-src { margin-top: 18px; color: var(--of-al); }
+.of-st-more { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.of-zone-f { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 16px; background: #fff; border: 1px solid var(--of-line); border-radius: 4px; max-width: 520px; }
+.of-zone-f label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--of-al); }
+.of-zone-f input { font: inherit; font-size: 1.1rem; letter-spacing: .08em; padding: 9px 12px; width: 9ch; border: 1px solid var(--of-line); border-radius: 3px; }
+.of-zone-card { display: inline-flex; flex-direction: column; margin: 20px 0 6px; padding: 16px 26px; background: var(--of-navy); color: #fff; border-radius: 4px; }
+.of-zone-card b { font-family: var(--font-head, Oswald, sans-serif); font-size: 2.4rem; line-height: 1.05; }
+.of-zone-card span { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+@media (max-width: 600px) { .of-st-bars li { grid-template-columns: 1fr auto; } .of-st-b { grid-column: 1 / -1; order: 3; } }

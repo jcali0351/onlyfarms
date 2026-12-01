@@ -257,4 +257,81 @@
     if (q0.get("lat") && q0.get("lon")) show(q0.get("lat"), q0.get("lon"), "");
     else if (saved) show(saved.lat, saved.lon, saved.label);
   })();
+
+  // ---------------------------------------------------------------- 5. county explorer (.of-stats), USDA NASS 2022 Census of Agriculture
+  // stats/<ST>.json in the template (tools/nass_profiles.py): every county of a state, sortable, searchable; ?state=IA&q= keeps the view.
+  (function () {
+    var box = document.querySelector(".of-stats"); if (!box) return;
+    var sj = Array.prototype.slice.call(document.scripts).filter(function (s) { return /site\.js(\?|$)/.test(s.src); })[0];
+    var BASE = (sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : "") + "stats/";
+    var NAMES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii",
+      ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+      MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina",
+      ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
+      VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+    var COLS = [["name", "County"], ["farms", "Farms"], ["acres", "Acres in farms"], ["avg_size", "Average size"], ["sales", "Sales"], ["top", "Top product"], ["cattle", "Cattle"], ["hogs", "Hogs"]];
+    var q0 = new URLSearchParams(location.search), st = { state: (q0.get("state") || "IA").toUpperCase(), q: q0.get("q") || "", sort: "sales", dir: -1 };
+    if (!NAMES[st.state]) st.state = "IA";
+    box.innerHTML = '<div class="of-lf-bar"><label><span>State</span><select class="of-sx-state">' + Object.keys(NAMES).map(function (k) { return '<option value="' + k + '">' + NAMES[k] + "</option>"; }).join("") +
+      '</select></label><label class="of-lf-q"><span>Find a county</span><input type="search" placeholder="County name" autocomplete="off"></label></div>' +
+      '<p class="of-lf-count of-sx-sum" aria-live="polite"></p><div class="of-st-scroll"><table class="of-st-t of-sx-t"><thead><tr>' +
+      COLS.map(function (c) { return '<th><button type="button" data-k="' + c[0] + '">' + c[1] + "</button></th>"; }).join("") + "</tr></thead><tbody></tbody></table></div>" +
+      '<p class="of-st-src"><small>USDA NASS, 2022 Census of Agriculture (public domain). “Withheld” means NASS does not publish the figure, to avoid disclosing individual farms.</small></p>';
+    var sel = box.querySelector(".of-sx-state"), inp = box.querySelector("input"), sum = box.querySelector(".of-sx-sum"), tb = box.querySelector("tbody"), data = null;
+    sel.value = st.state; inp.value = st.q;
+    function fmt(v, money) {
+      if (v === "D") return "withheld"; if (v == null || v === "") return "—";
+      if (money) return v >= 1e9 ? "$" + (v / 1e9).toFixed(1) + " billion" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + " million" : "$" + Math.round(v).toLocaleString("en-US");
+      return Math.round(v).toLocaleString("en-US");
+    }
+    function val(c, k) { var p = c[2]; return k === "name" ? c[1] : k === "top" ? (p.top_sales && p.top_sales[0] ? p.top_sales[0][0] : "") : p[k]; }
+    function draw() {
+      if (!data) return;
+      var p = new URLSearchParams(); p.set("state", st.state); if (st.q) p.set("q", st.q); history.replaceState(null, "", location.pathname + "?" + p);
+      var w = st.q.toLowerCase(), rows = (data.counties || []).filter(function (c) { return !w || c[1].toLowerCase().indexOf(w) >= 0; });
+      rows.sort(function (a, b) { var x = val(a, st.sort), y = val(b, st.sort); x = typeof x === "number" ? x : x === "D" ? -1 : x || ""; y = typeof y === "number" ? y : y === "D" ? -1 : y || "";
+        return (typeof x === "string" ? x.localeCompare(y) : x - y) * st.dir; });
+      var slug = "farming-in-" + NAMES[st.state].toLowerCase().replace(/ /g, "-");
+      sum.innerHTML = esc(NAMES[st.state]) + ": " + fmt(data.farms) + " farms, " + fmt(data.acres) + " acres, " + fmt(data.sales, true) + " in sales, in " + (data.counties || []).length +
+        ' counties. <a href="' + esc(link(slug)) + '">Farming in ' + esc(NAMES[st.state]) + " in full</a>";
+      tb.innerHTML = rows.map(function (c) { var q = c[2];
+        return "<tr><td>" + esc(c[1]) + "</td><td>" + fmt(q.farms) + "</td><td>" + fmt(q.acres) + "</td><td>" + fmt(q.avg_size) + "</td><td>" + fmt(q.sales, true) + "</td><td>" + esc(val(c, "top") || "—") +
+          "</td><td>" + fmt(q.cattle) + "</td><td>" + fmt(q.hogs) + "</td></tr>"; }).join("") || '<tr><td colspan="8">No county matches.</td></tr>';
+      box.querySelectorAll("th button").forEach(function (b) { b.setAttribute("aria-sort", b.getAttribute("data-k") === st.sort ? (st.dir > 0 ? "ascending" : "descending") : "none"); });
+    }
+    function load() {
+      sum.textContent = "Loading…";
+      fetch(BASE + st.state + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { data = d; draw(); })
+        .catch(function () { sum.textContent = "That state's figures didn't load. Please try again."; });
+    }
+    sel.addEventListener("change", function () { st.state = sel.value; data = null; load(); });
+    var t; inp.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { st.q = inp.value.trim(); draw(); }, 200); });
+    box.querySelector("thead").addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (!b) return; var k = b.getAttribute("data-k");
+      st.dir = st.sort === k ? -st.dir : (k === "name" || k === "top" ? 1 : -1); st.sort = k; draw(); });
+    load();
+  })();
+
+  // ---------------------------------------------------------------- 6. growing zone by ZIP code (.of-zone): USDA Plant Hardiness Zone Map 2023 via phzmapi.org
+  (function () {
+    var box = document.querySelector(".of-zone"); if (!box) return;
+    box.innerHTML = '<form class="of-zone-f"><label><span>ZIP code</span><input inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="50309" required></label>' +
+      '<button class="btn" type="submit">Find my zone</button></form><div class="of-zone-out" aria-live="polite"></div>';
+    var f = box.querySelector("form"), inp = box.querySelector("input"), out = box.querySelector(".of-zone-out");
+    var q0 = new URLSearchParams(location.search);
+    function look(zip) {
+      out.innerHTML = "<p>Looking up " + esc(zip) + "…</p>";
+      fetch("https://phzmapi.org/" + zip + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (z) {
+        history.replaceState(null, "", location.pathname + "?zip=" + zip);
+        var t = String(z.temperature_range || "").split(" to "), lo = parseFloat(t[0]), hi = parseFloat(t[1]);
+        var c = isNaN(lo) ? "" : " (" + Math.round((lo - 32) * 5 / 9) + " to " + Math.round((hi - 32) * 5 / 9) + " °C)";
+        out.innerHTML = '<div class="of-zone-card"><b>Zone ' + esc(z.zone) + "</b><span>ZIP " + esc(zip) + "</span></div>" +
+          "<p>The coldest night of an average winter here reaches <strong>" + esc(z.temperature_range) + " °F</strong>" + c + ". Choose perennials, fruit trees and shrubs rated for zone " +
+          esc(String(z.zone).replace(/[ab]$/, "")) + " or colder; the a and b halves split each zone into 5 °F steps.</p>" +
+          '<p><small>Zone from the 2023 USDA Plant Hardiness Zone Map (USDA ARS and Oregon State University PRISM Climate Group), looked up through <a href="https://phzmapi.org/">phzmapi.org</a>. ' +
+          'A zone is about winter cold only, not frost dates, heat or rain: for this week\'s frost and freeze warnings, see <a href="' + esc(link("weather")) + '">Farm weather</a>.</small></p>';
+      }).catch(function () { out.innerHTML = "<p>No zone found for that ZIP code. Check it, or use the <a href=\"https://planthardiness.ars.usda.gov/\">USDA map</a> itself.</p>"; });
+    }
+    f.addEventListener("submit", function (e) { e.preventDefault(); var z = inp.value.trim(); if (/^\d{5}$/.test(z)) look(z); });
+    if (/^\d{5}$/.test(q0.get("zip") || "")) { inp.value = q0.get("zip"); look(q0.get("zip")); }
+  })();
 })();
