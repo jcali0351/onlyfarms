@@ -121,7 +121,7 @@
     coll("makers", { heading: "Makers" }),
   ], { seo_description: lists.makers.length + " tractor and farm machinery manufacturers worldwide, with their country, founding year, headquarters and history." }));
   newIds.push(await page("breeds", "Livestock breeds", [
-    nb("text", { heading: "Livestock breeds", body: "<p>" + lists.breeds.length + " breeds of farm animals, each with its story and a photograph: " +
+    nb("text", { heading: "Livestock breeds", body: "<p>" + lists.breeds.length.toLocaleString("en-US") + " breeds of farm animals, each with its story, " + lists.breeds.filter((e) => e.photo).length.toLocaleString("en-US") + " of them with a photograph: " +
       SPECIES.map((s) => cnt("breeds", "species", s) + " " + s.toLowerCase()).join(", ") + ". Filter by species or search by name.</p>" + WIKI }),
     coll("breeds", { heading: "Breeds" }),
   ], { in_menu: true, seo_title: "Livestock breeds: " + lists.breeds.length + " cattle, sheep, goat, pig, horse and poultry breeds | Only Farms",
