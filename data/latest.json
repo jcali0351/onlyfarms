@@ -3,7 +3,7 @@
   "description": "The Open Database for American Agriculture",
   "license": "ODbL-1.0 (database); CC BY 4.0 (original text and photos unless a record says otherwise); photos keep their own licenses",
   "schema": "https://onlyfarms.tenshisystems.com/data/schema.json",
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "record_count": 12,
   "records": [
     {
