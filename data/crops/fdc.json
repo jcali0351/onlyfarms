@@ -1,0 +1,2340 @@
+{
+ "Maize": {
+  "fdcId": 170288,
+  "description": "Corn grain, yellow",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    4.74,
+    "g"
+   ],
+   "Carbohydrate": [
+    74.3,
+    "g"
+   ],
+   "Energy": [
+    365,
+    "kcal"
+   ],
+   "Calcium": [
+    7.0,
+    "mg"
+   ],
+   "Potassium": [
+    287,
+    "mg"
+   ],
+   "Iron": [
+    2.71,
+    "mg"
+   ],
+   "Protein": [
+    9.42,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Sugars": [
+    0.64,
+    "g"
+   ],
+   "Fibre": [
+    7.3,
+    "g"
+   ]
+  }
+ },
+ "Soybean": {
+  "fdcId": 174270,
+  "description": "Soybeans, mature seeds, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    30.2,
+    "g"
+   ],
+   "Energy": [
+    446,
+    "kcal"
+   ],
+   "Sugars": [
+    7.33,
+    "g"
+   ],
+   "Protein": [
+    36.5,
+    "g"
+   ],
+   "Vitamin C": [
+    6.0,
+    "mg"
+   ],
+   "Fibre": [
+    9.3,
+    "g"
+   ],
+   "Iron": [
+    15.7,
+    "mg"
+   ],
+   "Fat": [
+    19.9,
+    "g"
+   ],
+   "Calcium": [
+    277,
+    "mg"
+   ],
+   "Potassium": [
+    1800.0,
+    "mg"
+   ]
+  }
+ },
+ "Wheat": {
+  "fdcId": 168890,
+  "description": "Wheat, hard red winter",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fibre": [
+    12.2,
+    "g"
+   ],
+   "Sugars": [
+    0.41,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Protein": [
+    12.6,
+    "g"
+   ],
+   "Iron": [
+    3.19,
+    "mg"
+   ],
+   "Fat": [
+    1.54,
+    "g"
+   ],
+   "Carbohydrate": [
+    71.2,
+    "g"
+   ],
+   "Energy": [
+    327,
+    "kcal"
+   ],
+   "Calcium": [
+    29.0,
+    "mg"
+   ],
+   "Potassium": [
+    363,
+    "mg"
+   ]
+  }
+ },
+ "Sorghum bicolor": {
+  "fdcId": 169716,
+  "description": "Sorghum grain",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Protein": [
+    10.6,
+    "g"
+   ],
+   "Fibre": [
+    6.7,
+    "g"
+   ],
+   "Iron": [
+    3.36,
+    "mg"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Fat": [
+    3.46,
+    "g"
+   ],
+   "Carbohydrate": [
+    72.1,
+    "g"
+   ],
+   "Energy": [
+    329,
+    "kcal"
+   ],
+   "Sugars": [
+    2.53,
+    "g"
+   ],
+   "Calcium": [
+    13.0,
+    "mg"
+   ],
+   "Potassium": [
+    363,
+    "mg"
+   ]
+  }
+ },
+ "Rice": {
+  "fdcId": 169703,
+  "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    0.66,
+    "g"
+   ],
+   "Calcium": [
+    9.0,
+    "mg"
+   ],
+   "Potassium": [
+    250,
+    "mg"
+   ],
+   "Fat": [
+    3.2,
+    "g"
+   ],
+   "Carbohydrate": [
+    76.2,
+    "g"
+   ],
+   "Energy": [
+    367,
+    "kcal"
+   ],
+   "Fibre": [
+    3.6,
+    "g"
+   ],
+   "Iron": [
+    1.29,
+    "mg"
+   ],
+   "Protein": [
+    7.54,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ]
+  }
+ },
+ "Barley": {
+  "fdcId": 170283,
+  "description": "Barley, hulled",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    0.8,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Fibre": [
+    17.3,
+    "g"
+   ],
+   "Iron": [
+    3.6,
+    "mg"
+   ],
+   "Protein": [
+    12.5,
+    "g"
+   ],
+   "Calcium": [
+    33.0,
+    "mg"
+   ],
+   "Potassium": [
+    452,
+    "mg"
+   ],
+   "Fat": [
+    2.3,
+    "g"
+   ],
+   "Carbohydrate": [
+    73.5,
+    "g"
+   ],
+   "Energy": [
+    354,
+    "kcal"
+   ]
+  }
+ },
+ "Oat": {
+  "fdcId": 169705,
+  "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fibre": [
+    10.6,
+    "g"
+   ],
+   "Iron": [
+    4.72,
+    "mg"
+   ],
+   "Protein": [
+    16.9,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Fat": [
+    6.9,
+    "g"
+   ],
+   "Carbohydrate": [
+    66.3,
+    "g"
+   ],
+   "Energy": [
+    389,
+    "kcal"
+   ],
+   "Calcium": [
+    54.0,
+    "mg"
+   ],
+   "Potassium": [
+    429,
+    "mg"
+   ]
+  }
+ },
+ "Rye": {
+  "fdcId": 168884,
+  "description": "Rye grain",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Protein": [
+    10.3,
+    "g"
+   ],
+   "Fibre": [
+    15.1,
+    "g"
+   ],
+   "Iron": [
+    2.63,
+    "mg"
+   ],
+   "Calcium": [
+    24.0,
+    "mg"
+   ],
+   "Potassium": [
+    510,
+    "mg"
+   ],
+   "Fat": [
+    1.63,
+    "g"
+   ],
+   "Sugars": [
+    0.98,
+    "g"
+   ],
+   "Carbohydrate": [
+    75.9,
+    "g"
+   ],
+   "Energy": [
+    338,
+    "kcal"
+   ]
+  }
+ },
+ "Sunflower": {
+  "fdcId": 170562,
+  "description": "Seeds, sunflower seed kernels, dried",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Protein": [
+    20.8,
+    "g"
+   ],
+   "Fibre": [
+    8.6,
+    "g"
+   ],
+   "Iron": [
+    5.25,
+    "mg"
+   ],
+   "Fat": [
+    51.5,
+    "g"
+   ],
+   "Sugars": [
+    2.62,
+    "g"
+   ],
+   "Calcium": [
+    78.0,
+    "mg"
+   ],
+   "Potassium": [
+    645,
+    "mg"
+   ],
+   "Vitamin C": [
+    1.4,
+    "mg"
+   ],
+   "Carbohydrate": [
+    20.0,
+    "g"
+   ],
+   "Energy": [
+    584,
+    "kcal"
+   ]
+  }
+ },
+ "Flax": {
+  "fdcId": 169414,
+  "description": "Seeds, flaxseed",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Calcium": [
+    255,
+    "mg"
+   ],
+   "Potassium": [
+    813,
+    "mg"
+   ],
+   "Fat": [
+    42.2,
+    "g"
+   ],
+   "Fibre": [
+    27.3,
+    "g"
+   ],
+   "Iron": [
+    5.73,
+    "mg"
+   ],
+   "Vitamin C": [
+    0.6,
+    "mg"
+   ],
+   "Protein": [
+    18.3,
+    "g"
+   ],
+   "Sugars": [
+    1.55,
+    "g"
+   ],
+   "Carbohydrate": [
+    28.9,
+    "g"
+   ],
+   "Energy": [
+    534,
+    "kcal"
+   ]
+  }
+ },
+ "Proso millet": {
+  "fdcId": 169702,
+  "description": "Millet, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    4.22,
+    "g"
+   ],
+   "Carbohydrate": [
+    72.8,
+    "g"
+   ],
+   "Energy": [
+    378,
+    "kcal"
+   ],
+   "Calcium": [
+    8.0,
+    "mg"
+   ],
+   "Potassium": [
+    195,
+    "mg"
+   ],
+   "Fibre": [
+    8.5,
+    "g"
+   ],
+   "Iron": [
+    3.01,
+    "mg"
+   ],
+   "Protein": [
+    11.0,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ]
+  }
+ },
+ "Peanut": {
+  "fdcId": 172430,
+  "description": "Peanuts, all types, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fibre": [
+    8.5,
+    "g"
+   ],
+   "Sugars": [
+    4.72,
+    "g"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Iron": [
+    4.58,
+    "mg"
+   ],
+   "Protein": [
+    25.8,
+    "g"
+   ],
+   "Calcium": [
+    92.0,
+    "mg"
+   ],
+   "Potassium": [
+    705,
+    "mg"
+   ],
+   "Fat": [
+    49.2,
+    "g"
+   ],
+   "Carbohydrate": [
+    16.1,
+    "g"
+   ],
+   "Energy": [
+    567,
+    "kcal"
+   ]
+  }
+ },
+ "Common bean": {
+  "fdcId": 175199,
+  "description": "Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Vitamin C": [
+    6.3,
+    "mg"
+   ],
+   "Fibre": [
+    15.5,
+    "g"
+   ],
+   "Protein": [
+    21.4,
+    "g"
+   ],
+   "Iron": [
+    5.07,
+    "mg"
+   ],
+   "Fat": [
+    1.23,
+    "g"
+   ],
+   "Calcium": [
+    113,
+    "mg"
+   ],
+   "Potassium": [
+    1390.0,
+    "mg"
+   ],
+   "Sugars": [
+    2.11,
+    "g"
+   ],
+   "Carbohydrate": [
+    62.6,
+    "g"
+   ],
+   "Energy": [
+    347,
+    "kcal"
+   ]
+  }
+ },
+ "Lentil": {
+  "fdcId": 172420,
+  "description": "Lentils, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    2.03,
+    "g"
+   ],
+   "Fat": [
+    1.06,
+    "g"
+   ],
+   "Fibre": [
+    10.7,
+    "g"
+   ],
+   "Iron": [
+    6.51,
+    "mg"
+   ],
+   "Protein": [
+    24.6,
+    "g"
+   ],
+   "Vitamin C": [
+    4.5,
+    "mg"
+   ],
+   "Carbohydrate": [
+    63.4,
+    "g"
+   ],
+   "Energy": [
+    352,
+    "kcal"
+   ],
+   "Calcium": [
+    35.0,
+    "mg"
+   ],
+   "Potassium": [
+    677,
+    "mg"
+   ]
+  }
+ },
+ "Potato": {
+  "fdcId": 170026,
+  "description": "Potatoes, flesh and skin, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    0.09,
+    "g"
+   ],
+   "Calcium": [
+    12.0,
+    "mg"
+   ],
+   "Energy": [
+    77.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    19.7,
+    "mg"
+   ],
+   "Protein": [
+    2.05,
+    "g"
+   ],
+   "Fibre": [
+    2.1,
+    "g"
+   ],
+   "Iron": [
+    0.81,
+    "mg"
+   ],
+   "Carbohydrate": [
+    17.5,
+    "g"
+   ],
+   "Potassium": [
+    425,
+    "mg"
+   ],
+   "Sugars": [
+    0.82,
+    "g"
+   ]
+  }
+ },
+ "Sweet potato": {
+  "fdcId": 168482,
+  "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fibre": [
+    3.0,
+    "g"
+   ],
+   "Sugars": [
+    4.18,
+    "g"
+   ],
+   "Carbohydrate": [
+    20.1,
+    "g"
+   ],
+   "Energy": [
+    86.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    2.4,
+    "mg"
+   ],
+   "Fat": [
+    0.05,
+    "g"
+   ],
+   "Calcium": [
+    30.0,
+    "mg"
+   ],
+   "Potassium": [
+    337,
+    "mg"
+   ],
+   "Iron": [
+    0.61,
+    "mg"
+   ],
+   "Protein": [
+    1.57,
+    "g"
+   ]
+  }
+ },
+ "Tomato": {
+  "fdcId": 170457,
+  "description": "Tomatoes, red, ripe, raw, year round average",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Vitamin C": [
+    13.7,
+    "mg"
+   ],
+   "Sugars": [
+    2.63,
+    "g"
+   ],
+   "Carbohydrate": [
+    3.89,
+    "g"
+   ],
+   "Energy": [
+    18.0,
+    "kcal"
+   ],
+   "Calcium": [
+    10.0,
+    "mg"
+   ],
+   "Potassium": [
+    237,
+    "mg"
+   ],
+   "Fat": [
+    0.2,
+    "g"
+   ],
+   "Fibre": [
+    1.2,
+    "g"
+   ],
+   "Iron": [
+    0.27,
+    "mg"
+   ],
+   "Protein": [
+    0.88,
+    "g"
+   ]
+  }
+ },
+ "Lettuce": {
+  "fdcId": 169248,
+  "description": "Lettuce, iceberg (includes crisphead types), raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    2.97,
+    "g"
+   ],
+   "Energy": [
+    14.0,
+    "kcal"
+   ],
+   "Sugars": [
+    1.97,
+    "g"
+   ],
+   "Vitamin C": [
+    2.8,
+    "mg"
+   ],
+   "Fibre": [
+    1.2,
+    "g"
+   ],
+   "Iron": [
+    0.41,
+    "mg"
+   ],
+   "Protein": [
+    0.9,
+    "g"
+   ],
+   "Fat": [
+    0.14,
+    "g"
+   ],
+   "Calcium": [
+    18.0,
+    "mg"
+   ],
+   "Potassium": [
+    141,
+    "mg"
+   ]
+  }
+ },
+ "Onion": {
+  "fdcId": 170000,
+  "description": "Onions, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    4.24,
+    "g"
+   ],
+   "Calcium": [
+    23.0,
+    "mg"
+   ],
+   "Potassium": [
+    146,
+    "mg"
+   ],
+   "Fat": [
+    0.1,
+    "g"
+   ],
+   "Carbohydrate": [
+    9.34,
+    "g"
+   ],
+   "Energy": [
+    40.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    7.4,
+    "mg"
+   ],
+   "Protein": [
+    1.1,
+    "g"
+   ],
+   "Fibre": [
+    1.7,
+    "g"
+   ],
+   "Iron": [
+    0.21,
+    "mg"
+   ]
+  }
+ },
+ "Carrot": {
+  "fdcId": 170393,
+  "description": "Carrots, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Iron": [
+    0.3,
+    "mg"
+   ],
+   "Vitamin C": [
+    5.9,
+    "mg"
+   ],
+   "Protein": [
+    0.93,
+    "g"
+   ],
+   "Fat": [
+    0.24,
+    "g"
+   ],
+   "Calcium": [
+    33.0,
+    "mg"
+   ],
+   "Potassium": [
+    320,
+    "mg"
+   ],
+   "Sugars": [
+    4.74,
+    "g"
+   ],
+   "Carbohydrate": [
+    9.58,
+    "g"
+   ],
+   "Energy": [
+    41.0,
+    "kcal"
+   ],
+   "Fibre": [
+    2.8,
+    "g"
+   ]
+  }
+ },
+ "Sweet corn": {
+  "fdcId": 169998,
+  "description": "Corn, sweet, yellow, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fibre": [
+    2.0,
+    "g"
+   ],
+   "Iron": [
+    0.52,
+    "mg"
+   ],
+   "Protein": [
+    3.27,
+    "g"
+   ],
+   "Fat": [
+    1.35,
+    "g"
+   ],
+   "Sugars": [
+    6.26,
+    "g"
+   ],
+   "Calcium": [
+    2.0,
+    "mg"
+   ],
+   "Potassium": [
+    270,
+    "mg"
+   ],
+   "Carbohydrate": [
+    18.7,
+    "g"
+   ],
+   "Energy": [
+    86.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    6.8,
+    "mg"
+   ]
+  }
+ },
+ "Broccoli": {
+  "fdcId": 170379,
+  "description": "Broccoli, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    1.7,
+    "g"
+   ],
+   "Carbohydrate": [
+    6.64,
+    "g"
+   ],
+   "Energy": [
+    34.0,
+    "kcal"
+   ],
+   "Fat": [
+    0.37,
+    "g"
+   ],
+   "Calcium": [
+    47.0,
+    "mg"
+   ],
+   "Potassium": [
+    316,
+    "mg"
+   ],
+   "Protein": [
+    2.82,
+    "g"
+   ],
+   "Fibre": [
+    2.6,
+    "g"
+   ],
+   "Iron": [
+    0.73,
+    "mg"
+   ],
+   "Vitamin C": [
+    89.2,
+    "mg"
+   ]
+  }
+ },
+ "Cucumber": {
+  "fdcId": 168409,
+  "description": "Cucumber, with peel, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    3.63,
+    "g"
+   ],
+   "Energy": [
+    15.0,
+    "kcal"
+   ],
+   "Sugars": [
+    1.67,
+    "g"
+   ],
+   "Calcium": [
+    16.0,
+    "mg"
+   ],
+   "Potassium": [
+    147,
+    "mg"
+   ],
+   "Fat": [
+    0.11,
+    "g"
+   ],
+   "Vitamin C": [
+    2.8,
+    "mg"
+   ],
+   "Fibre": [
+    0.5,
+    "g"
+   ],
+   "Iron": [
+    0.28,
+    "mg"
+   ],
+   "Protein": [
+    0.65,
+    "g"
+   ]
+  }
+ },
+ "Bell pepper": {
+  "fdcId": 170108,
+  "description": "Peppers, sweet, red, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fibre": [
+    2.1,
+    "g"
+   ],
+   "Energy": [
+    26.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    128,
+    "mg"
+   ],
+   "Sugars": [
+    4.2,
+    "g"
+   ],
+   "Carbohydrate": [
+    6.03,
+    "g"
+   ],
+   "Iron": [
+    0.43,
+    "mg"
+   ],
+   "Protein": [
+    0.99,
+    "g"
+   ],
+   "Calcium": [
+    7.0,
+    "mg"
+   ],
+   "Potassium": [
+    211,
+    "mg"
+   ],
+   "Fat": [
+    0.3,
+    "g"
+   ]
+  }
+ },
+ "Cabbage": {
+  "fdcId": 169975,
+  "description": "Cabbage, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    0.1,
+    "g"
+   ],
+   "Carbohydrate": [
+    5.8,
+    "g"
+   ],
+   "Energy": [
+    25.0,
+    "kcal"
+   ],
+   "Sugars": [
+    3.2,
+    "g"
+   ],
+   "Calcium": [
+    40.0,
+    "mg"
+   ],
+   "Potassium": [
+    170,
+    "mg"
+   ],
+   "Vitamin C": [
+    36.6,
+    "mg"
+   ],
+   "Protein": [
+    1.28,
+    "g"
+   ],
+   "Fibre": [
+    2.5,
+    "g"
+   ],
+   "Iron": [
+    0.47,
+    "mg"
+   ]
+  }
+ },
+ "Pumpkin": {
+  "fdcId": 168448,
+  "description": "Pumpkin, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    6.5,
+    "g"
+   ],
+   "Fibre": [
+    0.5,
+    "g"
+   ],
+   "Energy": [
+    26.0,
+    "kcal"
+   ],
+   "Sugars": [
+    2.76,
+    "g"
+   ],
+   "Fat": [
+    0.1,
+    "g"
+   ],
+   "Calcium": [
+    21.0,
+    "mg"
+   ],
+   "Potassium": [
+    340,
+    "mg"
+   ],
+   "Protein": [
+    1.0,
+    "g"
+   ],
+   "Iron": [
+    0.8,
+    "mg"
+   ],
+   "Vitamin C": [
+    9.0,
+    "mg"
+   ]
+  }
+ },
+ "Watermelon": {
+  "fdcId": 167765,
+  "description": "Watermelon, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Protein": [
+    0.61,
+    "g"
+   ],
+   "Fibre": [
+    0.4,
+    "g"
+   ],
+   "Iron": [
+    0.24,
+    "mg"
+   ],
+   "Vitamin C": [
+    8.1,
+    "mg"
+   ],
+   "Sugars": [
+    6.2,
+    "g"
+   ],
+   "Calcium": [
+    7.0,
+    "mg"
+   ],
+   "Fat": [
+    0.15,
+    "g"
+   ],
+   "Carbohydrate": [
+    7.55,
+    "g"
+   ],
+   "Energy": [
+    30.0,
+    "kcal"
+   ],
+   "Potassium": [
+    112,
+    "mg"
+   ]
+  }
+ },
+ "Cantaloupe": {
+  "fdcId": 169092,
+  "description": "Melons, cantaloupe, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Potassium": [
+    267,
+    "mg"
+   ],
+   "Sugars": [
+    7.86,
+    "g"
+   ],
+   "Carbohydrate": [
+    8.16,
+    "g"
+   ],
+   "Energy": [
+    34.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    36.7,
+    "mg"
+   ],
+   "Fibre": [
+    0.9,
+    "g"
+   ],
+   "Iron": [
+    0.21,
+    "mg"
+   ],
+   "Protein": [
+    0.84,
+    "g"
+   ],
+   "Calcium": [
+    9.0,
+    "mg"
+   ],
+   "Fat": [
+    0.19,
+    "g"
+   ]
+  }
+ },
+ "Spinach": {
+  "fdcId": 168462,
+  "description": "Spinach, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Calcium": [
+    99.0,
+    "mg"
+   ],
+   "Potassium": [
+    558,
+    "mg"
+   ],
+   "Protein": [
+    2.86,
+    "g"
+   ],
+   "Iron": [
+    2.71,
+    "mg"
+   ],
+   "Vitamin C": [
+    28.1,
+    "mg"
+   ],
+   "Fibre": [
+    2.2,
+    "g"
+   ],
+   "Sugars": [
+    0.42,
+    "g"
+   ],
+   "Fat": [
+    0.39,
+    "g"
+   ],
+   "Carbohydrate": [
+    3.63,
+    "g"
+   ],
+   "Energy": [
+    23.0,
+    "kcal"
+   ]
+  }
+ },
+ "Celery": {
+  "fdcId": 169988,
+  "description": "Celery, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Energy": [
+    14.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    3.1,
+    "mg"
+   ],
+   "Carbohydrate": [
+    2.97,
+    "g"
+   ],
+   "Fat": [
+    0.17,
+    "g"
+   ],
+   "Sugars": [
+    1.34,
+    "g"
+   ],
+   "Calcium": [
+    40.0,
+    "mg"
+   ],
+   "Fibre": [
+    1.6,
+    "g"
+   ],
+   "Iron": [
+    0.2,
+    "mg"
+   ],
+   "Protein": [
+    0.69,
+    "g"
+   ],
+   "Potassium": [
+    260,
+    "mg"
+   ]
+  }
+ },
+ "Garlic": {
+  "fdcId": 169230,
+  "description": "Garlic, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    33.1,
+    "g"
+   ],
+   "Energy": [
+    149,
+    "kcal"
+   ],
+   "Sugars": [
+    1.0,
+    "g"
+   ],
+   "Vitamin C": [
+    31.2,
+    "mg"
+   ],
+   "Fibre": [
+    2.1,
+    "g"
+   ],
+   "Iron": [
+    1.7,
+    "mg"
+   ],
+   "Protein": [
+    6.36,
+    "g"
+   ],
+   "Calcium": [
+    181,
+    "mg"
+   ],
+   "Potassium": [
+    401,
+    "mg"
+   ],
+   "Fat": [
+    0.5,
+    "g"
+   ]
+  }
+ },
+ "Asparagus": {
+  "fdcId": 168389,
+  "description": "Asparagus, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Vitamin C": [
+    5.6,
+    "mg"
+   ],
+   "Protein": [
+    2.2,
+    "g"
+   ],
+   "Sugars": [
+    1.88,
+    "g"
+   ],
+   "Carbohydrate": [
+    3.88,
+    "g"
+   ],
+   "Energy": [
+    20.0,
+    "kcal"
+   ],
+   "Fibre": [
+    2.1,
+    "g"
+   ],
+   "Iron": [
+    2.14,
+    "mg"
+   ],
+   "Fat": [
+    0.12,
+    "g"
+   ],
+   "Calcium": [
+    24.0,
+    "mg"
+   ],
+   "Potassium": [
+    202,
+    "mg"
+   ]
+  }
+ },
+ "Green bean": {
+  "fdcId": 169961,
+  "description": "Beans, snap, green, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    0.22,
+    "g"
+   ],
+   "Sugars": [
+    3.26,
+    "g"
+   ],
+   "Calcium": [
+    37.0,
+    "mg"
+   ],
+   "Potassium": [
+    211,
+    "mg"
+   ],
+   "Vitamin C": [
+    12.2,
+    "mg"
+   ],
+   "Protein": [
+    1.83,
+    "g"
+   ],
+   "Fibre": [
+    2.7,
+    "g"
+   ],
+   "Iron": [
+    1.03,
+    "mg"
+   ],
+   "Carbohydrate": [
+    6.97,
+    "g"
+   ],
+   "Energy": [
+    31.0,
+    "kcal"
+   ]
+  }
+ },
+ "Squash (plant)": {
+  "fdcId": 170487,
+  "description": "Squash, summer, all varieties, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    2.2,
+    "g"
+   ],
+   "Calcium": [
+    15.0,
+    "mg"
+   ],
+   "Potassium": [
+    262,
+    "mg"
+   ],
+   "Fat": [
+    0.18,
+    "g"
+   ],
+   "Vitamin C": [
+    17.0,
+    "mg"
+   ],
+   "Fibre": [
+    1.1,
+    "g"
+   ],
+   "Iron": [
+    0.35,
+    "mg"
+   ],
+   "Carbohydrate": [
+    3.35,
+    "g"
+   ],
+   "Energy": [
+    16.0,
+    "kcal"
+   ],
+   "Protein": [
+    1.21,
+    "g"
+   ]
+  }
+ },
+ "Apple": {
+  "fdcId": 171688,
+  "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    13.8,
+    "g"
+   ],
+   "Energy": [
+    52.0,
+    "kcal"
+   ],
+   "Fat": [
+    0.17,
+    "g"
+   ],
+   "Sugars": [
+    10.4,
+    "g"
+   ],
+   "Calcium": [
+    6.0,
+    "mg"
+   ],
+   "Potassium": [
+    107,
+    "mg"
+   ],
+   "Fibre": [
+    2.4,
+    "g"
+   ],
+   "Iron": [
+    0.12,
+    "mg"
+   ],
+   "Protein": [
+    0.26,
+    "g"
+   ],
+   "Vitamin C": [
+    4.6,
+    "mg"
+   ]
+  }
+ },
+ "Orange (fruit)": {
+  "fdcId": 169097,
+  "description": "Oranges, raw, all commercial varieties",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    9.35,
+    "g"
+   ],
+   "Calcium": [
+    40.0,
+    "mg"
+   ],
+   "Potassium": [
+    181,
+    "mg"
+   ],
+   "Fat": [
+    0.12,
+    "g"
+   ],
+   "Carbohydrate": [
+    11.8,
+    "g"
+   ],
+   "Energy": [
+    47.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    53.2,
+    "mg"
+   ],
+   "Fibre": [
+    2.4,
+    "g"
+   ],
+   "Iron": [
+    0.1,
+    "mg"
+   ],
+   "Protein": [
+    0.94,
+    "g"
+   ]
+  }
+ },
+ "Grape": {
+  "fdcId": 174683,
+  "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    15.5,
+    "g"
+   ],
+   "Calcium": [
+    10.0,
+    "mg"
+   ],
+   "Potassium": [
+    191,
+    "mg"
+   ],
+   "Fat": [
+    0.16,
+    "g"
+   ],
+   "Protein": [
+    0.72,
+    "g"
+   ],
+   "Fibre": [
+    0.9,
+    "g"
+   ],
+   "Iron": [
+    0.36,
+    "mg"
+   ],
+   "Carbohydrate": [
+    18.1,
+    "g"
+   ],
+   "Energy": [
+    69.0,
+    "kcal"
+   ],
+   "Vitamin C": [
+    3.2,
+    "mg"
+   ]
+  }
+ },
+ "Strawberry": {
+  "fdcId": 167762,
+  "description": "Strawberries, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    0.3,
+    "g"
+   ],
+   "Fibre": [
+    2.0,
+    "g"
+   ],
+   "Protein": [
+    0.67,
+    "g"
+   ],
+   "Vitamin C": [
+    58.8,
+    "mg"
+   ],
+   "Potassium": [
+    153,
+    "mg"
+   ],
+   "Sugars": [
+    4.89,
+    "g"
+   ],
+   "Calcium": [
+    16.0,
+    "mg"
+   ],
+   "Carbohydrate": [
+    7.68,
+    "g"
+   ],
+   "Energy": [
+    32.0,
+    "kcal"
+   ],
+   "Iron": [
+    0.41,
+    "mg"
+   ]
+  }
+ },
+ "Blueberry": {
+  "fdcId": 171711,
+  "description": "Blueberries, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Potassium": [
+    77.0,
+    "mg"
+   ],
+   "Vitamin C": [
+    9.7,
+    "mg"
+   ],
+   "Carbohydrate": [
+    14.5,
+    "g"
+   ],
+   "Energy": [
+    57.0,
+    "kcal"
+   ],
+   "Sugars": [
+    9.96,
+    "g"
+   ],
+   "Calcium": [
+    6.0,
+    "mg"
+   ],
+   "Fat": [
+    0.33,
+    "g"
+   ],
+   "Fibre": [
+    2.4,
+    "g"
+   ],
+   "Iron": [
+    0.28,
+    "mg"
+   ],
+   "Protein": [
+    0.74,
+    "g"
+   ]
+  }
+ },
+ "Peach": {
+  "fdcId": 169928,
+  "description": "Peaches, yellow, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    9.54,
+    "g"
+   ],
+   "Energy": [
+    39.0,
+    "kcal"
+   ],
+   "Potassium": [
+    190,
+    "mg"
+   ],
+   "Vitamin C": [
+    6.6,
+    "mg"
+   ],
+   "Fibre": [
+    1.5,
+    "g"
+   ],
+   "Iron": [
+    0.25,
+    "mg"
+   ],
+   "Protein": [
+    0.91,
+    "g"
+   ],
+   "Fat": [
+    0.25,
+    "g"
+   ],
+   "Sugars": [
+    8.39,
+    "g"
+   ],
+   "Calcium": [
+    6.0,
+    "mg"
+   ]
+  }
+ },
+ "Pear": {
+  "fdcId": 169118,
+  "description": "Pears, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Calcium": [
+    9.0,
+    "mg"
+   ],
+   "Fat": [
+    0.14,
+    "g"
+   ],
+   "Carbohydrate": [
+    15.2,
+    "g"
+   ],
+   "Energy": [
+    57.0,
+    "kcal"
+   ],
+   "Potassium": [
+    116,
+    "mg"
+   ],
+   "Sugars": [
+    9.75,
+    "g"
+   ],
+   "Vitamin C": [
+    4.3,
+    "mg"
+   ],
+   "Protein": [
+    0.36,
+    "g"
+   ],
+   "Iron": [
+    0.18,
+    "mg"
+   ],
+   "Fibre": [
+    3.1,
+    "g"
+   ]
+  }
+ },
+ "Cherry": {
+  "fdcId": 171719,
+  "description": "Cherries, sweet, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Carbohydrate": [
+    16.0,
+    "g"
+   ],
+   "Energy": [
+    63.0,
+    "kcal"
+   ],
+   "Sugars": [
+    12.8,
+    "g"
+   ],
+   "Calcium": [
+    13.0,
+    "mg"
+   ],
+   "Potassium": [
+    222,
+    "mg"
+   ],
+   "Fat": [
+    0.2,
+    "g"
+   ],
+   "Vitamin C": [
+    7.0,
+    "mg"
+   ],
+   "Protein": [
+    1.06,
+    "g"
+   ],
+   "Fibre": [
+    2.1,
+    "g"
+   ],
+   "Iron": [
+    0.36,
+    "mg"
+   ]
+  }
+ },
+ "Lemon": {
+  "fdcId": 167746,
+  "description": "Lemons, raw, without peel",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Sugars": [
+    2.5,
+    "g"
+   ],
+   "Protein": [
+    1.1,
+    "g"
+   ],
+   "Vitamin C": [
+    53.0,
+    "mg"
+   ],
+   "Fibre": [
+    2.8,
+    "g"
+   ],
+   "Iron": [
+    0.6,
+    "mg"
+   ],
+   "Fat": [
+    0.3,
+    "g"
+   ],
+   "Carbohydrate": [
+    9.32,
+    "g"
+   ],
+   "Energy": [
+    29.0,
+    "kcal"
+   ],
+   "Calcium": [
+    26.0,
+    "mg"
+   ],
+   "Potassium": [
+    138,
+    "mg"
+   ]
+  }
+ },
+ "Grapefruit": {
+  "fdcId": 174675,
+  "description": "Grapefruit, raw, pink and red, Florida",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Protein": [
+    0.55,
+    "g"
+   ],
+   "Fibre": [
+    1.1,
+    "g"
+   ],
+   "Iron": [
+    0.12,
+    "mg"
+   ],
+   "Vitamin C": [
+    37.0,
+    "mg"
+   ],
+   "Fat": [
+    0.1,
+    "g"
+   ],
+   "Carbohydrate": [
+    7.5,
+    "g"
+   ],
+   "Energy": [
+    30.0,
+    "kcal"
+   ],
+   "Calcium": [
+    15.0,
+    "mg"
+   ],
+   "Potassium": [
+    127,
+    "mg"
+   ]
+  }
+ },
+ "Avocado": {
+  "fdcId": 171706,
+  "description": "Avocados, raw, California",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    15.4,
+    "g"
+   ],
+   "Sugars": [
+    0.3,
+    "g"
+   ],
+   "Calcium": [
+    13.0,
+    "mg"
+   ],
+   "Potassium": [
+    507,
+    "mg"
+   ],
+   "Protein": [
+    1.96,
+    "g"
+   ],
+   "Fibre": [
+    6.8,
+    "g"
+   ],
+   "Iron": [
+    0.61,
+    "mg"
+   ],
+   "Vitamin C": [
+    8.8,
+    "mg"
+   ],
+   "Carbohydrate": [
+    8.64,
+    "g"
+   ],
+   "Energy": [
+    167,
+    "kcal"
+   ]
+  }
+ },
+ "Cranberry": {
+  "fdcId": 171722,
+  "description": "Cranberries, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Energy": [
+    46.0,
+    "kcal"
+   ],
+   "Fibre": [
+    3.6,
+    "g"
+   ],
+   "Iron": [
+    0.23,
+    "mg"
+   ],
+   "Protein": [
+    0.46,
+    "g"
+   ],
+   "Vitamin C": [
+    14.0,
+    "mg"
+   ],
+   "Carbohydrate": [
+    12.0,
+    "g"
+   ],
+   "Sugars": [
+    4.27,
+    "g"
+   ],
+   "Potassium": [
+    80.0,
+    "mg"
+   ],
+   "Fat": [
+    0.13,
+    "g"
+   ],
+   "Calcium": [
+    8.0,
+    "mg"
+   ]
+  }
+ },
+ "Almond": {
+  "fdcId": 170567,
+  "description": "Nuts, almonds",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Protein": [
+    21.2,
+    "g"
+   ],
+   "Fibre": [
+    12.5,
+    "g"
+   ],
+   "Iron": [
+    3.71,
+    "mg"
+   ],
+   "Fat": [
+    49.9,
+    "g"
+   ],
+   "Carbohydrate": [
+    21.6,
+    "g"
+   ],
+   "Energy": [
+    579,
+    "kcal"
+   ],
+   "Calcium": [
+    269,
+    "mg"
+   ],
+   "Potassium": [
+    733,
+    "mg"
+   ],
+   "Vitamin C": [
+    0.0,
+    "mg"
+   ],
+   "Sugars": [
+    4.35,
+    "g"
+   ]
+  }
+ },
+ "Walnut": {
+  "fdcId": 170187,
+  "description": "Nuts, walnuts, english",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Calcium": [
+    98.0,
+    "mg"
+   ],
+   "Carbohydrate": [
+    13.7,
+    "g"
+   ],
+   "Energy": [
+    654,
+    "kcal"
+   ],
+   "Sugars": [
+    2.61,
+    "g"
+   ],
+   "Protein": [
+    15.2,
+    "g"
+   ],
+   "Fibre": [
+    6.7,
+    "g"
+   ],
+   "Iron": [
+    2.91,
+    "mg"
+   ],
+   "Vitamin C": [
+    1.3,
+    "mg"
+   ],
+   "Potassium": [
+    441,
+    "mg"
+   ],
+   "Fat": [
+    65.2,
+    "g"
+   ]
+  }
+ },
+ "Pecan": {
+  "fdcId": 170182,
+  "description": "Nuts, pecans",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Fat": [
+    72.0,
+    "g"
+   ],
+   "Calcium": [
+    70.0,
+    "mg"
+   ],
+   "Potassium": [
+    410,
+    "mg"
+   ],
+   "Protein": [
+    9.17,
+    "g"
+   ],
+   "Fibre": [
+    9.6,
+    "g"
+   ],
+   "Iron": [
+    2.53,
+    "mg"
+   ],
+   "Vitamin C": [
+    1.1,
+    "mg"
+   ],
+   "Carbohydrate": [
+    13.9,
+    "g"
+   ],
+   "Energy": [
+    691,
+    "kcal"
+   ],
+   "Sugars": [
+    3.97,
+    "g"
+   ]
+  }
+ },
+ "Pistachio": {
+  "fdcId": 170184,
+  "description": "Nuts, pistachio nuts, raw",
+  "dataType": "SR Legacy",
+  "nutrients": {
+   "Potassium": [
+    1020.0,
+    "mg"
+   ],
+   "Iron": [
+    3.92,
+    "mg"
+   ],
+   "Vitamin C": [
+    5.6,
+    "mg"
+   ],
+   "Sugars": [
+    7.66,
+    "g"
+   ],
+   "Calcium": [
+    105,
+    "mg"
+   ],
+   "Fat": [
+    45.3,
+    "g"
+   ],
+   "Carbohydrate": [
+    27.2,
+    "g"
+   ],
+   "Energy": [
+    560,
+    "kcal"
+   ],
+   "Fibre": [
+    10.6,
+    "g"
+   ],
+   "Protein": [
+    20.2,
+    "g"
+   ]
+  }
+ }
+}
