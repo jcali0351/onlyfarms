@@ -79,7 +79,7 @@
   await pool(Object.keys(sf), 3, async (slug) => {
     if (!P[slug]) return;
     const b = JSON.parse((await doc("/sites/" + sid + "/builder/" + P[slug])).querySelector("#builder-data").textContent);
-    const blocks = ((b.page && b.page.blocks) || b.blocks || []).slice(0, 2);
+    const blocks = ((b.page && b.page.blocks) || b.blocks || []).filter((x, i) => i < 2 || /of-clim/.test((x.data && x.data.html) || ""));   // keeps NOAA's climate block (tools/cms_noaa.js)
     blocks.push(nb("html", { html: '<div class="of-st">' + sf[slug] + "</div>" }));
     await api("PATCH", "/api/pages/" + P[slug], { blocks });
   });

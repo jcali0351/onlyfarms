@@ -322,6 +322,8 @@
       out.innerHTML = "<p>Looking up " + esc(zip) + "…</p>";
       fetch("https://phzmapi.org/" + zip + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (z) {
         history.replaceState(null, "", location.pathname + "?zip=" + zip);
+        var co = z.coordinates || {};
+        if (window.OF_FROST && co.lat) window.OF_FROST(parseFloat(co.lat), parseFloat(co.lon), "ZIP " + zip);
         var t = String(z.temperature_range || "").split(" to "), lo = parseFloat(t[0]), hi = parseFloat(t[1]);
         var c = isNaN(lo) ? "" : " (" + Math.round((lo - 32) * 5 / 9) + " to " + Math.round((hi - 32) * 5 / 9) + " °C)";
         out.innerHTML = '<div class="of-zone-card"><b>Zone ' + esc(z.zone) + "</b><span>ZIP " + esc(zip) + "</span></div>" +
@@ -348,5 +350,108 @@
       var mx = Math.max.apply(null, items.map(function (x) { return x.n; }).concat([0]));
       if (mx > 0) items.forEach(function (x) { x.bar.style.width = Math.max(2, x.n / mx * 100).toFixed(1) + "%"; });
     });
+  })();
+
+  // ---------------------------------------------------------------- 8. frost dates near you (.of-frost): NOAA 1981-2010 Climate Normals
+  // climate/frost.json in the template (tools/climate_pages.py): [name, ST, lat, lon, elev ft, last spring 10/50/90 %, first fall 10/50/90 %, season days]
+  // per station, day of the year. Found from the ZIP code above (phzmapi.org gives its centre) or the visitor's own location, never sent anywhere.
+  (function () {
+    var box = document.querySelector(".of-frost"); if (!box) return;
+    var sj = document.querySelector('script[src*="site.js"]');
+    var URL_ = (sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : "") + "climate/frost.json", data = null;
+    box.innerHTML = '<p class="of-frost-go">Enter a ZIP code above, or <button class="btn" type="button">use my location</button></p><div class="of-frost-out" aria-live="polite"></div>';
+    var out = box.querySelector(".of-frost-out"), btn = box.querySelector("button");
+    var M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    function day(n) { if (n == null) return "—"; var d = new Date(Date.UTC(2010, 0, n)); return M[d.getUTCMonth()] + " " + d.getUTCDate(); }
+    function miles(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return 7918 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
+    function load() { return data ? Promise.resolve(data) : fetch(URL_).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { return (data = d); }); }
+    function show(lat, lon, where) {
+      out.innerHTML = "<p>Finding the nearest weather stations…</p>";
+      load().then(function (d) {
+        var near = d.map(function (s) { return { s: s, mi: miles(lat, lon, s[2], s[3]) }; }).sort(function (a, b) { return a.mi - b.mi; }).slice(0, 5);
+        var s = near[0].s, mi = near[0].mi;
+        if (mi > 150) { out.innerHTML = "<p>No NOAA station with frost dates within 150 miles of " + esc(where) + ".</p>"; return; }
+        out.innerHTML = '<div class="of-frost-cards">' +
+          '<div class="of-zone-card"><b>' + day(s[6]) + "</b><span>Typical last spring frost</span></div>" +
+          '<div class="of-zone-card"><b>' + day(s[8]) + "</b><span>First fall frost</span></div>" +
+          (s[11] != null ? '<div class="of-zone-card"><b>' + s[11] + " days</b><span>Frost-free season</span></div>" : "") + "</div>" +
+          "<p>At <strong>" + esc(s[0]) + ", " + esc(s[1]) + "</strong>, the nearest NOAA station with frost dates (" + Math.round(mi) + " miles from " + esc(where) + ", " + s[4].toLocaleString("en-US") + " ft up). " +
+          "In half of years the last 32 °F night of spring comes after " + day(s[6]) + "; " + (s[5] != null ? "only one spring in ten has a frost after <strong>" + day(s[5]) + "</strong>, the safe date to set out tender plants. " : "") +
+          "The first fall frost comes by " + day(s[9]) + " in one year in ten and by " + day(s[8]) + " in half of years.</p>" +
+          '<div class="of-st-scroll"><table class="of-st-t"><thead><tr><th>Nearby station</th><th>Miles</th><th>Last spring frost</th><th>Late (1 in 10)</th><th>First fall frost</th><th>Season</th></tr></thead><tbody>' +
+          near.map(function (n) { var t = n.s; return "<tr><td>" + esc(t[0]) + ", " + esc(t[1]) + "</td><td>" + Math.round(n.mi) + "</td><td>" + day(t[6]) + "</td><td>" + day(t[5]) + "</td><td>" + day(t[8]) + "</td><td>" + (t[11] != null ? t[11] + " days" : "—") + "</td></tr>"; }).join("") +
+          "</tbody></table></div>" +
+          '<p><small>NOAA National Centers for Environmental Information, U.S. Climate Normals 1981–2010 (Climate Data Online): ' + d.length.toLocaleString("en-US") + " stations. " +
+          "Frost here means a night at 32 °F or colder at the station; hollows can freeze later in spring and hilltops earlier in fall.</small></p>";
+      }).catch(function () { out.innerHTML = "<p>The frost dates could not be loaded just now. Try again in a moment.</p>"; });
+    }
+    window.OF_FROST = show;
+    btn.addEventListener("click", function () {
+      if (!navigator.geolocation) { out.innerHTML = "<p>This browser can't share its location; enter a ZIP code above instead.</p>"; return; }
+      out.innerHTML = "<p>Asking your browser for your location…</p>";
+      navigator.geolocation.getCurrentPosition(function (p) { show(p.coords.latitude, p.coords.longitude, "you"); },
+        function () { out.innerHTML = "<p>No location shared; enter a ZIP code above instead.</p>"; }, { maximumAge: 600000, timeout: 15000 });
+    });
+  })();
+
+  // ---------------------------------------------------------------- 9. farm economy charts (.of-econ): FRED and EIA series
+  // economy/fred.json and economy/fuel.json in the template (tools/fred_pull.py, tools/eia_pull.py). Each chart names its series in
+  // data-k ("fred:ID" or "eia:diesel:Area" / "eia:propane:Name", joined by |), their labels in data-n, the number format and first year.
+  (function () {
+    var boxes = [].slice.call(document.querySelectorAll(".of-econ")); if (!boxes.length) return;
+    var sj = document.querySelector('script[src*="site.js"]'), BASE = (sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : "") + "economy/";
+    var COL = ["#2f6b3a", "#c8952c", "#2f5f8a", "#a8442a", "#6b4f8a", "#3c8c8c"];
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function fmt(v, k) {
+      return k === "usd" ? "$" + v.toFixed(2) : k === "pct" ? v.toFixed(2) + "%" : k === "bn" ? "$" + v.toFixed(1) + "B" : k === "mtr" ? "$" + (v / 1e6).toFixed(2) + "T" :
+        k === "mbn" ? "$" + (v / 1e3).toFixed(1) + "B" : v.toFixed(1);
+    }
+    function when(d) { return MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10) > 1 ? +d.slice(8, 10) + ", " : "") + d.slice(0, 4); }
+    function t(d) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)); }
+    Promise.all([fetch(BASE + "fred.json").then(function (r) { return r.json(); }), fetch(BASE + "fuel.json").then(function (r) { return r.json(); })]).then(function (D) {
+      var F = D[0].series, E = D[1];
+      boxes.forEach(function (box) {
+        var keys = box.getAttribute("data-k").split("|"), names = box.getAttribute("data-n").split("|"), kind = box.getAttribute("data-fmt"), from = box.getAttribute("data-from") || "1900";
+        var eia = box.getAttribute("data-k").indexOf("eia:") >= 0;
+        var S = keys.map(function (k, i) {
+          var p = k.split(":"), obs = p[0] === "fred" ? (F[p[1]] || {}).obs : (E[p[1]] || {})[p.slice(2).join(":")];
+          return { n: names[i], c: COL[i % COL.length], o: (obs || []).filter(function (o) { return o[0].slice(0, 4) >= from; }) };
+        }).filter(function (s) { return s.o.length; });
+        if (!S.length) return;
+        var W = 720, H = 260, L = 58, R = 14, T = 14, B = 30, all = [].concat.apply([], S.map(function (s) { return s.o; }));
+        var x0 = Math.min.apply(null, all.map(function (o) { return t(o[0]); })), x1 = Math.max.apply(null, all.map(function (o) { return t(o[0]); }));
+        var v0 = Math.min.apply(null, all.map(function (o) { return o[1]; })), v1 = Math.max.apply(null, all.map(function (o) { return o[1]; }));
+        if (v0 > 0 && v0 < (v1 - v0) * 0.6) v0 = 0; var pad = (v1 - v0) * 0.06 || 1; if (v0 !== 0) v0 -= pad; v1 += pad;
+        var X = function (d) { return L + (t(d) - x0) / Math.max(1, x1 - x0) * (W - L - R); }, Y = function (v) { return T + (1 - (v - v0) / (v1 - v0)) * (H - T - B); };
+        var g = "", y0 = new Date(x0).getUTCFullYear(), y1 = new Date(x1).getUTCFullYear(), span = y1 - y0;
+        var step = span > 50 ? 10 : span > 20 ? 5 : span > 8 ? 2 : 1;
+        for (var i = 0; i <= 4; i++) { var v = v0 + (v1 - v0) * i / 4, yy = Y(v); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="g"/><text x="' + (L - 6) + '" y="' + (yy + 4) + '" class="ya">' + fmt(v, kind) + "</text>"; }
+        for (var y = Math.ceil(y0 / step) * step; y <= y1; y += step) { var xx = X(y + "-01-01"); if (xx >= L) g += '<text x="' + xx + '" y="' + (H - 8) + '" class="xa">' + y + "</text>"; }
+        var lines = S.map(function (s) {
+          var d = "", prev = null;
+          s.o.forEach(function (o) { var jump = eia && prev && t(o[0]) - t(prev[0]) > 1000 * 86400 * 45; d += (d && !jump ? "L" : "M") + X(o[0]).toFixed(1) + " " + Y(o[1]).toFixed(1); prev = o; });
+          return '<path d="' + d + '" stroke="' + s.c + '"/>';
+        }).join("");
+        box.innerHTML = '<div class="of-econ-key">' + S.map(function (s) { var l = s.o[s.o.length - 1]; return '<span><i style="background:' + s.c + '"></i>' + esc(s.n) + " <b>" + fmt(l[1], kind) + "</b></span>"; }).join("") + "</div>" +
+          '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(S.map(function (s) { return s.n; }).join(", ")) + ' over time">' + g + '<g class="ln">' + lines + '</g><line class="cur" y1="' + T + '" y2="' + (H - B) + '" x1="-9" x2="-9"/></svg><div class="of-econ-tip" hidden></div>';
+        var svg = box.querySelector("svg"), cur = box.querySelector(".cur"), tip = box.querySelector(".of-econ-tip");
+        function hide() { tip.hidden = true; cur.setAttribute("x1", -9); cur.setAttribute("x2", -9); }
+        function move(e) {
+          var r = svg.getBoundingClientRect(), px = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width * W;
+          if (px < L || px > W - R) { hide(); return; }
+          var tt = x0 + (px - L) / (W - L - R) * (x1 - x0), rows = [], label = "";
+          S.forEach(function (s) {
+            var best = null; s.o.forEach(function (o) { if (!best || Math.abs(t(o[0]) - tt) < Math.abs(t(best[0]) - tt)) best = o; });
+            if (best && Math.abs(t(best[0]) - tt) < 1000 * 86400 * 200) { rows.push('<span><i style="background:' + s.c + '"></i>' + esc(s.n) + " <b>" + fmt(best[1], kind) + "</b></span>"); label = label || when(best[0]); }
+          });
+          if (!rows.length) { hide(); return; }
+          cur.setAttribute("x1", px); cur.setAttribute("x2", px);
+          tip.innerHTML = "<em>" + label + "</em>" + rows.join(""); tip.hidden = false;
+          tip.style.left = Math.min(Math.max(0, px / W * r.width - 80), r.width - 180) + "px";
+        }
+        svg.addEventListener("mousemove", move); svg.addEventListener("touchstart", move, { passive: true }); svg.addEventListener("touchmove", move, { passive: true });
+        svg.addEventListener("mouseleave", hide);
+      });
+    }).catch(function () { boxes.forEach(function (b) { b.innerHTML = "<p><small>The charts could not be loaded just now; the figures are in the tables.</small></p>"; }); });
   })();
 })();

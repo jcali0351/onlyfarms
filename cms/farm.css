@@ -246,6 +246,17 @@ ul.of-states li { padding: 3px 0; break-inside: avoid; }
 .of-zone-card b { font-family: var(--font-head, Oswald, sans-serif); font-size: 2.4rem; line-height: 1.05; }
 .of-zone-card span { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 @media (max-width: 600px) { .of-st-bars li { grid-template-columns: 1fr auto; } .of-st-b { grid-column: 1 / -1; order: 3; } }
+/* climate on the state pages (.of-clim) and frost dates near you (.of-frost): NOAA Climate Normals */
+.of-clim .of-st-bars li { grid-template-columns: 44px 1fr 72px; }
+.of-clim .of-st-bars .of-st-v { text-align: right; font-variant-numeric: tabular-nums; }
+.of-clim-t .of-st-b i { background: linear-gradient(90deg, #6a9fc0, #d9a441 55%, #c4552d); }
+.of-frost { margin-top: 8px; }
+.of-frost-go { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.of-frost-cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 6px; }
+.of-frost-cards .of-zone-card { margin: 0; }
+.of-frost-cards .of-zone-card b { font-size: 1.7rem; }
+@media (max-width: 600px) { .of-clim .of-st-bars li { grid-template-columns: 44px 1fr 64px; } .of-clim .of-st-b { grid-column: auto; order: 0; } }
+
 
 /* ===================== THE BARN-BEAM MENU (one-word links; header menu "Only the links below" in the CMS) =====================
    Wide screens: tracked capitals in the heading face, a wheat-gold underline that slides in on hover and stays under the
@@ -301,3 +312,17 @@ ul.of-yr li strong { display: inline-block; min-width: 3.4em; color: var(--of-na
 ul.of-nut { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 ul.of-nut li { background: #fff; border: 1px solid var(--of-line); border-left: 4px solid var(--of-gold); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; font-weight: 600; }
 ul.of-nut li strong { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--of-al); font-weight: 600; }
+
+/* the farm economy charts (.of-econ, cms/farm.js section 9) */
+.of-econ { position: relative; margin: 18px 0 22px; padding: 14px 14px 6px; background: #fff; border: 1px solid var(--of-line); border-radius: 4px; }
+.of-econ-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .86rem; margin-bottom: 6px; }
+.of-econ-key i, .of-econ-tip i { display: inline-block; width: 12px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+.of-econ svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.of-econ .g { stroke: #e7e2d6; stroke-width: 1; }
+.of-econ .ya { font-size: 11px; fill: #6f6a5e; text-anchor: end; }
+.of-econ .xa { font-size: 11px; fill: #6f6a5e; text-anchor: middle; }
+.of-econ .ln path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.of-econ .cur { stroke: #1d2a20; stroke-width: 1; stroke-dasharray: 3 3; }
+.of-econ-tip { position: absolute; top: 44px; width: 180px; padding: 8px 10px; background: rgba(29, 42, 32, .94); color: #fff; font-size: .8rem; border-radius: 4px; pointer-events: none; display: grid; gap: 2px; }
+.of-econ-tip[hidden] { display: none; }
+.of-econ-tip em { font-style: normal; opacity: .8; }
