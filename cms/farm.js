@@ -396,7 +396,7 @@
 
   // ---------------------------------------------------------------- 9. farm economy charts (.of-econ): FRED and EIA series
   // economy/fred.json and economy/fuel.json in the template (tools/fred_pull.py, tools/eia_pull.py). Each chart names its series in
-  // data-k ("fred:ID" or "eia:diesel:Area" / "eia:propane:Name", joined by |), their labels in data-n, the number format and first year.
+  // a hidden .of-econ-spec: "fred:ID" or "eia:diesel:Area" / "eia:propane:Name" joined by |, then ||labels||format||first year.
   (function () {
     var boxes = [].slice.call(document.querySelectorAll(".of-econ")); if (!boxes.length) return;
     var sj = document.querySelector('script[src*="site.js"]'), BASE = (sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : "") + "economy/";
@@ -411,8 +411,9 @@
     Promise.all([fetch(BASE + "fred.json").then(function (r) { return r.json(); }), fetch(BASE + "fuel.json").then(function (r) { return r.json(); })]).then(function (D) {
       var F = D[0].series, E = D[1];
       boxes.forEach(function (box) {
-        var keys = box.getAttribute("data-k").split("|"), names = box.getAttribute("data-n").split("|"), kind = box.getAttribute("data-fmt"), from = box.getAttribute("data-from") || "1900";
-        var eia = box.getAttribute("data-k").indexOf("eia:") >= 0;
+        var sp = box.querySelector(".of-econ-spec"); if (!sp) return;     // series||labels||format||first year (the CMS drops data- attributes)
+        var spec = sp.textContent.split("||"), keys = spec[0].split("|"), names = (spec[1] || "").split("|"), kind = spec[2] || "idx", from = spec[3] || "1900";
+        var eia = spec[0].indexOf("eia:") >= 0;
         var S = keys.map(function (k, i) {
           var p = k.split(":"), obs = p[0] === "fred" ? (F[p[1]] || {}).obs : (E[p[1]] || {})[p.slice(2).join(":")];
           return { n: names[i], c: COL[i % COL.length], o: (obs || []).filter(function (o) { return o[0].slice(0, 4) >= from; }) };

@@ -315,6 +315,7 @@ ul.of-nut li strong { font-size: .74rem; letter-spacing: .06em; text-transform: 
 
 /* the farm economy charts (.of-econ, cms/farm.js section 9) */
 .of-econ { position: relative; margin: 18px 0 22px; padding: 14px 14px 6px; background: #fff; border: 1px solid var(--of-line); border-radius: 4px; }
+.of-econ-spec { display: none; }
 .of-econ-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .86rem; margin-bottom: 6px; }
 .of-econ-key i, .of-econ-tip i { display: inline-block; width: 12px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
 .of-econ svg { display: block; width: 100%; height: auto; touch-action: pan-y; }

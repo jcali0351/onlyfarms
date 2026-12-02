@@ -28,7 +28,8 @@ def card(label, key, kind, note=""):
     obs, f = series(key); v, d = obs[-1][1], obs[-1][0]; a = ago(obs)
     return f'<div class="of-st-card"><b>{fmt(v, kind)}</b><span>{esc(label)}, {when(d, f)}{(" " + pct(v, a[1], kind) + " in a year") if a[0] != d else ""}{esc(note)}</span></div>'
 def chart(keys, names, kind, start):
-    return f'<div class="of-econ" data-k="{esc("|".join(keys))}" data-n="{esc("|".join(names))}" data-fmt="{kind}" data-from="{start}"></div>'
+    # the CMS drops data- attributes, so the chart's spec rides as text: series||labels||format||first year
+    return f'<div class="of-econ"><span class="of-econ-spec">{esc("|".join(keys))}||{esc("|".join(names))}||{kind}||{start}</span></div>'
 def table(rows, kind, head="Latest"):
     out = [f'<div class="of-st-scroll"><table class="of-st-t"><thead><tr><th></th><th>{head}</th><th>A year earlier</th><th>Five years earlier</th></tr></thead><tbody>']
     for name, key in rows:
