@@ -506,6 +506,7 @@
       box.innerHTML = '<form class="of-wx-find" role="search"><label><span>Address, road, town or ZIP</span><input type="search" placeholder="e.g. 2400 Hwy 30, Ames, Iowa" autocomplete="off"></label>' +
         '<button class="btn" type="submit">Show the soils</button>' + (navigator.geolocation ? '<button class="btn of-wx-here" type="button">Use my location</button>' : "") + "</form>" +
         '<p class="of-wx-status" aria-live="polite"></p><div class="of-soil-out"></div>';
+      var near = (new URLSearchParams(location.search).get("near") || "").slice(0, 80);
       var input = box.querySelector("input"), status = box.querySelector(".of-wx-status"), out = box.querySelector(".of-soil-out");
       var show = function (lat, lon, label) {
         lat = +lat; lon = +lon;
@@ -517,6 +518,7 @@
       };
       box.querySelector("form").addEventListener("submit", function (e) {
         e.preventDefault(); var q = input.value.trim(); if (!q) return;
+        if (near && q.toLowerCase().indexOf(near.toLowerCase()) < 0 && !/^\d{5}$/.test(q)) q += ", " + near;
         status.textContent = "Finding " + q + "…";
         fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=us&limit=1&q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (r) {
           if (!r[0]) { status.textContent = "That place wasn't found. Try a road and town, or a ZIP code."; return; }
@@ -532,7 +534,7 @@
       });
       var q0 = new URLSearchParams(location.search);
       if (q0.get("lat") && q0.get("lon")) show(q0.get("lat"), q0.get("lon"), "");
-      else if (q0.get("near")) { input.value = q0.get("near").slice(0, 80) + ", "; status.textContent = "Add a road or a town in " + q0.get("near").slice(0, 80) + ", then show the soils."; }
+      else if (near) { input.placeholder = "A road or a town in " + near; input.focus(); }
     }
 
     // land record pages: a link to the lookup for the record's county
