@@ -49,11 +49,13 @@ for wt, n in NASS.items():
     rows = [(k, lab) for k, lab in (("acres", acres_word.capitalize()), ("production", "Production, " + UNIT.get(pu, pu.lower())), ("yield", "Yield, " + (s["yield"]["unit"].lower() if "yield" in s else "")),
             ("price", "Price received, $ per " + PUNIT.get(priceu, priceu.lower()))) if k in s]
     h = ""
-    if years and rows:
-        h += ("<p>The United States crop, from NASS's annual surveys: how much was grown, how much each acre gave and what farmers were paid.</p><div class=\"of-st-scroll\"><table class=\"of-st-t of-st-wide\"><thead><tr><th></th>"
-              + "".join(f"<th>{y}</th>" for y in years) + "</tr></thead><tbody>"
-              + "".join(f"<tr><th scope=\"row\">{esc(lab)}</th>" + "".join(f"<td>{('$' + format(s[k]['years'][y], ',.2f')) if k == 'price' and y in s[k]['years'] else (big(s[k]['years'][y]) if y in s[k]['years'] else '—')}</td>" for y in years) + "</tr>" for k, lab in rows)
-              + "</tbody></table></div>")
+    if years and rows:          # a list, not a table: the CMS's rich-text fields keep lists but drop tables
+        def cell(k, y):
+            v = s[k]["years"].get(y)
+            if v is None: return None
+            return ("$" + format(v, ",.2f") + " per " + PUNIT.get(priceu, priceu.lower())) if k == "price" else (big(v) + " " + {"acres": acres_word, "production": UNIT.get(pu, pu.lower()), "yield": s["yield"]["unit"].lower() if "yield" in s else ""}[k])
+        h += ("<p>The United States crop, from NASS's annual surveys: how much was grown, how much each acre gave and what farmers were paid.</p><ul class=\"of-yr\">"
+              + "".join("<li><strong>" + y + "</strong> " + " · ".join(c for c in (cell(k, y) for k, _ in rows) if c) + "</li>" for y in reversed(years)) + "</ul>")
     ts = n.get("top_states")
     if ts and ts["states"]:
         mx = ts["states"][0][1]
@@ -63,9 +65,9 @@ for wt, n in NASS.items():
     data["usda"] = h
     if f:
         order = ["Energy", "Protein", "Fat", "Carbohydrate", "Fibre", "Sugars", "Calcium", "Iron", "Potassium", "Vitamin C"]
-        data["nutrition"] = ("<p>Per 100 grams of " + esc(f["description"].split(" (Includes")[0].lower()) + ".</p><table class=\"of-st-t\"><tbody>"
-            + "".join(f"<tr><th scope=\"row\">{k}</th><td>{f['nutrients'][k][0]:g} {f['nutrients'][k][1]}</td></tr>" for k in order if k in f["nutrients"])
-            + f'</tbody></table><p><small>Source: <a href="https://fdc.nal.usda.gov/food-details/{f["fdcId"]}/nutrients">USDA FoodData Central, {esc(f["dataType"])} {f["fdcId"]}</a> (public domain).</small></p>')
+        data["nutrition"] = ("<p>Per 100 grams of " + esc(f["description"].split(" (Includes")[0].lower()) + ".</p><ul class=\"of-nut\">"
+            + "".join(f"<li><strong>{k}</strong> {f['nutrients'][k][0]:g} {f['nutrients'][k][1]}</li>" for k in order if k in f["nutrients"])
+            + f'</ul><p><small>Source: <a href="https://fdc.nal.usda.gov/food-details/{f["fdcId"]}/nutrients">USDA FoodData Central, {esc(f["dataType"])} {f["fdcId"]}</a> (public domain).</small></p>')
     else: data["nutrition"] = ""
     if w.get("html"):
         data["story"] = w["html"] + f'<p><small>From the Wikipedia article <a href="{esc(w["url"])}">{esc(w["title"])}</a>, licensed {WP_LIC}. Read the full article for its references.</small></p>'

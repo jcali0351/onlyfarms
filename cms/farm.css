@@ -293,3 +293,11 @@ body .top .menu a.tc-cta:hover, body .top .menu a.btn:hover { transform: transla
   .top .menu a, .top .menu a::after, body .top .menu a.tc-cta { transition: none; }
   .top .menu.open, .top .menu-btn[aria-expanded="true"] + .menu { animation: none; }
 }
+
+/* ---------- crop pages: the U.S. crop year by year (.of-yr) and nutrition per 100 g (.of-nut) ---------- */
+ul.of-yr { list-style: none; padding: 0; margin: 12px 0; border-top: 1px solid var(--of-line); }
+ul.of-yr li { padding: 9px 0; border-bottom: 1px solid var(--of-line); font-variant-numeric: tabular-nums; }
+ul.of-yr li strong { display: inline-block; min-width: 3.4em; color: var(--of-navy); font-family: var(--font-head, Oswald, sans-serif); }
+ul.of-nut { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+ul.of-nut li { background: #fff; border: 1px solid var(--of-line); border-left: 4px solid var(--of-gold); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; font-weight: 600; }
+ul.of-nut li strong { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--of-al); font-weight: 600; }

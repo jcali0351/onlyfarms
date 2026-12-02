@@ -334,4 +334,19 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); var z = inp.value.trim(); if (/^\d{5}$/.test(z)) look(z); });
     if (/^\d{5}$/.test(q0.get("zip") || "")) { inp.value = q0.get("zip"); look(q0.get("zip")); }
   })();
+
+  // ---------------------------------------------------------------- 7. bar lists (.of-st-bars) whose bars lost their width
+  // Record fields in the CMS keep the list but drop inline styles, so each bar is sized here from the number beside it.
+  (function () {
+    $$(".of-st-bars").forEach(function (ol) {
+      var items = $$("li", ol).map(function (li) {
+        var bar = li.querySelector(".of-st-b i"), v = li.querySelector(".of-st-v");
+        var m = v && v.textContent.replace(/,/g, "").match(/(-?[\d.]+)\s*(billion|million)?/);
+        var n = m ? parseFloat(m[1]) * (m[2] === "billion" ? 1e9 : m[2] === "million" ? 1e6 : 1) : 0;
+        return { bar: bar, n: Math.abs(n) };
+      }).filter(function (x) { return x.bar && !x.bar.style.width; });
+      var mx = Math.max.apply(null, items.map(function (x) { return x.n; }).concat([0]));
+      if (mx > 0) items.forEach(function (x) { x.bar.style.width = Math.max(2, x.n / mx * 100).toFixed(1) + "%"; });
+    });
+  })();
 })();
