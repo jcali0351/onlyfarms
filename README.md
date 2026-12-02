@@ -45,6 +45,13 @@ The original static build (`node tools/build.mjs`, the built root pages and the 
 exports and as a fallback; it is no longer what the address serves.
 
 
+### Soil lookup
+
+The Soil lookup page (soils.html) asks USDA NRCS Soil Data Access, live from the visitor's browser, for the SSURGO map units
+in a square about 1 km across around a place (the same rounding as record points): share of the square, farmland class,
+capability class and drainage (cms/farm.js, section 8). Land record pages link to it for their county. Nothing is stored.
+Pages and template only, no full rebuild: run `tools/cms_soils.js` in a signed-in CMS tab (instructions at its top).
+
 ### Local food directory
 
 The Local food page lists the USDA Local Food Directories (USDA AMS, usdalocalfoodportal.com): about 27,000 farmers

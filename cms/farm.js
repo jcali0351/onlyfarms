@@ -454,4 +454,97 @@
       });
     }).catch(function () { boxes.forEach(function (b) { b.innerHTML = "<p><small>The charts could not be loaded just now; the figures are in the tables.</small></p>"; }); });
   })();
+
+  // ---------------------------------------------------------------- 10. soils (.of-soil): USDA NRCS Soil Data Access (SSURGO), the map units within about 1 km of a point
+  // The square is about 1 km across because record points are rounded to about a kilometre; shares are of that square.
+  // Land record pages get a link here for their county (?near=), never a lookup at a county centre.
+  (function () {
+    var SDA = "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest";
+    var LCC = { 1: "few limits on crops", 2: "moderate limits on crops", 3: "severe limits on crops", 4: "very severe limits on crops",
+      5: "best kept in grass or trees", 6: "best kept in grass or trees", 7: "best kept in grass or trees", 8: "not suited to crops or grazing" };
+    function query(lat, lon) {
+      var dy = 0.0045, dx = dy / Math.cos(lat * Math.PI / 180), f = function (v) { return v.toFixed(6); };
+      var w = f(lon - dx), e = f(lon + dx), s = f(lat - dy), n = f(lat + dy);
+      var sql = "~DeclareGeometry(@aoi)~\nSELECT @aoi = geometry::STGeomFromText('polygon((" + w + " " + s + ", " + e + " " + s + ", " + e + " " + n + ", " + w + " " + n + ", " + w + " " + s + "))', 4326);\n" +
+        "~DeclareIdGeomTable(@i)~\n~GetClippedMapunits(@aoi,polygon,geo,@i)~\n" +
+        "SELECT TOP 8 i.id AS mukey, SUM(i.geom.STArea()) AS a, mu.musym, mu.muname, mu.farmlndcl, " +
+        "(SELECT TOP 1 nirrcapcl FROM component c WHERE c.mukey = mu.mukey ORDER BY c.comppct_r DESC) AS lcc, " +
+        "(SELECT TOP 1 drainagecl FROM component c WHERE c.mukey = mu.mukey ORDER BY c.comppct_r DESC) AS drain " +
+        "FROM @i i JOIN mapunit mu ON mu.mukey = i.id GROUP BY i.id, mu.musym, mu.muname, mu.farmlndcl, mu.mukey ORDER BY a DESC";
+      return fetch(SDA, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: sql, format: "JSON+COLUMNNAME" }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          var t = d.Table || [], h = t[0] || [], total = 4 * dx * dy;
+          return t.slice(1).map(function (row) { var o = {}; h.forEach(function (k, i) { o[k] = row[i]; }); o.share = Math.min(1, (+o.a || 0) / total); return o; });
+        });
+    }
+    function pct(x) { return x >= 0.995 ? "100%" : x < 0.01 ? "under 1%" : Math.round(x * 100) + "%"; }
+    function render(rows, label, lat, lon) {
+      if (!rows.length) return "<p>The soil survey has no mapped soils here. Most of the country is mapped; water, some federal land and a few areas are not. Try the <a href=\"https://websoilsurvey.nrcs.usda.gov/app/\" target=\"_blank\" rel=\"noopener\">Web Soil Survey</a>.</p>";
+      var prime = 0, ifx = 0;
+      rows.forEach(function (r) { var c = r.farmlndcl || ""; if (/^All areas are prime/i.test(c)) prime += r.share; else if (/^Prime farmland if/i.test(c)) ifx += r.share; });
+      return '<h3 class="of-soil-place">' + esc(label) + "</h3>" +
+        '<p class="of-soil-sum">In the square kilometre around this point, <strong>' + pct(prime) + "</strong> is prime farmland" +
+        (ifx >= 0.01 ? " and <strong>" + pct(ifx) + "</strong> is prime farmland once a condition is met, such as drainage or irrigation" : "") + ".</p>" +
+        '<ol class="of-soil-list">' + rows.map(function (r) {
+          var l = parseInt(r.lcc, 10);
+          return "<li><p class=\"of-soil-name\"><b>" + esc(r.muname) + "</b> <span>" + pct(r.share) + "</span></p><dl>" +
+            (r.farmlndcl ? "<div><dt>Farmland class</dt><dd>" + esc(r.farmlndcl) + "</dd></div>" : "") +
+            (l ? "<div><dt>Capability class</dt><dd>" + l + ", " + esc(LCC[l] || "") + "</dd></div>" : "") +
+            (r.drain ? "<div><dt>Drainage</dt><dd>" + esc(r.drain) + "</dd></div>" : "") +
+            "<div><dt>Map unit</dt><dd>" + esc(r.musym) + " (key " + esc(r.mukey) + ")</dd></div></dl></li>"; }).join("") + "</ol>" +
+        '<p class="of-soil-src"><small>From the USDA NRCS Soil Survey Geographic Database (SSURGO) through <a href="https://sdmdataaccess.nrcs.usda.gov/" target="_blank" rel="noopener">Soil Data Access</a> (public domain). ' +
+        "Capability class is for land that isn't irrigated. A map unit is a mix of soils mapped at field scale, so check a tract itself on the " +
+        '<a href="https://websoilsurvey.nrcs.usda.gov/app/" target="_blank" rel="noopener">Web Soil Survey</a> or with a soil scientist before you buy, lease or plant. ' +
+        '<a href="https://www.openstreetmap.org/?mlat=' + lat.toFixed(4) + "&mlon=" + lon.toFixed(4) + '#map=14/' + lat.toFixed(4) + "/" + lon.toFixed(4) + '" target="_blank" rel="noopener">This point on the map</a>.</small></p>';
+    }
+
+    // the lookup tool
+    var box = document.querySelector(".of-soil");
+    if (box) {
+      box.innerHTML = '<form class="of-wx-find" role="search"><label><span>Address, road, town or ZIP</span><input type="search" placeholder="e.g. 2400 Hwy 30, Ames, Iowa" autocomplete="off"></label>' +
+        '<button class="btn" type="submit">Show the soils</button>' + (navigator.geolocation ? '<button class="btn of-wx-here" type="button">Use my location</button>' : "") + "</form>" +
+        '<p class="of-wx-status" aria-live="polite"></p><div class="of-soil-out"></div>';
+      var input = box.querySelector("input"), status = box.querySelector(".of-wx-status"), out = box.querySelector(".of-soil-out");
+      var show = function (lat, lon, label) {
+        lat = +lat; lon = +lon;
+        if (!(lat > 17 && lat < 72 && lon > -180 && lon < -64)) { status.textContent = "The U.S. soil survey covers the United States and its territories only."; return; }
+        history.replaceState(null, "", location.pathname + "?lat=" + lat.toFixed(4) + "&lon=" + lon.toFixed(4));
+        status.textContent = "Asking the USDA soil survey…"; out.innerHTML = "";
+        query(lat, lon).then(function (rows) { status.textContent = ""; out.innerHTML = render(rows, label || lat.toFixed(4) + ", " + lon.toFixed(4), lat, lon); })
+          .catch(function () { status.textContent = "The USDA soil survey didn't answer. It is sometimes busy; please try again in a minute."; });
+      };
+      box.querySelector("form").addEventListener("submit", function (e) {
+        e.preventDefault(); var q = input.value.trim(); if (!q) return;
+        status.textContent = "Finding " + q + "…";
+        fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=us&limit=1&q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r[0]) { status.textContent = "That place wasn't found. Try a road and town, or a ZIP code."; return; }
+          if (/^(county|state)$/.test(r[0].addresstype || "")) {
+            status.textContent = q + " is a whole county or state. Add a road, a town or a ZIP code for the soils at one place."; return; }
+          show(r[0].lat, r[0].lon, r[0].display_name.split(",").slice(0, 3).join(","));
+        }).catch(function () { status.textContent = "The place search didn't answer. Please try again."; });
+      });
+      var here = box.querySelector(".of-wx-here");
+      if (here) here.addEventListener("click", function () {
+        status.textContent = "Finding you…";
+        navigator.geolocation.getCurrentPosition(function (p) { show(p.coords.latitude, p.coords.longitude, "Your location"); }, function () { status.textContent = "Your location isn't available. Type a place instead."; });
+      });
+      var q0 = new URLSearchParams(location.search);
+      if (q0.get("lat") && q0.get("lon")) show(q0.get("lat"), q0.get("lon"), "");
+      else if (q0.get("near")) { input.value = q0.get("near").slice(0, 80) + ", "; status.textContent = "Add a road or a town in " + q0.get("near").slice(0, 80) + ", then show the soils."; }
+    }
+
+    // land record pages: a link to the lookup for the record's county
+    var rec = document.querySelector(".of-rec-land");
+    if (rec) {
+      var where = "";
+      $$("dt", rec).forEach(function (dt) { if (dt.textContent.trim() === "Where" && dt.nextElementSibling) where = dt.nextElementSibling.textContent.trim(); });
+      var facts = rec.querySelector(".tw-entry-facts");
+      if (where && facts) {
+        var p = document.createElement("p"); p.className = "of-soil-rec";
+        p.innerHTML = 'Soils: <a href="' + esc(link("soils")) + "?near=" + encodeURIComponent(where) + '">look up the USDA soil map units at any place in ' + esc(where) + "</a>.";
+        facts.parentNode.insertBefore(p, facts.nextSibling);
+      }
+    }
+  })();
 })();
