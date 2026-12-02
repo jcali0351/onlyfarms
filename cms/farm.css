@@ -246,3 +246,50 @@ ul.of-states li { padding: 3px 0; break-inside: avoid; }
 .of-zone-card b { font-family: var(--font-head, Oswald, sans-serif); font-size: 2.4rem; line-height: 1.05; }
 .of-zone-card span { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 @media (max-width: 600px) { .of-st-bars li { grid-template-columns: 1fr auto; } .of-st-b { grid-column: 1 / -1; order: 3; } }
+
+/* ===================== THE BARN-BEAM MENU (one-word links; header menu "Only the links below" in the CMS) =====================
+   Wide screens: tracked capitals in the heading face, a wheat-gold underline that slides in on hover and stays under the
+   current page, a gold "Submit" pill. Below 1360px: a Menu button opening a panel of tiles. Same build as Open Hangar's. */
+body .top.tc-header { background: linear-gradient(180deg, #3A6E47 0%, var(--of-navy) 100%); box-shadow: inset 0 -1px 0 rgba(200,150,46,.6), 0 10px 26px -18px rgba(0,0,0,.7); }
+.top-in { min-height: 80px; }
+.top .menu { gap: 2px; }
+.top .menu a { position: relative; padding: 30px 12px; border: 0; font-family: var(--font-head, Oswald, sans-serif); font-weight: 500; font-size: .84rem;
+  letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; color: rgba(238,242,234,.78); transition: color .2s ease; }
+.top .menu a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 22px; height: 2px; border-radius: 2px; background: var(--of-gold);
+  transform: scaleX(0); transform-origin: left center; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.top .menu a:hover, .top .menu a:focus-visible, .top .menu a[aria-current="page"] { color: #fff; border: 0; background: none; }
+.top .menu a:hover::after, .top .menu a:focus-visible::after, .top .menu a[aria-current="page"]::after { transform: scaleX(1); }
+.top .menu a[aria-current="page"] { text-shadow: 0 0 18px rgba(200,150,46,.5); }
+body .top .menu a.tc-cta, body .top .menu a.btn { margin-left: 14px; padding: 10px 18px 10px 12px; border-radius: 999px; letter-spacing: .15em; font-weight: 600; font-size: .8rem;
+  background: linear-gradient(180deg, #DDB052, var(--of-gold)); color: #22301F !important; box-shadow: 0 6px 16px -8px rgba(200,150,46,.9), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .2s ease, box-shadow .2s ease; }
+body .top .menu a.tc-cta::after, body .top .menu a.btn::after { display: none; }
+body .top .menu a.tc-cta::before, body .top .menu a.btn::before { content: "+"; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #22301F; color: #F4D58A;
+  font: 700 .9rem/1 system-ui, sans-serif; letter-spacing: 0; box-shadow: none; }
+body .top .menu a.tc-cta:hover, body .top .menu a.btn:hover { transform: translateY(-1px); background: linear-gradient(180deg, #E8BF62, #D29E35); box-shadow: 0 10px 20px -8px rgba(200,150,46,.95), inset 0 1px 0 rgba(255,255,255,.4); }
+@media (min-width: 1101px) and (max-width: 1360px) {   /* the Menu button takes over a little earlier, so the links never wrap */
+  .menu-btn { display: block; }
+  .top .menu { display: none; }
+  .top .menu.open, .menu-btn[aria-expanded="true"] + .menu { display: grid; }
+}
+@media (max-width: 1360px) {
+  .menu-btn { display: inline-flex !important; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: #fff;
+    font-family: var(--font-head, Oswald, sans-serif); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; background: rgba(255,255,255,.06); }
+  .menu-btn::before { content: ""; width: 16px; height: 10px; background: linear-gradient(#fff, #fff) top / 100% 2px no-repeat, linear-gradient(#fff, #fff) center / 100% 2px no-repeat, linear-gradient(#fff, #fff) bottom / 100% 2px no-repeat; }
+  .menu-btn[aria-expanded="true"] { background: var(--of-gold); color: #22301F; border-color: var(--of-gold); }
+  .menu-btn[aria-expanded="true"]::before { background: linear-gradient(#22301F, #22301F) top / 100% 2px no-repeat, linear-gradient(#22301F, #22301F) center / 100% 2px no-repeat, linear-gradient(#22301F, #22301F) bottom / 100% 2px no-repeat; }
+  .top .menu.open, .top .menu-btn[aria-expanded="true"] + .menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 16px 20px 22px;
+    background: rgba(40,80,50,.97) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(200,150,46,.45), 0 24px 40px -20px rgba(0,0,0,.75);
+    animation: of-menu-in .26s cubic-bezier(.2,.8,.2,1); }
+  .top .menu a { padding: 16px 14px; border: 1px solid rgba(255,255,255,.14) !important; border-radius: 10px; background: rgba(255,255,255,.05); text-align: center; font-size: .86rem; color: #EEF2EA; box-shadow: none; }
+  .top .menu a::after { display: none; }
+  .top .menu a:hover, .top .menu a:focus-visible { background: rgba(255,255,255,.11); }
+  .top .menu a[aria-current="page"] { border-color: var(--of-gold) !important; background: rgba(200,150,46,.16); color: #fff; padding-left: 14px; box-shadow: none; }
+  body .top .menu a.tc-cta, body .top .menu a.btn { grid-column: 1 / -1; margin: 4px 0 0; justify-content: center; padding: 15px; border: 0 !important; border-radius: 10px; }
+}
+@keyframes of-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 520px) { .top .menu.open, .top .menu-btn[aria-expanded="true"] + .menu { grid-template-columns: 1fr 1fr; } .menu-btn { padding: 9px 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  .top .menu a, .top .menu a::after, body .top .menu a.tc-cta { transition: none; }
+  .top .menu.open, .top .menu-btn[aria-expanded="true"] + .menu { animation: none; }
+}
