@@ -1,7 +1,7 @@
 /* Only Farms: the Google Tag Manager snippet (GTM-TB35JDVM) at the top of <head> on every page.
    Run in a tab signed in to the CMS:
      window.OGT = { siteId: 72, deploy: true };
-     eval(await (await fetch("https://raw.githubusercontent.com/jcali0351/onlyfarms/main/tools/cms-gtm.js")).text())
+     eval(await (await fetch("https://raw.githubusercontent.com/jcali0351/onlyfarms/main/tools/cms_gtm.js")).text())
    It puts the snippet in the template's layout.html.j2 (once: it looks for the container id) and adds Google's tag and
    analytics hosts to the site's content security policy, so the tag can load and send. Progress: window.OGT_LOG, window.OGT_DONE. */
 (async () => {
