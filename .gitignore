@@ -4,3 +4,4 @@ Thumbs.db
 *.log
 data/nass/*.tsv.gz
 data/noaa/raw/
+.wrangler/

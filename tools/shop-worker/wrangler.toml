@@ -1,0 +1,21 @@
+# Only Farms: the farm shop's server. Deploy: npx.cmd wrangler deploy (from this folder). Secrets: docs/SHOP_SETUP.md.
+name = "onlyfarms-shop"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# the logo print files are bundled as binary data
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "onlyfarms-shop"
+database_id = "c3c9dad1-1be9-471e-a3dc-6ae522db7bff"
+
+# [vars]
+# STORE_CONFIRM = "auto"   # send paid orders straight to production at Printful (default: drafts you confirm)
+# STRIPE_TAX = "0"         # turn Stripe Tax off
+# MAIL_FROM = "Only Farms <shop@onlyfarms.tenshisystems.com>"   # a sender on a domain verified in Resend
