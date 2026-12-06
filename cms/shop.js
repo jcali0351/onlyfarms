@@ -40,9 +40,9 @@
   var cfgP = null;
   function config() { if (!cfgP) cfgP = fetch(WALL + "/store/config").then(function (r) { return r.json(); }).catch(function () { return { open: false }; }); return cfgP; }
 
-  var KIND_LABEL = { tee: "T-shirts", hoodie: "Hoodies", mug: "Mugs", "mug-black": "Black mugs", ornament: "Ornaments", sticker: "Stickers", magnet: "Magnets", poster: "Posters", framed: "Framed posters", canvas: "Canvas prints", puzzle: "Puzzles", calendar: "2027 calendar" };
+  var KIND_LABEL = { tee: "T-shirts", hoodie: "Hoodies", mug: "Mugs", "mug-black": "Black mugs", ornament: "Ornaments", sticker: "Stickers", magnet: "Magnets", poster: "Posters", framed: "Framed posters", canvas: "Canvas prints", puzzle: "Puzzles" };
   var STYLE_LABEL = { blueprint: "Blueprint", line: "Line drawing", badge: "Badge" };
-  var FORM_GROUPS = [["", "Everything"], ["tractors", "Tractors"], ["machines", "Combines and implements"], ["aircraft", "Crop dusters"], ["cattle", "Cattle and buffalo"], ["horses", "Horses and donkeys"], ["sheep", "Sheep"], ["goats", "Goats"], ["pigs", "Pigs"], ["poultry", "Poultry"], ["rabbits", "Rabbits"], ["logo", "The Only Farms logo"]];
+  var FORM_GROUPS = [["", "Everything"], ["tractors", "Tractors"], ["aircraft", "Crop dusters"], ["logo", "The Only Farms logo"]];
   function inGroup(c, g) { return !g || c[9] === g; }
   // a catalogue row: [key, name, form, year, flags, maker or species, country or origin, page, kind, group]
   function farmOf(c) { return { key: c[0], name: c[1], form: c[2], year: c[3], flags: c[4], maker: c[5], country: c[6], page: c[7], kind: c[8], group: c[9] }; }
@@ -147,11 +147,11 @@
   function shop(box) {
     var q = new URLSearchParams(location.search);
     var st = { p: q.get("p") || "tee", s: q.get("s") || "", g: q.get("type") || "", q: q.get("q") || "", n: 24 };
-    box.innerHTML = '<div class="ofs-sh-hero"><div><p class="ofs-lf-k">The farm shop</p><h2>Wear the farm you love.</h2><p>T-shirts, hoodies, mugs, magnets, stickers, ornaments, posters, canvas prints and jigsaw puzzles of 130 tractors, crop-dusters, cattle, horses and other farm breeds, each traced in clean ink lines from a real photograph of that very machine or breed, with the photographer credited on every piece, plus the Only Farms logo tee. Printed to order and shipped to your door.</p>' +
+    box.innerHTML = '<div class="ofs-sh-hero"><div><p class="ofs-lf-k">The farm shop</p><h2>Wear the farm you love.</h2><p>T-shirts, hoodies, mugs, magnets, stickers, ornaments, posters, canvas prints and jigsaw puzzles of a hand-picked set of tractors and crop-dusters, from the Farmall Cub to the Caterpillar D7 and the Grumman Ag Cat, each traced in clean ink lines from a real photograph and checked by hand, with the photographer credited on every piece, plus the Only Farms logo tee. More are added as each one passes. Printed to order and shipped to your door.</p>' +
       '<ul class="ofs-sh-usp"><li>🖨 Printed when you order, nothing sits in a warehouse</li><li>🚚 Ships worldwide in about a week</li><li>📷 Traced from real photographs, in three styles</li></ul></div><div class="ofs-sh-hero-pic"></div></div>' +
       '<p class="ofs-sh-closed" hidden>🚧 The shop opens very soon. Browse and fill your cart; checkout switches on shortly.</p>' +
       '<div class="ofs-sh-bar"><div class="ofs-sh-tabs" role="tablist">' + Object.keys(KIND_LABEL).map(function (k) { return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === st.p) + '">' + KIND_LABEL[k] + "</button>"; }).join("") + "</div>" +
-      '<div class="ofs-sh-f"><input type="search" class="ofs-cw-q ofs-sh-q" placeholder="Search 130 tractors, machines and breeds" value="' + esc(st.q) + '" aria-label="Search the farm shop">' +
+      '<div class="ofs-sh-f"><input type="search" class="ofs-cw-q ofs-sh-q" placeholder="Search the farm shop" value="' + esc(st.q) + '" aria-label="Search the farm shop">' +
       '<select class="ofs-sh-s" aria-label="Style"><option value="">Every style</option>' + Object.keys(STYLE_LABEL).map(function (s) { return '<option value="' + s + '"' + (s === st.s ? " selected" : "") + ">" + STYLE_LABEL[s] + "</option>"; }).join("") + "</select>" +
       '<select class="ofs-sh-g" aria-label="What kind">' + FORM_GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === st.g ? " selected" : "") + ">" + g[1] + "</option>"; }).join("") + "</select></div></div>" +
       '<p class="ofs-small ofs-sh-n"></p><div class="ofs-sh-grid"><p class="ofs-small">Loading the shop…</p></div><p class="ofs-sh-more-p"><button type="button" class="ofs-fan-cancel ofs-sh-more" hidden>Show more</button></p>' +
@@ -220,7 +220,7 @@
         '<p class="ofs-pd-msg" role="status"></p><div class="ofs-pd-blurb"></div>' +
         '<ul class="ofs-pd-facts"></ul><p class="ofs-small"><a class="ofs-pd-file" target="_blank" rel="noopener">See the print file</a> · Traced from a real photograph by Only Farms. Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
         '<section><h2>More for the ' + esc(b.name) + '</h2><div class="ofs-sh-grid ofs-pd-more"></div></section>' +
-        '<section class="ofs-pd-other"><h2>Something else?</h2><input type="search" class="ofs-cw-q ofs-pd-q" placeholder="Search 130 tractors, machines and breeds" aria-label="Search the farm shop"><div class="ofs-pd-res"></div></section>';
+        '<section class="ofs-pd-other"><h2>Something else?</h2><input type="search" class="ofs-cw-q ofs-pd-q" placeholder="Search the farm shop" aria-label="Search the farm shop"><div class="ofs-pd-res"></div></section>';
       var A = D.art;
       function P() { return prod(D, st.p); }
       function variants() { var p = P(); if (p.colors) { var col = p.colors.filter(function (x) { return x.name === st.c; })[0] || p.colors[0]; st.c = col.name; return col.sizes; } return p.variants; }
