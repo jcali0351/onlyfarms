@@ -250,7 +250,7 @@
         $(".ofs-pd-facts", box).innerHTML = (b.key === "logo" ? [["What", "The Only Farms logo, as on the website"]] : [["Kind", A.kind(b)], ["Introduced", b.year || ""], [b.kind && / breed$/.test(b.kind) ? "Species" : "Maker", b.maker], [b.kind && / breed$/.test(b.kind) ? "Origin" : "Country", b.country]])
           .filter(function (f) { return f[1]; }).map(function (f) { return "<li><b>" + f[0] + "</b> " + esc(f[1]) + "</li>"; }).join("");
         var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind === "calendar" ? "cover" : shapeOf(p);
-        $(".ofs-pd-file", box).href = b.key === "logo" ? WALL + "/store/logo/" + A.logoFile(shapeOf(p) === "shirt" ? "shirt" : p.kind === "mug" ? "mug" : "square", shapeOf(p) === "shirt" ? A.lum(hex()) < 0.5 : !!p.dark) + ".png" : WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=4";
+        $(".ofs-pd-file", box).href = b.key === "logo" ? WALL + "/store/logo/" + A.logoFile(shapeOf(p) === "shirt" ? "shirt" : p.kind === "mug" ? "mug" : "square", shapeOf(p) === "shirt" ? A.lum(hex()) < 0.5 : !!p.dark) + ".png" : WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=5";
         var views = [mockup(A, b, p, st.s, { hex: hex(), frame: p.framed ? frameOf(v) : null })];
         if (p.kind === "mug") views.push(mockup(A, b, p, st.s, { back: true }));
         var d = designFor(A, b, p, st.s, hex(), p.kind === "calendar" ? "cover" : null);

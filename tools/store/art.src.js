@@ -571,7 +571,7 @@ function makeArt(FONT, LOGOS) {
     if (isAnimal(b)) return (b.country ? "FROM " + b.country : (b.maker || "")).toUpperCase();
     return [b.maker, b.country].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ").toUpperCase();
   }
-  function builtBy(b) { return isAnimal(b) ? (b.country ? "BRED IN " + b.country.toUpperCase() : "A LIVESTOCK BREED") : b.maker ? "BUILT BY " + b.maker.toUpperCase() : ""; }
+  function builtBy(b) { return isAnimal(b) ? "" : b.maker && placeText(b).indexOf(b.maker.toUpperCase()) < 0 ? "BUILT BY " + b.maker.toUpperCase() : ""; }
   function drawingNo(b) { return "OF-" + (hash(b.key || b.name) % 1679616).toString(36).toUpperCase().padStart(4, "0"); }
   function hero(b) { return b.year ? String(b.year) : isAnimal(b) ? (LABEL[b.form] || "").toUpperCase() : (b.maker || "").toUpperCase(); }
   function dimLabel(b) { return isAnimal(b) ? "SIDE VIEW, NOT TO SCALE" : "SIDE ELEVATION, NOT TO SCALE"; }
@@ -616,15 +616,15 @@ function makeArt(FONT, LOGOS) {
     pen.ring(cx, cy, R, inner, ink);
     pen.circle(cx, cy, R * 0.955, R * 0.008, knock); pen.circle(cx, cy, inner * 1.035, R * 0.006, knock);
     pen.arcText(clean(b.name).toUpperCase(), cx, cy, R * 0.835, R * 0.092, { track: 0.12, c: knock, maxAngle: PI * 0.8, w: R * 0.0095 });
-    pen.arcText(b.year ? "SINCE " + b.year : isAnimal(b) && b.country ? b.country.toUpperCase() : "ONLY FARMS", cx, cy, R * 0.846, R * 0.07, { bottom: true, track: 0.22, c: knock, maxAngle: PI * 0.55, w: R * 0.01 });
+    pen.arcText(isAnimal(b) && b.country ? b.country.toUpperCase() : "ONLY FARMS", cx, cy, R * 0.846, R * 0.07, { bottom: true, track: 0.22, c: knock, maxAngle: PI * 0.55, w: R * 0.01 });
     pen.star(cx - R * 0.89, cy + R * 0.01, R * 0.05, knock); pen.star(cx + R * 0.89, cy + R * 0.01, R * 0.05, knock);
-    var hn = hero(b);
-    if (hn) pen.text(hn, cx, cy - inner * 0.42, inner * 0.15, { anchor: "middle", track: 0.08, c: accent, max: inner * 1.0, w: R * 0.013 });
-    pen.line(cx - inner * 0.3, cy - inner * 0.32, cx + inner * 0.3, cy - inner * 0.32, R * 0.006, accent);
+    var hn = b.year ? String(b.year) : "";   // the year on top, the maker and country below: each said once
+    if (hn) { pen.text(hn, cx, cy - inner * 0.42, inner * 0.15, { anchor: "middle", track: 0.08, c: accent, max: inner * 1.0, w: R * 0.013 });
+      pen.line(cx - inner * 0.3, cy - inner * 0.32, cx + inner * 0.3, cy - inner * 0.32, R * 0.006, accent); }
     drawSubject(pen, b, { x: cx - inner * 0.8, y: cy - inner * 0.25, w: inner * 1.6, h: inner * 0.82 }, { c: ink, w: R * 0.0075, detail: 1, fill: o.disc || knock });
-    var pt = placeText(b);
-    if (pt) pen.text(pt, cx, cy + inner * 0.7, R * 0.05, { anchor: "middle", track: 0.18, c: ink, max: inner * 1.0, w: R * 0.0045 });
-    pen.line(cx - inner * 0.35, cy + inner * 0.79, cx + inner * 0.35, cy + inner * 0.79, R * 0.006, accent);
+    var pt = placeText(b); if (pt.length > 28) pt = [b.country, b.maker].map(function (v) { return (v || "").toUpperCase(); }).filter(function (v) { return v && v.length <= 28; })[0] || "";   // long names would shrink too small to read
+    if (pt) { pen.text(pt, cx, cy + inner * 0.7, R * 0.05, { anchor: "middle", track: 0.18, c: ink, max: inner * 1.0, w: R * 0.0045 });
+      pen.line(cx - inner * 0.35, cy + inner * 0.79, cx + inner * 0.35, cy + inner * 0.79, R * 0.006, accent); }
   }
 
 
@@ -643,7 +643,7 @@ function makeArt(FONT, LOGOS) {
   // the photo's credit, printed small along the bottom of every design drawn from it
   function credit(pen, kind_, W, H, darkBg) {
     if (!CUR) return;
-    var t = "LINE ART FROM A PHOTO BY " + clean(CUR.by, 60).toUpperCase() + "  ·  " + clean(CUR.lic, 30).toUpperCase() + "  ·  WIKIMEDIA COMMONS";
+    var t = "LINE ART FROM A PHOTO BY " + clean(CUR.by, 60).toUpperCase() + "  /  " + clean(CUR.lic, 30).toUpperCase() + "  /  WIKIMEDIA COMMONS";
     var y = { poster: H - 135, shirt: H - 30, mug: H - 22, magnet: H - 28, wide: H - 40, cover: H - 40 }[kind_] || H - 30, size = { poster: 34, shirt: 22, mug: 18, magnet: 20 }[kind_] || 26;
     pen.text(t, kind_ === "mug" ? W * 0.78 : W / 2, y, size, { anchor: "middle", track: 0.12, c: darkBg ? "#D8D2C4" : "#5E574C", max: kind_ === "mug" ? W * 0.4 : W * 0.86 });
   }
@@ -672,7 +672,7 @@ function makeArt(FONT, LOGOS) {
     var shirtBg = /^#[0-9a-f]{6}$/i.test(spec.bg || "") ? spec.bg : (dark ? "#0c0c0c" : "#ffffff"), surface = kind_ === "shirt" ? shirtBg : dark ? "#141414" : "#FFFFFF";
     var ink = dark ? C.cream : C.ink, accent = dark ? C.amber : C.rust, name = b.name.toUpperCase(), label = kind(b).toUpperCase(), animal = isAnimal(b);
     var sheet = animal ? "BREED STUDY" : "GENERAL ARRANGEMENT", fvLabel = animal ? "THE BREED" : b.form === "implement" ? "THE IMPLEMENT" : "FRONT VIEW";
-    var specs = [b.year ? "INTRODUCED " + b.year : "", label, animal ? (b.country ? "FROM " + b.country.toUpperCase() : "") : (b.country || "").toUpperCase()].filter(Boolean).join("  ·  ");
+    var specs = [b.year ? "INTRODUCED " + b.year : "", label].filter(Boolean).join("  /  ");
     var T = function (box, c, w, detail, fill) { return drawSubject(pen, b, box, { c: c, w: w, detail: detail, fill: fill }); };
     var FV = function (box, c, w, fill) { if (!frontView(pen, b, box, { c: c, w: w, fill: fill })) stamp(pen, b, box, c, w); };
 
@@ -687,7 +687,7 @@ function makeArt(FONT, LOGOS) {
           pen.text("A FARM YEAR", W / 2, 820, 100, { anchor: "middle", track: 0.3, c: C.paleBlue, max: 2700 });
           T({ x: 300, y: 960, w: 2640, h: 1000 }, C.paleBlue, 8, 2, C.navy);
           pen.text(name, W / 2, 2200, 90, { anchor: "middle", track: 0.15, c: "#FFFFFF", max: 2600, w: 9 });
-          pen.text("ONLY FARMS  ·  TWELVE MONTHS ON THE FARM", W / 2, 2330, 46, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2600 });
+          pen.text("ONLY FARMS  /  TWELVE MONTHS ON THE FARM", W / 2, 2330, 46, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2600 });
         } else {
           pen.text(sheet, 220, 290, 56, { track: 0.3, c: C.paleBlue });
           pen.text(drawingNo(b), W - 220, 290, 56, { anchor: "end", track: 0.2, c: C.paleBlue });
@@ -712,7 +712,6 @@ function makeArt(FONT, LOGOS) {
           pen.text(name, W / 2, 2230, 80, { anchor: "middle", track: 0.2, c: C.ink, font: "serif", max: 2600 });
           pen.text("ONLY FARMS", W / 2, 2370, 40, { anchor: "middle", track: 0.5, c: "#9A9282" });
         } else {
-          pen.circle(2700, 420, 110, 5, C.rust);
           T({ x: 220, y: 520, w: 2800, h: 1220 }, C.ink, 6, 2, C.cream);
           pen.text(name, W / 2, 2000, 140, { anchor: "middle", track: 0.18, c: C.ink, font: "serif", max: 2800, w: 10 });
           pen.line(W / 2 - 180, 2090, W / 2 + 180, 2090, 7, C.rust);
@@ -760,8 +759,8 @@ function makeArt(FONT, LOGOS) {
         pen.text(builtBy(b), W / 2, 3880, 70, { anchor: "middle", track: 0.25, c: L, max: 2900 });
         pen.text(specs, W / 2, 4030, 60, { anchor: "middle", track: 0.2, c: L, max: 2900 });
         pen.line(300, 4180, 3300, 4180, 5, L);
-        pen.text("ONLY FARMS  ·  ONLYFARMS.TENSHISYSTEMS.COM", 300, 4430, 50, { track: 0.15, c: L, max: 1700 });
-        pen.text("DRAWN FROM PUBLIC DATA  ·  SHEET 1 OF 1", W - 300, 4430, 44, { anchor: "end", track: 0.2, c: L, max: 1300 });
+        pen.text("ONLY FARMS  /  ONLYFARMS.TENSHISYSTEMS.COM", 300, 4430, 50, { track: 0.15, c: L, max: 1700 });
+        pen.text("DRAWN FROM PUBLIC DATA  /  SHEET 1 OF 1", W - 300, 4430, 44, { anchor: "end", track: 0.2, c: L, max: 1300 });
       } else if (kind_ === "shirt") {
         pen.text(sheet, 100, 440, 42, { track: 0.3, c: L, max: 1000 });
         pen.text(drawingNo(b), 1700, 440, 46, { anchor: "end", track: 0.25, c: L });
@@ -784,7 +783,7 @@ function makeArt(FONT, LOGOS) {
         lines.forEach(function (ln, i) { pen.text(ln, 2100, ly + i * 150, 110, { anchor: "middle", track: 0.08, c: A, max: 920, w: 11 }); });
         pen.text(placeText(b), 2100, ly + lines.length * 150 + 10, 46, { anchor: "middle", track: 0.25, c: L, max: 900 });
         pen.text(specs, 2100, ly + lines.length * 150 + 100, 40, { anchor: "middle", track: 0.18, c: L, max: 900 });
-        pen.text(drawingNo(b) + "  ·  ONLY FARMS", 2100, 990, 32, { anchor: "middle", track: 0.25, c: L, max: 900 });
+        pen.text(drawingNo(b) + "  /  ONLY FARMS", 2100, 990, 32, { anchor: "middle", track: 0.25, c: L, max: 900 });
       } else {
         pen.rect(30, 30, W - 60, H - 60, 0, "none", C.navy, 150);
         var mg2 = ""; for (var m2 = 120; m2 < W - 60; m2 += 100) mg2 += "M" + m2 + " 80V" + (H - 80) + "M80 " + m2 + "H" + (W - 80); pen.path(mg2, 2, C.navyGrid);
@@ -799,7 +798,6 @@ function makeArt(FONT, LOGOS) {
     } else if (style === "line") {
       if (kind_ === "poster") {
         bg = C.cream;
-        pen.circle(2850, 1050, 120, 6, C.rust);
         T({ x: 300, y: 1200, w: 3000, h: 1450 }, C.ink, 7, 2, C.cream);
         pen.text(name, W / 2, 3250, 200, { anchor: "middle", track: 0.18, c: C.ink, font: "serif", max: 3000, w: 14 });
         pen.line(W / 2 - 220, 3380, W / 2 + 220, 3380, 8, C.rust);
@@ -808,7 +806,6 @@ function makeArt(FONT, LOGOS) {
         if (builtBy(b)) pen.text(builtBy(b), W / 2, 3880, 50, { anchor: "middle", track: 0.3, c: "#5E574C", max: 2800 });
         pen.text("ONLY FARMS", W / 2, 4500, 40, { anchor: "middle", track: 0.5, c: "#9A9282" });
       } else if (kind_ === "shirt") {
-        pen.circle(1430, 700, 60, 5, accent);
         T({ x: 120, y: 820, w: 1560, h: 720 }, ink, 6, 2, shirtBg);
         pen.text(name, 900, 1760, 120, { anchor: "middle", track: 0.18, c: ink, font: "serif", max: 1600, w: 9 });
         pen.line(800, 1840, 1000, 1840, 6, accent);
