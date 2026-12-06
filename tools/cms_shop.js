@@ -61,7 +61,7 @@
   }
   await page("shop", "Shop", '<h1>The farm shop</h1><div class="ofs-shop"></div>',
     "The Farm Shop: Tractor and Farm T-shirts, Hoodies, Mugs, Posters and the Only Farms Logo Tee | Only Farms",
-    "Tractor, combine and livestock T-shirts, hoodies, mugs, magnets, stickers, posters, canvas prints, puzzles and a 2027 farm calendar, drawn from each record on the site, plus the Only Farms logo tee. Printed to order and shipped worldwide.");
+    "Tractor, combine and livestock T-shirts, hoodies, mugs, magnets, stickers, posters, canvas prints, puzzles, each traced from a real photograph and checked by hand, plus the Only Farms logo tee. Printed to order and shipped worldwide.");
   await page("product", "Farm gifts", '<h1>Farm gifts</h1><div class="ofs-product"></div>',
     "Tractor and Farm T-shirts, Mugs, Posters and More | Only Farms", "Your tractor or breed on a T-shirt, hoodie, mug, magnet, sticker, poster or puzzle, as a blueprint, a line drawing or a badge. Printed to order and shipped worldwide.");
   await page("cart", "Your cart", '<h1>Your cart</h1><div class="ofs-cart"></div>', "Your Cart | Only Farms", "Your farm shop cart.");
