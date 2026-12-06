@@ -27,6 +27,16 @@
   }
   var dataP = null;
   function data() { if (!dataP) dataP = Promise.all([getJSON("shop/catalog.json"), getJSON("shop/products.json"), art()]).then(function (a) { var by = {}; a[0].forEach(function (c) { by[c[0]] = c; }); return { cat: a[0], by: by, products: a[1], art: a[2] }; }); return dataP; }
+
+  // the photo line art of a design (tools/store/photo_trace.py), from the repository; previews wait for it
+  var TRACE = "https://raw.githubusercontent.com/jcali0351/onlyfarms/main/data/site/store/trace/", trP = {};
+  function loadTrace(key) {
+    if (!key || key === "logo") return Promise.resolve(null);
+    if (!trP[key]) trP[key] = Promise.all([art(), fetch(TRACE + String(key).replace(/[^A-Za-z0-9_-]/g, "_") + ".json.gz").then(function (r) { return r.ok ? new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() : null; }).catch(function () { return null; })])
+      .then(function (a) { if (a[1]) a[0].traces[key] = a[1]; return a[1]; });
+    return trP[key];
+  }
+  function loadTraces(keys) { return Promise.all(keys.map(loadTrace)); }
   var cfgP = null;
   function config() { if (!cfgP) cfgP = fetch(WALL + "/store/config").then(function (r) { return r.json(); }).catch(function () { return { open: false }; }); return cfgP; }
 
@@ -137,11 +147,11 @@
   function shop(box) {
     var q = new URLSearchParams(location.search);
     var st = { p: q.get("p") || "tee", s: q.get("s") || "", g: q.get("type") || "", q: q.get("q") || "", n: 24 };
-    box.innerHTML = '<div class="ofs-sh-hero"><div><p class="ofs-lf-k">The farm shop</p><h2>Wear the farm you love.</h2><p>T-shirts, hoodies, mugs, magnets, stickers, ornaments, posters, canvas prints and jigsaw puzzles of 1,300 tractors, combines and farm machines and 1,800 livestock breeds, from the Fordson and the Farmall H to the Big Bud 747, the Holstein and the Clydesdale, each drawn from its own record, plus the Only Farms logo tee. Printed to order and shipped to your door.</p>' +
-      '<ul class="ofs-sh-usp"><li>🖨 Printed when you order, nothing sits in a warehouse</li><li>🚚 Ships worldwide in about a week</li><li>📐 Three styles: blueprint, line drawing and badge</li></ul></div><div class="ofs-sh-hero-pic"></div></div>' +
+    box.innerHTML = '<div class="ofs-sh-hero"><div><p class="ofs-lf-k">The farm shop</p><h2>Wear the farm you love.</h2><p>T-shirts, hoodies, mugs, magnets, stickers, ornaments, posters, canvas prints and jigsaw puzzles of 130 tractors, crop-dusters, cattle, horses and other farm breeds, each traced in clean ink lines from a real photograph of that very machine or breed, with the photographer credited on every piece, plus the Only Farms logo tee. Printed to order and shipped to your door.</p>' +
+      '<ul class="ofs-sh-usp"><li>🖨 Printed when you order, nothing sits in a warehouse</li><li>🚚 Ships worldwide in about a week</li><li>📷 Traced from real photographs, in three styles</li></ul></div><div class="ofs-sh-hero-pic"></div></div>' +
       '<p class="ofs-sh-closed" hidden>🚧 The shop opens very soon. Browse and fill your cart; checkout switches on shortly.</p>' +
       '<div class="ofs-sh-bar"><div class="ofs-sh-tabs" role="tablist">' + Object.keys(KIND_LABEL).map(function (k) { return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === st.p) + '">' + KIND_LABEL[k] + "</button>"; }).join("") + "</div>" +
-      '<div class="ofs-sh-f"><input type="search" class="ofs-cw-q ofs-sh-q" placeholder="Search 3,100 tractors, machines and breeds" value="' + esc(st.q) + '" aria-label="Search the farm shop">' +
+      '<div class="ofs-sh-f"><input type="search" class="ofs-cw-q ofs-sh-q" placeholder="Search 130 tractors, machines and breeds" value="' + esc(st.q) + '" aria-label="Search the farm shop">' +
       '<select class="ofs-sh-s" aria-label="Style"><option value="">Every style</option>' + Object.keys(STYLE_LABEL).map(function (s) { return '<option value="' + s + '"' + (s === st.s ? " selected" : "") + ">" + STYLE_LABEL[s] + "</option>"; }).join("") + "</select>" +
       '<select class="ofs-sh-g" aria-label="What kind">' + FORM_GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === st.g ? " selected" : "") + ">" + g[1] + "</option>"; }).join("") + "</select></div></div>" +
       '<p class="ofs-small ofs-sh-n"></p><div class="ofs-sh-grid"><p class="ofs-small">Loading the shop…</p></div><p class="ofs-sh-more-p"><button type="button" class="ofs-fan-cancel ofs-sh-more" hidden>Show more</button></p>' +
@@ -151,7 +161,7 @@
       "<dt>Who makes them?</dt><dd>Our print partner Printful prints, packs and ships every order from its own facilities in the U.S., Europe and elsewhere. Payments are handled by Stripe: we never see your card.</dd></dl></section>";
     config().then(function (c) { $(".ofs-sh-closed", box).hidden = !!c.open; });
     data().then(function (D) {
-      var hero = D.cat[0]; $(".ofs-sh-hero-pic", box).innerHTML = mockup(D.art, farmOf(hero), prod(D, "tee"), "badge", { hex: "#0c0c0c" });
+      var hero = D.cat[0]; loadTrace(hero[0]).then(function () { $(".ofs-sh-hero-pic", box).innerHTML = mockup(D.art, farmOf(hero), prod(D, "tee"), "badge", { hex: "#0c0c0c" }); });
       function list() {
         var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
         var pl = prod(D, st.p); return D.cat.filter(function (c) { if (!inGroup(c, st.g) || (c[0] === "logo" && !pl.logo)) return false; var t = (c[1] + " " + c[5] + " " + c[6] + " " + c[8]).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
@@ -167,7 +177,7 @@
           var a = el("a", { "class": "ofs-sh-card", href: href }, '<div class="ofs-sh-pic"></div><b>' + esc(c[1]) + "</b><small>" + esc(where(c)) + "</small><span>" + money(fromPrice(p)) + "</span>");
           grid.appendChild(a);
           // draw as it scrolls into view
-          lazy($(".ofs-sh-pic", a), function (host) { host.innerHTML = mockup(D.art, farmOf(c), p, style, { hex: col && col.hex, frame: p.framed ? "Black" : null }); });
+          lazy($(".ofs-sh-pic", a), function (host) { loadTrace(c[0]).then(function () { host.innerHTML = mockup(D.art, farmOf(c), p, style, { hex: col && col.hex, frame: p.framed ? "Black" : null }); }); });
         });
         if (!rows.length) grid.innerHTML = '<p class="ofs-fan-empty"><b>Nothing matches.</b> Try another search or kind.</p>';
         $(".ofs-sh-more", box).hidden = st.n >= rows.length;
@@ -195,7 +205,7 @@
     var q = new URLSearchParams(location.search), key = q.get("b") || "";
     box.innerHTML = '<p class="ofs-small">Loading…</p>';
     data().then(function (D) {
-      return resolve(D, key).then(function (b) { return [D, b]; });
+      return resolve(D, key).then(function (b) { var cal = D.products.filter(function (p) { return p.calendar; })[0]; return loadTraces([b.key].concat(cal ? cal.calendar : [])).then(function () { if (b.key !== "logo" && !D.art.traces[b.key]) throw new Error("no photo"); return [D, b]; }); });
     }).then(function (a) {
       var D = a[0], b = a[1], st = { p: prod(D, q.get("p")) && (b.key !== "logo" || prod(D, q.get("p")).logo) ? q.get("p") : "tee", s: STYLE_LABEL[q.get("s")] ? q.get("s") : "badge", c: q.get("c") || "", v: 0, qty: 1, view: 0 };
       document.title = b.name + " gifts: shirts, mugs, posters and more | Only Farms";
@@ -208,9 +218,9 @@
         '<label class="ofs-pd-var"><span>Size</span><select></select></label><p class="ofs-small ofs-pd-sizes"></p>' +
         '<div class="ofs-pd-row"><label class="ofs-pd-qty">Quantity <input type="number" min="1" max="25" value="1"></label><button type="button" class="ofs-fan-post ofs-pd-add">Add to cart</button></div>' +
         '<p class="ofs-pd-msg" role="status"></p><div class="ofs-pd-blurb"></div>' +
-        '<ul class="ofs-pd-facts"></ul><p class="ofs-small"><a class="ofs-pd-file" target="_blank" rel="noopener">See the print file</a> · Drawn from public data by Only Farms. Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
+        '<ul class="ofs-pd-facts"></ul><p class="ofs-small"><a class="ofs-pd-file" target="_blank" rel="noopener">See the print file</a> · Traced from a real photograph by Only Farms. Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
         '<section><h2>More for the ' + esc(b.name) + '</h2><div class="ofs-sh-grid ofs-pd-more"></div></section>' +
-        '<section class="ofs-pd-other"><h2>Something else?</h2><input type="search" class="ofs-cw-q ofs-pd-q" placeholder="Search 3,100 tractors, machines and breeds" aria-label="Search the farm shop"><div class="ofs-pd-res"></div></section>';
+        '<section class="ofs-pd-other"><h2>Something else?</h2><input type="search" class="ofs-cw-q ofs-pd-q" placeholder="Search 130 tractors, machines and breeds" aria-label="Search the farm shop"><div class="ofs-pd-res"></div></section>';
       var A = D.art;
       function P() { return prod(D, st.p); }
       function variants() { var p = P(); if (p.colors) { var col = p.colors.filter(function (x) { return x.name === st.c; })[0] || p.colors[0]; st.c = col.name; return col.sizes; } return p.variants; }
@@ -240,7 +250,7 @@
         $(".ofs-pd-facts", box).innerHTML = (b.key === "logo" ? [["What", "The Only Farms logo, as on the website"]] : [["Kind", A.kind(b)], ["Introduced", b.year || ""], [b.kind && / breed$/.test(b.kind) ? "Species" : "Maker", b.maker], [b.kind && / breed$/.test(b.kind) ? "Origin" : "Country", b.country]])
           .filter(function (f) { return f[1]; }).map(function (f) { return "<li><b>" + f[0] + "</b> " + esc(f[1]) + "</li>"; }).join("");
         var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind === "calendar" ? "cover" : shapeOf(p);
-        $(".ofs-pd-file", box).href = b.key === "logo" ? WALL + "/store/logo/" + A.logoFile(shapeOf(p) === "shirt" ? "shirt" : p.kind === "mug" ? "mug" : "square", shapeOf(p) === "shirt" ? A.lum(hex()) < 0.5 : !!p.dark) + ".png" : WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=1";
+        $(".ofs-pd-file", box).href = b.key === "logo" ? WALL + "/store/logo/" + A.logoFile(shapeOf(p) === "shirt" ? "shirt" : p.kind === "mug" ? "mug" : "square", shapeOf(p) === "shirt" ? A.lum(hex()) < 0.5 : !!p.dark) + ".png" : WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=2";
         var views = [mockup(A, b, p, st.s, { hex: hex(), frame: p.framed ? frameOf(v) : null })];
         if (p.kind === "mug") views.push(mockup(A, b, p, st.s, { back: true }));
         var d = designFor(A, b, p, st.s, hex(), p.kind === "calendar" ? "cover" : null);
@@ -258,7 +268,7 @@
         D.products.filter(function (x) { return x.id !== st.p && (b.key !== "logo" || x.logo); }).forEach(function (x) {
           var a = el("a", { "class": "ofs-sh-card", href: "product.html?b=" + encodeURIComponent(b.key) + "&p=" + x.id + "&s=" + st.s }, '<div class="ofs-sh-pic"></div><b>' + esc(x.name) + "</b><small>" + STYLE_LABEL[st.s] + "</small><span>from " + money(fromPrice(x)) + "</span>");
           $(".ofs-pd-more", box).appendChild(a);
-          lazy($(".ofs-sh-pic", a), function (host) { host.innerHTML = mockup(A, b, x, st.s, { hex: x.colors ? x.colors[0].hex : null, frame: x.framed ? "Black" : null }); });
+          lazy($(".ofs-sh-pic", a), function (host) { loadTrace(b.key).then(function () { host.innerHTML = mockup(A, b, x, st.s, { hex: x.colors ? x.colors[0].hex : null, frame: x.framed ? "Black" : null }); }); });
         });
       }
       box.addEventListener("click", function (e) {
@@ -321,7 +331,7 @@
         return '<li data-i="' + i + '"><div class="ofs-ct-pic"></div><div><b>' + esc(x.name) + "</b><small>" + esc(x.pname + " · " + STYLE_LABEL[x.s]) + "</small><small>" + esc(x.label) + '</small><div class="ofs-ct-q"><button type="button" data-d="-1" aria-label="One fewer">−</button><span>' + x.q + '</span><button type="button" data-d="1" aria-label="One more">+</button><button type="button" class="ofs-ct-rm">Remove</button></div></div><span class="ofs-ct-price">' + money2(x.price * x.q) + "</span></li>";
       }).join("") + '</ol><p class="ofs-ct-sub">Subtotal <b>' + money2(c.reduce(function (s, x) { return s + x.price * x.q; }, 0)) + "</b></p>";
       data().then(function (D) {
-        c.forEach(function (x, i) { var p = prod(D, x.p), host2 = box.querySelector('[data-i="' + i + '"] .ofs-ct-pic'); if (p && host2 && x.train) host2.innerHTML = mockup(D.art, x.train, p, x.s, { hex: x.hex, frame: x.frame || null }); });
+        loadTraces(c.map(function (x) { return x.b; })).then(function () { c.forEach(function (x, i) { var p = prod(D, x.p), host2 = box.querySelector('[data-i="' + i + '"] .ofs-ct-pic'); if (p && host2 && x.train) host2.innerHTML = mockup(D.art, x.train, p, x.s, { hex: x.hex, frame: x.frame || null }); }); });
       });
     }
     function paintTotal() {

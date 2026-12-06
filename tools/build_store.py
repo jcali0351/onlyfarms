@@ -56,7 +56,7 @@ PRODUCTS = [
      "variants": [[5, "12″ × 16″", 4900], [7, "18″ × 24″", 6900], [19316, "24″ × 32″", 9900]]},
     {"id": "puzzle", "name": "Jigsaw puzzle", "pf": 534, "kind": "puzzle", "art": "wide", "blurb": "A glossy cardboard jigsaw puzzle that comes in a white box: a rainy-day project for the whole farm.", "file": "default",
      "variants": [[13431, "252 pieces", 3200], [13432, "520 pieces", 4200]]},
-    {"id": "calendar", "name": "2027 calendar", "pf": 1656, "kind": "calendar", "art": "wide", "calendar": [], "blurb": "A Farm Year 2027: your design on the cover, then twelve months of the farm, from the Fordson and the Farmall H to the Clydesdale, the Holstein and the Big Bud 747. 10.8″ × 8.4″, semi-gloss, wire-bound to hang.", "file": "cover",
+    {"id": "calendar", "name": "2027 calendar", "pf": 1656, "kind": "calendar", "art": "wide", "calendar": [], "blurb": "A Farm Year 2027: your design on the cover, then twelve months of the farm, each drawn from a real photograph. 10.8″ × 8.4″, semi-gloss, wire-bound to hang.", "file": "cover",
      "variants": [[52390, "10.8″ × 8.4″ wall calendar", 2500]]},
 ]
 FEATURED = ["Farmall H", "Fordson Model F", "Ferguson TE20", "John Deere Model A", "Holstein Friesian", "Big Bud 747", "Lanz Bulldog", "Clydesdale horse",
@@ -247,17 +247,42 @@ def modules(font, prev):
     open(os.path.join(ROOT, "tools", "shop-worker", "store-art.js"), "w", encoding="utf-8", newline="\n").write(head + src + "\nexport const ART = makeArt(" + fj + ", {});\n")
 
 
+# ---- photo line art (tools/store/photo_trace.py): the shop sells only designs traced from a real photograph
+def traced(key):
+    return key == "logo" or os.path.exists(os.path.join(ROOT, "data", "site", "store", "trace", re.sub(r"[^A-Za-z0-9_-]", "_", key) + ".json.gz"))
+
+
+def only_traced(cat):
+    out = [c for c in cat if traced(c[0])]
+    print("photo line art:", len(out), "of", len(cat))
+    return out
+
+
+def pick_calendar(cat, wanted):
+    """the calendar's twelve months: the wanted designs that have photo line art, then famous ones of other kinds"""
+    keys = {c[0] for c in cat}; forms = {c[0]: c[2] for c in cat}
+    cal = [k for k in wanted if k in keys]; used = {forms[k] for k in cal}
+    for c in cat:
+        if len(cal) >= 12: break
+        if c[0] != "logo" and c[0] not in cal and c[2] not in used: cal.append(c[0]); used.add(c[2])
+    for c in cat:
+        if len(cal) >= 12: break
+        if c[0] != "logo" and c[0] not in cal: cal.append(c[0])
+    return cal[:12]
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     font = fonts()
     cat = catalog()
+    cat = only_traced(cat)
     by = {}
     for c in cat: by.setdefault(c[1], c[0])
     cal = []
     for n in CALENDAR_TITLES:
         k = by.get(ascii_name(n))
-        if not k: raise SystemExit("calendar design missing from the catalogue: " + n)
-        cal.append(k)
+        if k: cal.append(k)
+    cal = pick_calendar(cat, cal)
     json.dump(cat, open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
     print("catalog:", len(cat), Counter(c[2] for c in cat).most_common())

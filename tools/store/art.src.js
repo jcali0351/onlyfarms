@@ -503,6 +503,7 @@ function makeArt(FONT, LOGOS) {
   }
   // draws the subject (a machine or an animal) fitted into box; returns where it went
   function drawSubject(pen, b, box, o) {
+    if (CUR) return drawTrace(pen, CUR, box, o);
     if (ANIMALS[b.form]) return drawAnimal(pen, b, box, o);
     var G = layout(b), x0 = G.x0 || 0, W = G.L - x0, below = 0.05 * W + 0.15, s = Math.min(box.w / (W * 1.08), box.h / (G.H + below));
     var gy = box.y + (box.h - (G.H + below) * s) / 2 + G.H * s, ox = box.x + (box.w - W * s) / 2 - x0 * s;
@@ -513,6 +514,7 @@ function makeArt(FONT, LOGOS) {
 
   // ---- the front view (head-on), for the blueprint style; false when there is none (animals, implements)
   function frontView(pen, b, box, o) {
+    if (CUR) return false;
     if (ANIMALS[b.form] || b.form === "implement") return false;
     var G = layout(b), F = G.front, sides = [-1, 1];
     if (!F) return false;
@@ -583,6 +585,7 @@ function makeArt(FONT, LOGOS) {
     return lines.slice(0, 3);
   }
   function dimension(pen, x0, x1, y, size, c, w, label) {
+    if (CUR) return;
     pen.line(x0, y, x1, y, w * 0.6, c);
     pen.line(x0, y - size * 0.6, x0, y + size * 0.6, w * 0.6, c); pen.line(x1, y - size * 0.6, x1, y + size * 0.6, w * 0.6, c);
     pen.line(x0 - size * 0.3, y + size * 0.3, x0 + size * 0.3, y - size * 0.3, w * 0.8, c); pen.line(x1 - size * 0.3, y + size * 0.3, x1 + size * 0.3, y - size * 0.3, w * 0.8, c);
@@ -613,7 +616,7 @@ function makeArt(FONT, LOGOS) {
     pen.ring(cx, cy, R, inner, ink);
     pen.circle(cx, cy, R * 0.955, R * 0.008, knock); pen.circle(cx, cy, inner * 1.035, R * 0.006, knock);
     pen.arcText(clean(b.name).toUpperCase(), cx, cy, R * 0.835, R * 0.092, { track: 0.12, c: knock, maxAngle: PI * 0.8, w: R * 0.0095 });
-    pen.arcText(b.year ? "SINCE " + b.year : isAnimal(b) && b.country ? b.country.toUpperCase() : "ONLY FARMS", cx, cy, R * 0.82, R * 0.07, { bottom: true, track: 0.22, c: knock, maxAngle: PI * 0.55, w: R * 0.01 });
+    pen.arcText(b.year ? "SINCE " + b.year : isAnimal(b) && b.country ? b.country.toUpperCase() : "ONLY FARMS", cx, cy, R * 0.846, R * 0.07, { bottom: true, track: 0.22, c: knock, maxAngle: PI * 0.55, w: R * 0.01 });
     pen.star(cx - R * 0.89, cy + R * 0.01, R * 0.05, knock); pen.star(cx + R * 0.89, cy + R * 0.01, R * 0.05, knock);
     var hn = hero(b);
     if (hn) pen.text(hn, cx, cy - inner * 0.42, inner * 0.15, { anchor: "middle", track: 0.08, c: accent, max: inner * 1.0, w: R * 0.013 });
@@ -624,9 +627,39 @@ function makeArt(FONT, LOGOS) {
     pen.line(cx - inner * 0.35, cy + inner * 0.79, cx + inner * 0.35, cy + inner * 0.79, R * 0.006, accent);
   }
 
+
+  // ------------------------------------------------------------------ photo line art (tools/store/photo_trace.py)
+  // Each design is traced from a real photograph of the very thing it shows. TRACES[key] = { w, h, sil, ink, by, lic }:
+  // SVG paths in a w x h box; sil is filled with the paper colour, ink with the ink colour. CUR is the trace of the
+  // design being drawn (set by design()); while it is set every drawing of the subject is the traced photo.
+  var TRACES = {}, CUR = null;
+  function drawTrace(pen, tr, box, o) {
+    var s = Math.min(box.w / tr.w, box.h / tr.h), w = tr.w * s, h = tr.h * s, ox = box.x + (box.w - w) / 2, oy = box.y + (box.h - h) / 2;
+    var tf = function (d) { return d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, function (m, a, c) { return r1(ox + a * s) + " " + r1(oy + c * s); }); };
+    pen.path(tf(tr.sil), 0, "none", o.fill || "none", true);
+    pen.path(tf(tr.ink), 0, "none", o.c, true);
+    return { from: ox, to: ox + w, top: oy, bottom: oy + h, rail: oy + h, ground: oy + h, water: oy + h, s: s };
+  }
+  // the photo's credit, printed small along the bottom of every design drawn from it
+  function credit(pen, kind_, W, H, darkBg) {
+    if (!CUR) return;
+    var t = "LINE ART FROM A PHOTO BY " + clean(CUR.by, 60).toUpperCase() + "  ·  " + clean(CUR.lic, 30).toUpperCase() + "  ·  WIKIMEDIA COMMONS";
+    var y = { poster: H - 135, shirt: H - 30, mug: H - 22, magnet: H - 28, wide: H - 40, cover: H - 40 }[kind_] || H - 30, size = { poster: 34, shirt: 22, mug: 18, magnet: 20 }[kind_] || 26;
+    pen.text(t, kind_ === "mug" ? W * 0.78 : W / 2, y, size, { anchor: "middle", track: 0.12, c: darkBg ? "#D8D2C4" : "#5E574C", max: kind_ === "mug" ? W * 0.4 : W * 0.86 });
+  }
+  // a round stamp in place of a view the photo can't give (the blueprint's front or end view)
+  function photoStamp(pen, top, box, c, w) {
+    var cx = box.x + box.w / 2, cy = box.y + box.h / 2, R = Math.min(box.w, box.h) * 0.44;
+    pen.circle(cx, cy, R, w * 1.2, c); pen.circle(cx, cy, R * 0.8, w * 0.6, c);
+    pen.arcText(String(top).toUpperCase(), cx, cy, R * 0.86, R * 0.11, { track: 0.15, c: c, maxAngle: PI * 0.75, w: w * 0.9 });
+    pen.arcText("DRAWN FROM A PHOTO", cx, cy, R * 0.84, R * 0.09, { bottom: true, track: 0.2, c: c, maxAngle: PI * 0.6, w: w * 0.9 });
+    pen.text("ONLY FARMS", cx, cy + R * 0.1, R * 0.26, { anchor: "middle", track: 0.1, c: c, max: R * 1.4, w: w * 1.4 });
+  }
+
   // ------------------------------------------------------------------ the designs
   function logoFile(kind_, dark) { return kind_ === "mug" ? "mug-" + (dark ? "light" : "dark") : kind_ === "shirt" ? "shirt-" + (dark ? "light" : "dark") : "square-dark"; }
   function design(spec) {
+    CUR = TRACES[(spec.b || {}).key] || null;
     var b = spec.b || {}, kind_ = SIZE[spec.kind] ? spec.kind : "shirt", style = spec.style === "line" || spec.style === "badge" ? spec.style : "blueprint";
     b = { key: b.key || "", name: clean(b.name, 60) || "The farm", form: FORM[b.form] || ANIMALS[b.form] || b.form === "logo" ? b.form : "tractor", year: (b.year | 0) > 1700 && (b.year | 0) < 2100 ? b.year | 0 : 0,
       flags: /^[a-z0-9]{0,12}$/.test(b.flags || "") ? b.flags || "" : "", maker: clean(b.maker, 48), country: clean(b.country, 40), kind: clean(b.kind, 40) };
@@ -659,7 +692,7 @@ function makeArt(FONT, LOGOS) {
           pen.text(sheet, 220, 290, 56, { track: 0.3, c: C.paleBlue });
           pen.text(drawingNo(b), W - 220, 290, 56, { anchor: "end", track: 0.2, c: C.paleBlue });
           FV({ x: 240, y: 380, w: 760, h: 800 }, C.paleBlue, 7, C.navy);
-          pen.text(fvLabel, 620, 1250, 42, { anchor: "middle", track: 0.3, c: C.paleBlue });
+          pen.text(CUR ? "" : fvLabel, 620, 1250, 42, { anchor: "middle", track: 0.3, c: C.paleBlue });
           cells(b).forEach(function (cell, i) { var cx = 1140 + i * 640; pen.text(cell[0], cx, 640, 46, { track: 0.3, c: C.paleBlue }); pen.text(cell[1], cx, 820, 100, { track: 0.06, c: "#FFFFFF", max: 590, w: 11 }); });
           pen.line(1140, 960, 3000, 960, 4, C.paleBlue);
           var gw = T({ x: 240, y: 1320, w: 2760, h: 560 }, C.paleBlue, 8, 3, C.navy);
@@ -702,7 +735,7 @@ function makeArt(FONT, LOGOS) {
           pen.star(2420 - 260, wy0 + wl.length * 190 + 260, 26, C.amber); pen.star(2420, wy0 + wl.length * 190 + 260, 26, C.amber); pen.star(2420 + 260, wy0 + wl.length * 190 + 260, 26, C.amber);
         }
       }
-      return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
+      credit(pen, kind_, W, H, bg ? lum(bg) < 0.5 : dark); return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
     }
 
     if (style === "blueprint") {
@@ -716,7 +749,7 @@ function makeArt(FONT, LOGOS) {
         pen.text(sheet, 300, 470, 64, { track: 0.3, c: L });
         pen.text(drawingNo(b), W - 300, 470, 64, { anchor: "end", track: 0.2, c: L });
         FV({ x: 280, y: 620, w: 1150, h: 1200 }, L, 10, C.navy);
-        pen.text(fvLabel, 855, 1950, 50, { anchor: "middle", track: 0.3, c: L });
+        pen.text(CUR ? "" : fvLabel, 855, 1950, 50, { anchor: "middle", track: 0.3, c: L });
         specColumn(pen, b, 1580, 760, 420, 150, L, A, 1700);
         var gb = T({ x: 300, y: 2100, w: 3000, h: 680 }, L, 10, 3, C.navy);
         corners(pen, 260, 2060, 3080, gb.bottom - 2060 + 50, 90, L, 5);
@@ -733,7 +766,7 @@ function makeArt(FONT, LOGOS) {
         pen.text(sheet, 100, 440, 42, { track: 0.3, c: L, max: 1000 });
         pen.text(drawingNo(b), 1700, 440, 46, { anchor: "end", track: 0.25, c: L });
         FV({ x: 90, y: 500, w: 640, h: 640 }, L, 6, PF);
-        specColumn(pen, b, 800, 620, 230, 86, L, A, 900);
+        specColumn(pen, b, 800, 600, 205, 84, L, A, 900);
         var gs = T({ x: 110, y: 1200, w: 1580, h: 430 }, L, 6, 2, PF);
         corners(pen, 80, 1170, 1640, gs.bottom - 1170 + 30, 55, L, 4);
         dimension(pen, gs.from, gs.to, gs.bottom + 110, 42, L, 6, dimLabel(b));
@@ -819,11 +852,11 @@ function makeArt(FONT, LOGOS) {
         badge(pen, 900, 900, 870, b, { ink: C.green, knock: C.cream, accent: C.rust, disc: C.cream });
       }
     }
-    return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
+    credit(pen, kind_, W, H, bg ? lum(bg) < 0.5 : dark); return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
   }
 
   // a catalogue row [key, name, form, year, flags, maker or species, country or origin, page, kind, group] as a design's subject
   function fromRow(c) { return { key: c[0], name: c[1], form: c[2], year: c[3], flags: c[4], maker: c[5], country: c[6], page: c[7], kind: c[8], group: c[9] }; }
 
-  return { design: design, FORMS: Object.keys(FORM).concat(Object.keys(ANIMALS)), STYLES: ["blueprint", "line", "badge"], label: function (f) { return LABEL[f] || "Farm"; }, kind: kind, SIZE: SIZE, lum: lum, clean: clean, fromRow: fromRow, logoFile: logoFile };
+  return { traces: TRACES, design: design, FORMS: Object.keys(FORM).concat(Object.keys(ANIMALS)), STYLES: ["blueprint", "line", "badge"], label: function (f) { return LABEL[f] || "Farm"; }, kind: kind, SIZE: SIZE, lum: lum, clean: clean, fromRow: fromRow, logoFile: logoFile };
 }
